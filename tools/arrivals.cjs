@@ -21,6 +21,11 @@ const terminal=[
 
 function arrive(id,i,ch,x,width,{anim,at,fill,rect,group,star,split}){
  const w=width*2.7;
+ // Replace the moving halves with the full outline on the first settled
+ // frame. This prevents subpixel clip edges at fractional browser zoom.
+ function joined(parts,whole,t){
+  return anim(parts,[[0,0,0,1],[t,0,0,0]],true)+anim(whole,[[0,0,0,0],[t,0,0,1]],true);
+ }
  let t;
  switch(id){
  case 12: { // The six lanterns leave their warm cores inside the letters.
@@ -32,14 +37,14 @@ function arrive(id,i,ch,x,width,{anim,at,fill,rect,group,star,split}){
   t=.57+i*.142;
   ch=group(ch,'transform="translate(-4 0) skewX(-10)"');
   const [upper,lower]=split(ch);
-  return anim(upper,[[t-.15,-39,5,0],[t+.08,1,-1],[t+.23,0,0]])+
-   anim(lower,[[t,27,-7,0],[t+.17,-1,1],[t+.32,0,0]]);
+  return joined(anim(upper,[[t-.15,-39,5,0],[t+.08,1,-1],[t+.23,0,0]])+
+   anim(lower,[[t,27,-7,0],[t+.17,-1,1],[t+.32,0,0]]),ch,t+.32);
  }
  case 14: { // Horizontal fracture. The two halves catch each other in mid-air.
   t=.92+Math.abs(i-2.5)*.17;
   const [upper,lower]=split(ch);
-  return anim(upper,[[t-.65,9,-78,0,1,1,21],[t-.13,0,-5],[t,0,1],[t+.18,0,0]])+
-    anim(lower,[[t-.64,-16,54,0,.7,.72,-13],[t-.12,0,5],[t,0,-1],[t+.18,0,0]])+
+  return joined(anim(upper,[[t-.65,9,-78,0,1,1,21],[t-.13,0,-5],[t,0,1],[t+.18,0,0]])+
+    anim(lower,[[t-.64,-16,54,0,.7,.72,-13],[t-.12,0,5],[t,0,-1],[t+.18,0,0]]),ch,t+.18)+
     anim(rect(-3,-22,w+5,1,'#f4ffff'),[[t-.1,0,0,0],[t+.04,0,0,1],[t+.25,0,0,0]]);
  }
  case 15: { // The whistle of the cloud whale lifts the name in one wave.

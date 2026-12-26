@@ -28,6 +28,11 @@ for(let t=0;t<duration*100;t++){
 assert.deepEqual(samples,route);
 console.log('Verified playback coverage, spacing, chapter order and banner reproducibility.');
 
+for(const id of [13,14]){
+ assert(render(id,1).includes('clip-path="url(#north)"'));
+ assert(!render(id,4).includes('clip-path="url(#north)"'));
+}
+
 const {renderPanels}=require('./panels.cjs');
 const config=require('../profile.json');
 const panels=renderPanels();
