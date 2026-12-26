@@ -1,12 +1,21 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {route,render,seconds}=require('./hero.cjs');
 const svg=fs.readFileSync(path.join(__dirname,'../assets/dailen.svg'),'utf8');
-assert.equal(svg,render());
-assert.equal(new Set(route.map((v,i)=>v+':'+route[(i+1)%route.length])).size,36);
+assert.ok(svg===render(),'Run node tools/hero.cjs');
+const {gallery,maps}=require('./gallery.cjs');
+const generated=gallery();
+assert.equal(maps.length,20);
+assert.equal(new Set(maps.map(m=>m.id)).size,maps.length);
+assert.equal(route.length,maps.length*3);
+for(let i=0;i<route.length;i+=maps.length)assert.deepEqual(new Set(route.slice(i,i+maps.length)),new Set(maps.map(m=>m.id)));
+assert.equal((svg.match(/class="chapter"/g)||[]).length,maps.length);
+assert.equal((svg.match(/data:image\/png;base64,/g)||[]).length,maps.length);
+assert(svg.includes('prefers-reduced-motion'));
+assert.equal(new Set(route.map((v,i)=>v+':'+route[(i+1)%route.length])).size,route.length);
 for(let i=0;i<route.length;i++){
- assert(new Set(route.concat(route).slice(i,i+9)).size===9);
+ assert(new Set(route.concat(route).slice(i,i+15)).size===15);
 }
-assert(!svg.includes('<text '));
+assert.equal((svg.match(/<text /g)||[]).length,1); // Scenes link only.
 const keys=[...svg.matchAll(/@keyframes show(\d+)\{(.*?)\}\}/g)].map(m=>[...m[2].matchAll(/([0-9.]+)%\{opacity:(\d)/g)].map(a=>[+a[1],+a[2]]));
 const samples=[];
 const duration=route.length*seconds;
@@ -23,12 +32,13 @@ const {renderPanels}=require('./panels.cjs');
 const config=require('../profile.json');
 const panels=renderPanels();
 const map=['website','writing','resume','contact'];
-const hrefs=md=>[...md.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1].replaceAll('&amp;','&'));
+const hrefs=md=>[...md.matchAll(/<a href="([^"]+)"[^>]*>/g)].map(m=>m[1].replaceAll('&amp;','&'));
 function checkOutput(files,cfg){
  const md=files['README.md'];
  const linked=[...cfg.highlights,...cfg.articles].filter(v=>v.url);
  const active=map.filter(k=>cfg.links[k]);
  const refs=hrefs(md);
+ assert.equal(refs.shift(),"./scenes/README.md");
  assert.equal(refs.length,3+cfg.contributions.length+linked.length+active.length);
  for(const {repo,pr} of cfg.contributions)assert(refs.includes('https://github.com/'+repo+'/pull/'+pr));
  for(const row of linked)assert(refs.includes(row.url));
@@ -39,6 +49,7 @@ function checkOutput(files,cfg){
  const used=new Set([...md.matchAll(/src(?:set)?="\.\/(.*?)"/g)].map(m=>m[1]));
  assert(used.delete('assets/dailen.svg'));
  assert.deepEqual([...used].sort(),Object.keys(files).filter(name=>name.endsWith('.svg')).sort());
+ assert.equal((md.match(/max-width: 959px/g)||[]).length,used.size/2);
  assert.equal((md.match(/width="25%"/g)||[]).length,4);
  assert.equal((md.match(/<picture>/g)||[]).length*2,used.size);
  for(const name of used){
@@ -63,7 +74,7 @@ for(const [name,expected] of Object.entries(panels)){
 const empty={about:[],focus:'',links:{website:'',writing:'',resume:'',contact:''},articles:[],highlights:[],contributions:[]};
 const blank=renderPanels(empty);
 checkOutput(blank,empty);
-assert.equal(hrefs(blank['README.md']).length,3);
+assert.equal(hrefs(blank['README.md']).length,4);
 assert(!/placeholder|coming soon|TODO|href="#"/i.test(blank['README.md']));
 const full={...empty,about:['<About> & "test"','中英混排'],focus:'Tooling',
  links:{website:'https://example.org/?a=1&b=2',writing:'https://example.org/notes',resume:'https://example.org/cv',contact:'mailto:mail@example.org'},
@@ -84,3 +95,25 @@ assert.throws(()=>renderPanels({...empty,links:{website:'javascript:alert(1)'}})
 assert.throws(()=>renderPanels({...empty,links:{writing:'mailto:test@example.org'}}),/HTTPS/);
 assert.throws(()=>renderPanels({...empty,contributions:[{title:'Test',repo:'bad',pr:1}]}),/PR number/);
 console.log('Verified both layouts, map alignment, public links, empty and filled profiles, and generated files.');
+
+for(const [file,content] of Object.entries(generated)){
+ assert(fs.readFileSync(path.join(__dirname,'..',file),'utf8')===content,'Stale gallery file: '+file);
+ if(file.endsWith('.md')){
+  for(const [,url] of content.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)){
+   assert(Object.hasOwn(generated,path.posix.join('scenes',url)),file+' -> '+url);
+  }
+ }
+}
+const directory=generated['scenes/README.md'];
+const nav=hrefs(directory).slice(1,-1);
+assert.deepEqual(nav,maps.map(scene=>'./'+scene.file+'.md'));
+for(const [i,{file}] of maps.entries()){
+ const image=generated['scenes/art/'+file+'.svg'];
+ const preview=generated['scenes/art/'+file+'-card.svg'];
+ assert(image.includes('prefers-reduced-motion')&&image.includes('@keyframes'));
+ assert.equal((image.match(/data:image\/png;base64,/g)||[]).length,1);
+ assert(!preview.includes('@keyframes'));
+ assert.deepEqual(hrefs(generated['scenes/'+file+'.md']),
+  ['./README.md',nav[(i+nav.length-1)%nav.length],'./README.md',nav[(i+1)%nav.length]]);
+}
+console.log('Verified all 20 stills, individual loops, gallery navigation and return links.');

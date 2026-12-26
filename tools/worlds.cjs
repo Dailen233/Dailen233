@@ -258,6 +258,6 @@ function map(id){
   ledge(night,0xc78a57,(x,u)=>132+11*sin(u*.024));
  }
  loop(10,j=>r(0,146+j,384,1,night,j/9));
- return png();
+ return png(true);
 }
 module.exports={map};

@@ -44,7 +44,11 @@ function canvas(w,h){
    if(t<1)pixel(i,j,c,power*(1-t)**2);
   }
  }
- function png(){
+ function png(compact=false){
+  if(compact){
+   const {table,bytes}=require("./palette.cjs")(data,w,h);
+   return Buffer.concat([Buffer.from("89504e470d0a1a0a","hex"),chunk("IHDR",Buffer.concat([u32(w),u32(h),Buffer.from([8,3,0,0,0])])),chunk("PLTE",table),chunk("IDAT",deflateSync(bytes,{level:9})),chunk("IEND",Buffer.alloc(0))]);
+  }
   const bytes=Buffer.alloc(h*(w*3+1));let k=0;
   for(let y=0;y<h;y++){
    k++;
@@ -277,6 +281,6 @@ function landscape(id){
    if(castle||snow)pine(x,y,Math.floor(42*(Math.abs(x-192)/192)**4)+int(12),night);
  }
  for(let i=0;i<8;i++)r(0,148+i,384,1,night,i/7);
- return png();
+ return png(true);
 }
 module.exports={landscape,canvas,mix,gradient,night};

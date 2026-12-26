@@ -31,7 +31,7 @@ node tools/verify.cjs
 
 一起提交配置、生成的 [README](../README.md) 和 `assets/` 中变动的 SVG。手动改动生成文件会在下次生成时被覆盖。检查脚本会比对生成结果，验证动画切换、空白和有内容时的排版结构、链接与转义。测试样例只在内存中渲染。
 
-[frame.cjs](frame.cjs) 定义双线边框、切角和金色装饰。[atlas.cjs](atlas.cjs) 绘制观星台及四座浮岛，[vistas.cjs](vistas.cjs) 绘制项目和营地。全宽图片上下拼接，每条项目或贡献可独立点击。四座浮岛从同一张画面裁出，四个 `picture` 标签间不要加入空白。浏览器视口不超过 600px 时自动使用 640 单位宽的排版。新增内容后建议检查两种宽度。
+[frame.cjs](frame.cjs) 定义双线边框、切角和金色装饰。[atlas.cjs](atlas.cjs) 绘制观星台及四座浮岛，[vistas.cjs](vistas.cjs) 绘制项目和营地。全宽图片上下拼接，每条项目或贡献可独立点击。四座浮岛从同一张画面裁出，四个 `picture` 标签间不要加入空白。浏览器视口不超过 959px 时自动使用 640 单位宽的排版。新增内容后建议检查两种宽度。
 
 ## 板块取舍
 
@@ -42,13 +42,32 @@ node tools/verify.cjs
 
 ## 地图与动画
 
-在仓库根目录运行 `node tools/hero.cjs` 即可重建 SVG。生成器使用 Node.js 内置模块。图像和动画不依赖第三方服务。
+[场景目录](../scenes/README.md) 的缩略图使用静帧。选择其中一张会打开单幕循环，导航栏支持前一幕、返回目录和后一幕。点击目录顶部或底部可返回 GitHub 个人主页。主页只嵌入一条动画横幅，无需预加载整套目录。
 
-- [land.cjs](land.cjs) 提供像素画布与最初四张地图。
-- [worlds.cjs](worlds.cjs) 绘制血月城堡、沉海遗迹、浮空风车岛、霓虹雨城、日蚀沙海、樱花湖畔、环星观测站和双钟塔。
-- [events.cjs](events.cjs) 为新地图添加飞行、降雨、齿轮等动作。
-- [hero.cjs](hero.cjs) 绘制角色、字形和特效，编排场景顺序。
+修改地图、动效或字形后，在仓库根目录依次运行下列命令。目录源数据和顺序在 [gallery.cjs](gallery.cjs) 的 `maps` 数组中，生成的 `scenes/` 目录应一起提交。
 
-每幕 5 秒。每 12 幕用一种排列走遍所有地图，三组排列循环。支持 CSS random() 的浏览器在载入时选择一个起点，缓存复用时可能保留上一次的起点。其他浏览器默认从双城开始。切换时用约 0.36 秒叠化两张地图，旅人始终在前景。开启减少动态效果时显示静态双城。
+```sh
+node tools/hero.cjs
+node tools/gallery.cjs
+node tools/panels.cjs
+node tools/verify.cjs
+```
 
-用 `node tools/hero.cjs 4 1.06 > frame.svg` 可预览血月城堡的飞掠动作。第一个参数是从 0 到 11 的地图编号，第二个是 0 到 8 的动画内部时间，乘 5/8 即播放秒数。静帧简化了闪烁、围巾和转场。
+| 编号 | 内容 | 源文件 |
+| --- | --- | --- |
+| 0–3 | 双城、萤火森林、雪原、火山 | [land.cjs](land.cjs) 和 [hero.cjs](hero.cjs) |
+| 4–11 | 血月城堡、沉海遗迹、风车岛、霓虹雨城、日蚀沙海、樱花湖畔、环星观测站、双钟塔 | [worlds.cjs](worlds.cjs) 和 [events.cjs](events.cjs) |
+| 12–15 | 灯火水巷、竹雨、晶洞、云鲸 | [expanse.cjs](expanse.cjs) 和 [arrivals.cjs](arrivals.cjs) |
+| 16–19 | 荒原列车、星火书库、风暴灯塔、深夜终端 | [expanse.cjs](expanse.cjs) 和 [arrivals.cjs](arrivals.cjs) |
+
+[hero.cjs](hero.cjs) 编排旅人、字形、每幕动作和混合顺序。[palette.cjs](palette.cjs) 为每幅背景单独生成最多 256 色的索引 PNG，保留暗部轮廓与单像素亮点。生成器只使用 Node.js 内置模块，播放时无需脚本、网络字体或外部图床。
+
+每幕 5 秒，每组 20 幕都会遍历所有地图。三组共 60 次转场，连续 15 幕内不会重复同一幅地图。支持 CSS `random()` 时，浏览器在载入时选择起点，缓存复用可能保留之前的起点。其他浏览器从双城开始。场景叠化约 0.36 秒，旅人置于叠化层外。开启减少动态效果后，主页静止在双城，单幕页静止在所选地图的完整字形。
+
+用 `node tools/hero.cjs 15 4 > frame.svg` 可预览云鲸。第一个参数是 0 到 19 的地图编号，第二个参数是 0 到 8 的内部时间，乘 5/8 即播放秒数。静帧简化了闪烁、围巾和转场。
+
+### 设计参考
+
+- [Omarchy 的屏保标识](https://omarchy.org/manual/branding/) 和 [TerminalTextEffects](https://chrisbuilds.github.io/terminaltexteffects/showroom/) 启发了逐字出场和光束扫字。所有地图、角色和字形均由本仓库代码绘制。
+- [Game Design Decal 的环境设计课](https://www.gamedesigndecal.com/pages/labs/lab9/lab9/) 讨论景深分层。这里把远景、中间的字形与近景动作分开绘制，给旅人保留固定的落脚点。
+- [GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) 中的相对链接承担选景导航，缩略图和链接都附有可读的替代文字。

@@ -167,7 +167,7 @@ function icon(i,a,b){
 function title(label,w,y){
  const x=w/2,half=label.length*9+26;
  const arm=rect(42,0,x-half-60,2,'#3b506e')+rect(x-half-59,0,35,2,bronze)+gem(x-half-10,1,.78);
- return at(arm+mirror(arm,w,0,-1,1)+text(x,9,label,23,gold,620,'text-anchor="middle" letter-spacing="4"'),0,y);
+ return at(arm+mirror(arm,w,0,-1,1)+text(x,9,label,w===640?25:23,gold,620,'text-anchor="middle" letter-spacing="4"'),0,y);
 }
 const center='text-anchor="middle"';
 const arrow=draw('M2 0h14v16h-3V5h-2v2H9v2H7v2H5v2H3v2H0v-4h2V9h2V7h2V5h2V3H2Z',white);
@@ -177,7 +177,7 @@ function slot(i,w,h,small){
  const base=inset(w,h,'#101c33','#2b405d','#3c5474');
  if(small){
   const mount=inset(69,69,'#0a1428','#273854','#425372')+at(item,7,7,2.6);
-  return base+at(mount,11,(h-69)/2)+text(90,h/2-2,name,30,white,650)+text(90,h/2+29,sub,20,muted,450);
+  return base+at(mount,11,(h-69)/2)+text(90,h/2-2,name,30,white,650)+text(90,h/2+29,i===0?'Backend':i===1?'AI · Automation':sub,22,muted,450);
  }
  const color=['#3cd9ff','#569fff','#ffb463','#bd76ff'][i],x=w/2;
  const glow='<defs><radialGradient id="a'+i+'"><stop stop-color="'+color+'" stop-opacity=".22"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient></defs>';
@@ -244,9 +244,9 @@ function project(i,w,small){
  const image=picture(skies[i+(small?5:0)],6,4,width-12,176);
  const x=small?22:30;
  let card=inset(width,height,'#101b32','#425473','#536887')+image;
- card+=at(icon(i,a,b),x,26,small?1.32:1.62)+text(x+(small?56:70),64,name,small?29:35,white,670);
- card+=text(x,107,small?short:detail,small?21:20,white,430);
- card+=text(x,151,stack,small?19:20,a,520);
+ card+=at(icon(i,a,b),x,26,small?1.32:1.62)+text(x+(small?56:70),64,name,small?31:35,white,670);
+ card+=text(x,107,small?short:detail,small?24:20,white,430);
+ card+=text(x,151,stack,small?22:20,a,520);
  card+=at(rect(0,0,38,38,'#0a142c')+at(arrow,11,11),width-55,17);
  return [height+16,at(card,m,0)];
 }
@@ -322,7 +322,7 @@ function prepare(kind,item){
 }
 
 function renderPanels(config=data){
- const out={},tags=['<img align="left" width="100%" src="./assets/dailen.svg" alt="Dailen" />'];
+ const out={},tags=['<a href="./scenes/README.md" title="Choose a scene"><img align="left" width="100%" src="./assets/dailen.svg" alt="Dailen · Open the scene gallery" /></a>'];
  function image(name,alt,art,url='',tile=null){
   for(const w of [960,640]){
    const small=w===640,width=tile===null?w:w/4;
@@ -331,7 +331,7 @@ function renderPanels(config=data){
    out['assets/'+name+(small?'-small':'')+'.svg']='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+width+'" height="'+h+'" viewBox="0 0 '+width+' '+h+'">\n'+rect(0,0,width,h,ink)+(tile===null?border:'')+'\n'+content+(tile===null?'':border)+'\n</svg>\n';
   }
   const layout=tile===null?'align="left" width="100%"':'align="top" width="25%"';
-  const pic='<picture><source media="(max-width: 600px)" srcset="./assets/'+name+'-small.svg" /><img '+layout+' src="./assets/'+name+'.svg" alt="'+escape(alt)+'" /></picture>';
+  const pic='<picture><source media="(max-width: 959px)" srcset="./assets/'+name+'-small.svg" /><img '+layout+' src="./assets/'+name+'.svg" alt="'+escape(alt)+'" /></picture>';
   return url?'<a href="'+escape(url)+'">'+pic+'</a>':pic;
  }
  const intro=['About',...config.about,config.focus&&'Focus · '+config.focus,'Technologies',
