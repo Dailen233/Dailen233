@@ -8,7 +8,7 @@ const bio=[];
 const technologies=[
  ['Go','Backend Services'],
  ['Python','AI & Automation'],
- ['Git','Version Control'],
+ ['C++','Algorithms'],
  ['Linux','Ubuntu · Zsh']
 ];
 const projects=[
@@ -109,27 +109,29 @@ const staff=sprite([
 'yy...................',
 'y....................'
 ],{y:'#ffde73',g:'#bf743f',w:'#fff',c:'#88f4ff',b:'#3c98ff'});
-const compass=sprite([
-'.........ggg.........',
-'........gg.gg........',
-'........ggggg........',
-'......ggyyyyygg......',
-'.....gyy.....yyg..w..',
-'....gy...y....gygw...',
-'...gy.......www.yg...',
-'...gy......www..yg...',
-'...y......www....y...',
-'..gy.....wwww....yg..',
-'..gy.y..wrrww..y.yg..',
-'..gy....wrrw.....yg..',
-'...y....rrr......y...',
-'...gy..rrr......yg...',
-'...gy.rrr.......yg...',
-'....grr..y.....yg....',
-'...rrgyy.....yyg.....',
-'..r...ggyyyyygg......',
-'........ggggg........'
-],{g:'#994540',y:'#ff985a',w:'#fff4d2',r:'#ff484c'});
+const bow=sprite([
+'..................www',
+'.yyggg..........wwwwc',
+'.gyyyyygg.......wwwcc',
+'..s..ggyyygg....wwcbc',
+'..s.....gyyyg..www..b',
+'..s.......gyyg.ww...b',
+'..s........gyyww.....',
+'...s.........wwyy....',
+'...s........ww.gyg...',
+'...s.......ww...yg...',
+'...s......ww....gyg..',
+'....s....ww.....gyg..',
+'....s...ww.......yg..',
+'....s..ww........gyg.',
+'...rr.ww..........yg.',
+'..rrrwwss.........yg.',
+'.rrrww...ssss.....yg.',
+'.rrwwrrr.....ssss.yg.',
+'..wwrrr..........syy.',
+'.ww.rr............yg.',
+'.....................'
+],{y:'#ffd57c',g:'#b96939',s:'#97afcf',w:'#e3fbff',c:'#62d8ff',b:'#4486ec',r:'#fb6351'});
 const charm=sprite([
 '....v...........v....',
 '....vv.........vv....',
@@ -169,7 +171,7 @@ function title(label,w,y){
 }
 function slot(i,w,h,small){
  const [name,sub]=technologies[i];
- const item=[blade,staff,compass,charm][i];
+ const item=[blade,staff,bow,charm][i];
  const x=small?89:110;
  const size=small?2.6:3.1;
  const mount=at(inset(21*size+14,21*size+14,'#0a1428','#273854','#425372')+at(item,7,7,size),small?11:14,(h-21*size-14)/2);
