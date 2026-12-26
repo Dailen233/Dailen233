@@ -1,18 +1,44 @@
 # Dailen 主页维护
 
-## 更新内容
+## 补充内容
 
-在 [panels.cjs](panels.cjs) 顶部修改 `technologies` 和 `projects`。每个项目的 `detail` 用于桌面端，`short` 用于窄屏，`repo` 是 GitHub 仓库路径。可选的 `bio` 接受一到两行短句。留空时不占位置。
+先编辑 [profile.json](../profile.json)。仓库公开，配置文件也会公开。简介和链接可以分别填写，每次只需改动需要展示的字段。
 
-在仓库根目录使用 Node.js 24 运行以下命令。生成器只依赖内置模块，提交时请一同提交生成后的 README 和 SVG。
+| 字段 | 内容 | 空值时的效果 |
+| --- | --- | --- |
+| `about` | 字符串数组，每个元素是一段简介，支持中文、英文及自动折行 | 观星台中央显示飞鸟星座 |
+| `focus` | 一句当前研究或开发方向 | 不占用一行 |
+| `links.website` | 个人网站 | 传送门 |
+| `links.writing` | 博客、笔记或文章索引 | 羽毛笔和书 |
+| `links.resume` | 公开简历页面或 PDF | 蜡封卷轴 |
+| `links.contact` | 联系页面，或允许公开的 `mailto:` 地址 | 信箱 |
+| `contributions` | 已合并的公开 PR，按展示顺序填写 `repo`、数字 `pr`、`title`，可加 `short` | 隐藏 Open Source 板块 |
+| `highlights` | 经历、竞赛、演讲或发布记录，每条包含 `title`，可加 `date`、`short`、`url` | 隐藏 Highlights 板块 |
+| `articles` | 精选文章或笔记，每条包含 `title`、`url`，可加 `date`、`short` | 隐藏 Recent Writing 板块 |
+
+四座浮岛分别接受独立链接。空字符串会保留画面和名称，填入链接并重新生成后，整座岛可点击，名称变成金色并显示箭头。除联系邮箱外，均使用完整 HTTPS 地址。文章索引和单篇文章可独立配置。
+
+列表从上往下展示，`short` 是可选的窄屏短标题，`date` 是显示用字符串。贡献记录采用人工精选，页面不会实时查询合并状态。项目和技术栏文案仍在 [panels.cjs](panels.cjs) 开头的 `projects` 与 `technologies` 中。项目的 `detail` 和 `short` 对应桌面版与窄屏版。
+
+## 生成与检查
+
+在仓库根目录使用 Node.js 24 运行下列命令，无需安装依赖。
 
 ```sh
-node tools/hero.cjs
 node tools/panels.cjs
 node tools/verify.cjs
 ```
 
-[frame.cjs](frame.cjs) 定义边框、切角和装饰。每段 SVG 共用边框比例，README 中的图片左浮动，以便项目卡片独立链接且上下连贯。[vistas.cjs](vistas.cjs) 生成头像背景、项目插画和页尾。浏览器视口不超过 600px 时，picture 选择 640 单位宽的紧凑版，省去大头像并裁切插画。请在两种宽度下检查新文字是否超出卡片。不要直接改生成的 SVG 或 README，重新生成会覆盖修改。
+一起提交配置、生成的 [README](../README.md) 和 `assets/` 中变动的 SVG。手动改动生成文件会在下次生成时被覆盖。检查脚本会比对生成结果，验证动画切换、空白和有内容时的排版结构、链接与转义。测试样例只在内存中渲染。
+
+[frame.cjs](frame.cjs) 定义双线边框、切角和金色装饰。[atlas.cjs](atlas.cjs) 绘制观星台及四座浮岛，[vistas.cjs](vistas.cjs) 绘制项目和营地。全宽图片上下拼接，每条项目或贡献可独立点击。四座浮岛从同一张画面裁出，四个 `picture` 标签间不要加入空白。浏览器视口不超过 600px 时自动使用 640 单位宽的排版。新增内容后建议检查两种宽度。
+
+## 板块取舍
+
+- [Charlie Marsh](https://github.com/charliermarsh) 用简短介绍交代正在开发的工具、目标和联系方式。这里把简介和近况放在同一幅观星台里。
+- [Simon Willison](https://github.com/simonw) 将近期发布、文章与学习笔记分开。这里把项目主页和具体贡献分开，支持追加经历和近期文章。
+- [Anthony Fu](https://github.com/antfu) 把个人站、文章和其他站外内容集中在一行。这里用四座浮岛承载站外导航。
+- [GitHub 个人资料](https://docs.github.com/en/account-and-profile/concepts/personal-profile) 已有置顶仓库和贡献活动视图。README 展示项目背景与可直接查阅的合并记录，省去重复统计。
 
 ## 地图与动画
 

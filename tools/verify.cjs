@@ -20,20 +20,67 @@ assert.deepEqual(samples,route);
 console.log('Verified playback coverage, spacing, chapter order and banner reproducibility.');
 
 const {renderPanels}=require('./panels.cjs');
+const config=require('../profile.json');
 const panels=renderPanels();
-for(const [name,expected] of Object.entries(panels)){
- const actual=fs.readFileSync(path.join(__dirname,'..',name),'utf8');
- assert.ok(actual===expected, name+' is stale. Run node tools/panels.cjs');
- assert(!/(主手|副手|饰品|EQUIPMENT|ACHIEVEMENTS|undefined|NaN)/.test(actual.replace(/data:image\/png;base64,[^"]+/g,"")));
- if(name.endsWith('.svg')){
-  assert(actual.includes('width="'+(name.endsWith('-small.svg')?640:960)+'"'));
-  assert(actual.includes('data:image/png;')||name.endsWith('profile-small.svg'));
+const map=['website','writing','resume','contact'];
+const hrefs=md=>[...md.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1].replaceAll('&amp;','&'));
+function checkOutput(files,cfg){
+ const md=files['README.md'];
+ const linked=[...cfg.highlights,...cfg.articles].filter(v=>v.url);
+ const active=map.filter(k=>cfg.links[k]);
+ const refs=hrefs(md);
+ assert.equal(refs.length,3+cfg.contributions.length+linked.length+active.length);
+ for(const {repo,pr} of cfg.contributions)assert(refs.includes('https://github.com/'+repo+'/pull/'+pr));
+ for(const row of linked)assert(refs.includes(row.url));
+ for(const key of active)assert(refs.includes(cfg.links[key]));
+ for(const key of ['highlights','articles','contributions']){
+  assert.equal(md.includes('assets/'+key+'.svg'),cfg[key].length>0);
+ }
+ const used=new Set([...md.matchAll(/src(?:set)?="\.\/(.*?)"/g)].map(m=>m[1]));
+ assert(used.delete('assets/dailen.svg'));
+ assert.deepEqual([...used].sort(),Object.keys(files).filter(name=>name.endsWith('.svg')).sort());
+ assert.equal((md.match(/width="25%"/g)||[]).length,4);
+ assert.equal((md.match(/<picture>/g)||[]).length*2,used.size);
+ for(const name of used){
+  const art=files[name],small=name.endsWith('-small.svg');
+  const tile=map.some(key=>name==='assets/'+key+(small?'-small':'')+'.svg');
+  const width=(small?640:960)/(tile?4:1);
+  assert(art.split('\n')[0].includes('width="'+width+'"'),name);
+  assert(!/(主手|副手|饰品|EQUIPMENT|ACHIEVEMENTS|undefined|NaN|<script\b|<foreignObject\b)/.test(art.replace(/data:image\/png;base64,[^"]+/g,'')),name);
+  assert(!/xlink:href="(?!data:image\/png;base64,)/.test(art),name);
+ }
+ for(const suffix of ['.svg','-small.svg']){
+  const sizes=map.map(key=>files['assets/'+key+suffix].match(/height="(\d+)"/)[1]);
+  assert.equal(new Set(sizes).size,1);
  }
 }
-const readme=panels['README.md'];
-assert.equal((readme.match(/<a href=/g)||[]).length,3);
-assert.equal((readme.match(/<picture>/g)||[]).length,5);
-for(const [,file] of readme.matchAll(/src(?:set)?="\.\/(.*?)"/g)){
- assert(file==='assets/dailen.svg'||Object.hasOwn(panels,file),file);
+checkOutput(panels,config);
+for(const [name,expected] of Object.entries(panels)){
+ const actual=fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+ assert(actual===expected, name+' is stale. Run node tools/panels.cjs');
 }
-console.log('Verified desktop and mobile panels, README, and project links.');
+// Exercise all optional states in memory. Test values never enter README or assets.
+const empty={about:[],focus:'',links:{website:'',writing:'',resume:'',contact:''},articles:[],highlights:[],contributions:[]};
+const blank=renderPanels(empty);
+checkOutput(blank,empty);
+assert.equal(hrefs(blank['README.md']).length,3);
+assert(!/placeholder|coming soon|TODO|href="#"/i.test(blank['README.md']));
+const full={...empty,about:['<About> & "test"','中英混排'],focus:'Tooling',
+ links:{website:'https://example.org/?a=1&b=2',writing:'https://example.org/notes',resume:'https://example.org/cv',contact:'mailto:mail@example.org'},
+ highlights:[{title:'Example',date:'2025'}],
+ articles:[{title:'A longer title '.repeat(6),short:'Short',url:'https://example.org/article'}],
+ contributions:config.contributions};
+const filled=renderPanels(full);
+checkOutput(filled,full);
+assert(filled['README.md'].includes('&lt;About&gt; &amp; &quot;test&quot;'));
+assert(filled['README.md'].includes('?a=1&amp;b=2'));
+for(const suffix of ['.svg','-small.svg']){
+ assert(filled['assets/profile'+suffix].includes('中英混排'));
+ assert(filled['assets/profile'+suffix].includes('Focus · Tooling'));
+ for(const key of map)assert.notEqual(filled['assets/'+key+suffix],blank['assets/'+key+suffix]);
+}
+assert(filled['assets/articles-1-small.svg'].includes('>Short<'));
+assert.throws(()=>renderPanels({...empty,links:{website:'javascript:alert(1)'}}),/HTTPS/);
+assert.throws(()=>renderPanels({...empty,links:{writing:'mailto:test@example.org'}}),/HTTPS/);
+assert.throws(()=>renderPanels({...empty,contributions:[{title:'Test',repo:'bad',pr:1}]}),/PR number/);
+console.log('Verified both layouts, map alignment, public links, empty and filled profiles, and generated files.');

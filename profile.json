@@ -1,0 +1,26 @@
+{
+  "about": [],
+  "focus": "",
+  "links": {
+    "website": "",
+    "writing": "",
+    "resume": "",
+    "contact": ""
+  },
+  "highlights": [],
+  "articles": [],
+  "contributions": [
+    {
+      "repo": "ncepu-iDealStudio/dsh-connect-fast-https",
+      "pr": 5,
+      "title": "Added read-only integration tests over SSH",
+      "short": "Added SSH integration tests"
+    },
+    {
+      "repo": "ncepu-iDealStudio/Fast-Https",
+      "pr": 12,
+      "title": "Fixed stale PID handling on Docker restart",
+      "short": "Fixed Docker restart failures"
+    }
+  ]
+}
