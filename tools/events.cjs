@@ -1,5 +1,5 @@
 // Scene-specific motion. The lettering lives between the two returned layers.
-module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink}){
+module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn}){
  let behind='',over='';
  const pivot=(s,x,y,k,angle)=>at(anim(s,[[0,0,0,1,k,k,0],[8,0,0,1,k,k,angle]]),x,y);
  if(id===4){
@@ -28,7 +28,7 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
  if(id===5){
   const ray=fill('M-34 1L-20 -3L-15 -8L-12 -4L-9 -22L1 -13L14 -8L24 -4L29 0L23 4L13 6L-5 18L-8 6L-17 3L-39 2L-54 5Z','#092848')+
    fill('M-27 1L-7 1L3 3L20 2L26 0L22 3L8 5L-5 16L-2 6L-12 3Z','#258698')+rect(17,-3,2,2,'#8effed');
-  behind+=anim(ray,[[0,-54,53],[1.4,84,39,1,1.2,.8],[3.4,185,24,1,1,1.15],[5.7,282,35,1,.83,.38],[8,440,15,1,.9,1]]);
+  behind+=anim(ray+focusOn(18,-2,2.55),[[0,-54,53],[1.4,84,39,1,1.2,.8],[3.4,185,24,1,1,1.15],[5.7,282,35,1,.83,.38],[8,440,15,1,.9,1]]);
   for(let j=0;j<5;j++){
    const bubbles=rep(9,()=>'<circle cx="'+int(383)+'" cy="'+int(68)+'" r="'+(1+int(3))+'" fill="none" stroke="#97faff" stroke-width=".6"/>');
    over+=anim(bubbles,[[0,0,118-j*29,0],[.8,-3,104-j*29,.62],[4,7,62-j*24,.6],[7.8,-7,-j*22,0]]);
@@ -43,7 +43,7 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
   const hull=fill('M-27 0H-22V-6H-16V-9H14V-7H21V-4H24V3H19V7H11V9H-16V6H-23V4H-27Z','#ae4041')+
     fill('M-21 -4H-15V-7H13V-5H19V-2H-21ZM-14 1H17V4H-14Z','#ffbc52')+
     rect(-8,9,1,6,ink)+rect(7,9,1,6,ink)+rect(-11,14,21,4,'#68384a')+rect(-6,15,9,1,'#ffca89');
-  over+=anim(hull,[[0,-34,38],[1.8,129,27,1,.91,.91,-4],[4.4,223,18,1,.72,.72,3],[8,423,29,1,.56]]);
+  over+=anim(hull+focusOn(0,0,2.7,1.85),[[0,-34,38],[1.8,129,27,1,.91,.91,-4],[4.4,223,18,1,.72,.72,3],[8,423,29,1,.56]]);
   for(let x of [56,340])behind+=anim(rep(8,()=>rect(int(6),int(56),1,3,'#fff',.72)),[[0,x,83,0],[1,x,90,.8],[8,x,140,0]]);
   for(let j=0;j<3;j++)over+=anim(rep(4,()=>rect(int(100),int(20),14+int(33),1,'#fff',.64)),[[.1+j*.3,-160,49+j*13],[1.5+j*.3,395,44+j*12]]);
  }
@@ -64,7 +64,7 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
  }
  if(id===9){
   const crane=fill('M-19 -5L-4 0L-11 -15L2 -3L13 -12L9 -4L13 -5L17 -11L21 -8L17 -8L12 2L1 6Z','#fff6ec')+fill('M-10 -14L2 -3L10 0L-3 1Z','#fab1cc')+fill('M-3 0L10 0L1 6Z','#bb6897');
-  over+=anim(crane,[[0,406,92],[.71,280,52,1,1.1,1,-13],[1.64,123,41,1,1.25,.75,9],[2.7,66,22,1,.6,.6],[5.6,-29,19,1,.43]]);
+  over+=anim(crane+focusOn(0,-3,1.82,1.95),[[0,406,92],[.71,280,52,1,1.1,1,-13],[1.64,123,41,1,1.25,.75,9],[2.7,66,22,1,.6,.6],[5.6,-29,19,1,.43]]);
   for(let i=0;i<6;i++)over+=anim(rep(16,()=>rect(int(460)-62,int(214)-76,2,1.3,int(2)?'#ffe4ec':'#ff82b8')),[[0,0,-3,.34],[3.4,12+i*5,42,.9],[5.2,39+i*5,48,.95],[8,64+i*5,103,.28]]);
  }
  if(id===10){

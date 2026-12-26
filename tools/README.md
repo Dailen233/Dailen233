@@ -20,6 +20,14 @@
 
 列表从上往下展示，`short` 是可选的窄屏短标题，`date` 是显示用字符串。贡献记录采用人工精选，页面不会实时查询合并状态。项目和技术栏文案仍在 [panels.cjs](panels.cjs) 开头的 `projects` 与 `technologies` 中。项目的 `detail` 和 `short` 对应桌面版与窄屏版。
 
+## 字标与旅人
+
+技术栏按顺序展示 Go、Python、C++ 和 CV。前三格标出语言及使用方向，第四格对应 Fire-X 的[多视图重建实验](https://github.com/Dailen233/firex-platform/tree/master/experiments/d1-recon)。图片的替代文字会把 CV 展开成 Computer Vision。
+
+[insignia.cjs](insignia.cjs) 里的 `glyphs` 按 11 格字高绘制，每个字符包含宽度和路径。替换名称时，尚未绘制的字符会让整组字标改用系统字体。修改技术栈后，请同步更新 [verify.cjs](verify.cjs) 中的字标和替代文字检查。
+
+[traveler.cjs](traveler.cjs) 同时绘制观星台半身像、地图上的小人和 CV 卡片里的飞行镜头。小人以两脚之间为原点，围巾有六帧。镜头在云鲸、海底遗迹、风车岛和樱花湖畔四幕中短暂对焦。`focusOn` 附着在移动物体上，与物体同时平移、缩放和旋转。修改角色后，按下文「地图与动画」的四条命令重新生成整个主页。
+
 ## 生成与检查
 
 在仓库根目录使用 Node.js 24 运行下列命令，无需安装依赖。

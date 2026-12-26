@@ -76,7 +76,7 @@ function arrive(id,i,ch,x,width,{anim,at,fill,rect,group,star,split}){
  }
 }
 
-function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,use}){
+function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,use,focusOn}){
  let back='',front='';
  const mark=(name,body)=>{define('<g id="'+name+'">'+body+'</g>');return use(name)};
  const lantern=markIf(12,'paper',()=>rect(-4,-4,8,9,'#ea3c19')+rect(-3,-6,6,11,'#ff8944')+rect(-2,-5,4,9,'#ffd35b')+
@@ -133,7 +133,7 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
    rep(10,i=>rect(-17+i*5,-6-i%3*2,1.6,1.1,'#a4ecfa'))+
    rect(26,-1,3,3,'#121b43')+rect(27,-1,1,1,'#fff')+
    at(flap(fill('M-6 1Q-9 11 -26 17Q-11 22 6 4Z','#375998'),19),8,4);
-  back+=anim(whale,[[0,-44,87,1,.78,.78,-15],[1.8,83,42,1,.98,.98,-11],[4,186,23,1,.92,.92,0],[6,305,38,1,.81,.81,11],[8,448,60,1,.64,.64,8]]);
+  back+=anim(whale+focusOn(27,0,3.48,1.26),[[0,-44,87,1,.78,.78,-15],[1.8,83,42,1,.98,.98,-11],[4,186,23,1,.92,.92,0],[6,305,38,1,.81,.81,11],[8,448,60,1,.64,.64,8]]);
   for(let i=0;i<3;i++)back+=anim(rep(5,()=>rect(int(96),int(28),11+int(29),1,'#fff0e0',.45)),[[0,339,18+i*25],[8,-111,15+i*25]]);
  }
  if(id===16){
@@ -161,10 +161,10 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
   const leaf=mark('page',fill('M-7 -9H7V8L-7 10Z','#ffe7a1')+rect(-4,-6,9,1,'#b26a48')+rect(-4,-2,7,1,'#b26a48')+rect(-4,2,8,1,'#b26a48'));
   for(let j=0;j<8;j++){
    const side=j%2?-1:1,t=.2+j*.125;
-   back+=anim(leaf,[[t,192,105,0,.3],[t+.4,192+side*31,71,1,.55,.85,side*40],[t+1.25,192+side*(75+j*6),26+j*2,.8,.91,1,side*162],[t+3.17,192+side*(143+j*7),73+j,0,.3,.6,side*264]]);
+   back+=anim(leaf,[[t,192,97,0,.3],[t+.4,192+side*31,71,1,.55,.85,side*40],[t+1.25,192+side*(75+j*6),26+j*2,.8,.91,1,side*162],[t+3.17,192+side*(143+j*7),73+j,0,.3,.6,side*264]]);
   }
   const book=fill('M-32 -9L-3 -6H3L32 -9V-1H-32Z','#903535')+fill('M-29 -14Q-9 -15 0 -8Q8 -15 29 -14V-5Q10 -7 0 -2Q-20 -7 -29 -5Z','#ffde88')+rect(-2,-9,3,7,'#c37236');
-  back+=anim(book,[[0,192,112,1,.05,1],[.61,192,111,1,1],[3.2,192,109],[7.3,192,112],[7.98,192,112,1,.05,1]]);
+  back+=anim(book,[[0,192,103,1,.05,.83],[.61,192,102,1,1,.83],[3.2,192,101,1,1,.83],[7.3,192,103,1,1,.83],[7.98,192,103,1,.05,.83]]);
   for(let i=0;i<3;i++)front+=anim(rep(13,()=>rect(int(196)-98,-int(57),1.1,1.1,'#fff897')),[[0,192,132,0],[2,183,102,1],[6,203,54,.48],[8,192,43,0]]);
  }
  if(id===18){

@@ -1,7 +1,8 @@
 // The profile loads only the main banner. Cards are stills, and a detail
 // page embeds a single looping scene. Navigation uses plain relative links.
 const fs=require('node:fs'),path=require('node:path');
-const {stillScene,singleScene,traveler,scarves}=require('./hero.cjs');
+const {stillScene,singleScene}=require('./hero.cjs');
+const {traveler}=require("./traveler.cjs");
 const {cap,rails,ink,draw,rect,at,gem,gold,inset}=require('./frame.cjs');
 const maps=[
  [19,'Midnight Shell',3.9],[13,'Bamboo Rain',3.6],
@@ -33,7 +34,7 @@ function gallery(){
  const home='https://github.com/Dailen233';
  art('directory',svg(960,108,rails(108)+cap(108)+at(back,49,50)+label(118,69,'Profile',23)
    +gem(296,60)+gem(664,60)+label(480,70,'SCENES',30,gold,'letter-spacing="5"')
-   +at(draw(scarves[1],'#ff4c45')+traveler,858,82,2.2)));
+   +at(traveler({frame:2}),850,83,1.95)));
  art('home',svg(960,91,rails(91)+cap(91,true)+label(480,47,'Back to profile',25)+at(back,350,28)));
  art('prev',svg(240,80,rails(80)+cap(80,true)+at(back,54,20)+label(137,39,'Previous',24)));
  art('next',svg(240,80,at(rails(80)+cap(80,true),-720,0)+at(chev,177,20)+label(102,39,'Next',24)));

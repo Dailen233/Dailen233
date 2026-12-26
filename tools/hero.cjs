@@ -25,16 +25,7 @@ const use=(id,x=0,y=0)=>'<use xlink:href="#'+id+'" x="'+x+'" y="'+y+'"/>';
 const pct=t=>+(t*12.5).toFixed(5)+'%';
 const spark=(x,y,c)=>fill(box(x-2,y,5,1)+box(x,y-2,1,5),c);
 const star=(x,y,c)=>fill('M'+x+' '+y+'l2 5 4 2-4 2-2 5-2-5-4-2 4-2z',c);
-// A small traveller facing the landscape. Scarf frames flutter independently.
-const traveler=fill('M-5 -18h2v-2h6v1h2v3h1v5h-2v3h1v3h1v2h-2v3h-3v-3h-2v3h-3v-3h-3v-2h1v-3h2v-3h-2v-5h1Z','#050b1b')+
- fill('M-4 -17h2v-2h4v2h2v4h-2v2h-5v-2h-2v-3h1zM-3 -10h5v2h1v2h1v2h-9v-2h1v-2h1Z','#28325a')+
- fill('M-5 -16h1v-2h2v-1h4v1h-3v1h-2v3h-2ZM-5 -6h1v-2h1v2h-1v2h-2v-1h1Z','#8ba3d7')+
- fill('M-4 -12h8v3h-8zM-2 -9h3v4h-1v-1h-2Z','#bc2546')+rect(-4,-12,7,1,'#ff885c')+rect(-4,-11,5,1,'#fd443e');
-const scarves=[
-'M3 -12h5v1h5v-2h5v1h-3v2h-2v1H9v1H6v-1H3Z',
-'M3 -12h4v-2h5v1h3v1h3v1h-6v-1H9v2H6v1H3Z',
-'M3 -12h4v-1h4v-2h5v-1h3v1h-2v2h-4v2h-3v1H7v1H3Z'
-];
+const {traveler}=require('./traveler.cjs');
 // Draw Dailen on a 17-row grid, with serifs cut into the outline.
 const glyphs=[
  ['M0 0H9V1H11V2H12V4H13V13H12V15H11V16H9V17H0V16H1V1H0ZM5 2V15H8V14H9V3H8V2Z',13],
@@ -98,10 +89,27 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    return group(body,'style="animation:'+attr+' '+speed+'s linear '+phase+'s infinite"');
  }
  function wanderer(){
-  let fabric=scarves.map((s,i)=>cycle(fill(s,'#ff4c45'),'cloth',.6,-.2*i,'opacity="'+(Math.floor((time*5)%3)===i?1:0)+'"')).join('');
-  return at(fabric+traveler,192,132);
+  return at(traveler({animate:!fixed&&!cover,frame:Math.floor(time*5)%6}),192,132);
  }
- css+='@keyframes cloth{0%,33.32%{opacity:1}33.34%,100%{opacity:0}}@keyframes wink{0%,100%{opacity:.14}50%{opacity:1}}@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(-24px,40px)}}';
+ // A short focus pull from the camera companion. The marks live inside the
+ // subject's transform so they stay registered when it banks or changes size.
+ function focusOn(x,y,t,size=1){
+  const frame='M-10 -8h6v1.4h-4.6V-3H-10ZM10 -8H4v1.4h4.6V-3H10ZM-10 8h6V6.6h-4.6V3H-10ZM10 8H4V6.6h4.6V3H10Z';
+  const marks=fill(frame,'#b6fff2','stroke="#082635" stroke-width=".9" paint-order="stroke"');
+  const bracket=anim(marks,[[t,0,0,0,1.65],[t+.3,0,0,.94,.93],[t+.46,0,0,.96],[t+1.16,0,0,.96],[t+1.5,0,0,0,1.13]]);
+  const glint=anim(spark(0,0,'#fffde0'),[[t+.33,9,-7,0,.1],[t+.51,9,-7,1,1.28],[t+.78,9,-7,0,.3]]);
+  return at(group(bracket+glint,'class="capture"'),x,y,size);
+ }
+ function footlight(id){
+  // Only the reflected light changes scene. The silhouette never double-exposes.
+  const color=id===13?'#aef8d5':colors[id][2],key='light'+id;
+  define('<radialGradient id="'+key+'"><stop stop-color="'+color+'"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></radialGradient>');
+  const pool='<ellipse cx="192" cy="132" rx="21" ry="3.5" fill="url(#'+key+')" opacity=".65"/>';
+  const edge=rect(176,100,32,35,'url(#'+key+')',.43);
+  const shadow='<ellipse cx="192" cy="132" rx="8" ry="1.3" fill="'+ink+'"/>';
+  return pool+edge+shadow;
+ }
+ css+='@keyframes wink{0%,100%{opacity:.14}50%{opacity:1}}@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(-24px,40px)}}';
  defs+='<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#070e20" stop-opacity=".55"/><stop offset="1" stop-color="#070e20" stop-opacity="0"/></linearGradient>';
  for(let i=0;i<colors.length;i++){
   if(selected!==null&&i!==selected&&i!==previous)continue;
@@ -184,7 +192,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    const a=2.4+i*.8;
    s+=anim(spark(0,0,'#fff')+rect(-.5,-.5,1,1,'white'),[[a,x-192,y-90,0,.1],[a+.24,x-192,y-90,1,1.7],[a+.58,x-192,y-90,0,.1]]);
   });
-  return fade(at(s,192,90),[[0,1],[7.53,1],[7.99,0]]);
+  return fade(at(s,192,id===17?83:90),[[0,1],[7.53,1],[7.99,0]]);
  }
  function scene(id){
   seed=219+1837*id;
@@ -245,13 +253,13 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
   // Faint reflection flickers under the foreground character.
   if(id<=4||id===9)base+=rep(3,j=>cycle(rep(10,()=>rect(134+int(110),114+int(14),1+int(10),1,glow,.4)),'wink',2+j,-j,'opacity=".65"'));
   if(id>=12){
-   const [back,fwd]=arrivals.action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,use});
+   const [back,fwd]=arrivals.action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,use,focusOn});
    base+=back;front+=fwd;
   }else if(id>=4){
-   let [back,fwd]=events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink});
+   let [back,fwd]=events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn});
    base+=back;front+=fwd;
   }
-  return base+(cover&&id!==19?"":word(id))+front;
+  return base+(cover&&id!==19?"":word(id))+front+footlight(id);
  }
  // The upper of two neighbouring layers fades while the lower stays opaque.
  // The traveller remains outside the blend, so its silhouette never flickers.
@@ -293,6 +301,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
   }
   css+='@media(prefers-reduced-motion:reduce){g{animation-play-state:paused!important}.chapter{animation-delay:-2.5s!important}}';
  }
+ if(!fixed)css+='@media(prefers-reduced-motion:reduce){.capture{display:none}}';
  html+=wanderer();
  if(cover)return '<defs>'+defs+'</defs>'+html;
  const single=solo!==null||fixed;
@@ -309,7 +318,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
 }
 const singleScene=id=>render(null,4,null,{solo:id});
 const stillScene=(id,t)=>render(id,t,null,{cover:true});
-module.exports={render,route,seconds,traveler,scarves,singleScene,stillScene};
+module.exports={render,route,seconds,singleScene,stillScene};
 if(require.main===module){
  if(process.argv.length>3)process.stdout.write(render(+process.argv[2],+process.argv[3]));
  else fs.writeFileSync(path.join(__dirname,'../assets/dailen.svg'),render());

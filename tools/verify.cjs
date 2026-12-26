@@ -16,6 +16,24 @@ for(let i=0;i<route.length;i++){
  assert(new Set(route.concat(route).slice(i,i+15)).size===15);
 }
 assert.equal((svg.match(/<text /g)||[]).length,1); // Scenes link only.
+function checkTraveler(art,animated){
+ assert.equal((art.match(/class="scout"/g)||[]).length,1);
+ assert.equal((art.match(/class="foxFold"/g)||[]).length,animated?6:0);
+ if(animated)assert(art.includes('prefers-reduced-motion:no-preference'));
+}
+checkTraveler(svg,true);
+assert.equal((svg.match(/class="capture"/g)||[]).length,4);
+function checkReferences(art,file){
+ const ids=[...art.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+ const unique=new Set(ids);
+ assert.equal(unique.size,ids.length,'Duplicate SVG id in '+file);
+ for(const [,url] of art.matchAll(/(?:xlink:)?href="([^"]*)"/g)){
+  if(url.startsWith('data:image/png;base64,'))continue;
+  assert(url.startsWith('#')&&unique.has(url.slice(1)),file+' -> '+url.slice(0,60));
+ }
+ for(const [,ref] of art.matchAll(/url\(#([^)]*)\)/g))assert(unique.has(ref),file+' -> '+ref);
+}
+checkReferences(svg,'dailen.svg');
 const keys=[...svg.matchAll(/@keyframes show(\d+)\{(.*?)\}\}/g)].map(m=>[...m[2].matchAll(/([0-9.]+)%\{opacity:(\d)/g)].map(a=>[+a[1],+a[2]]));
 const samples=[];
 const duration=route.length*seconds;
@@ -63,7 +81,7 @@ function checkOutput(files,cfg){
   const width=(small?640:960)/(tile?4:1);
   assert(art.split('\n')[0].includes('width="'+width+'"'),name);
   assert(!/(主手|副手|饰品|EQUIPMENT|ACHIEVEMENTS|undefined|NaN|<script\b|<foreignObject\b)/.test(art.replace(/data:image\/png;base64,[^"]+/g,'')),name);
-  assert(!/xlink:href="(?!data:image\/png;base64,)/.test(art),name);
+  checkReferences(art,name);
  }
  for(const suffix of ['.svg','-small.svg']){
   const sizes=map.map(key=>files['assets/'+key+suffix].match(/height="(\d+)"/)[1]);
@@ -71,6 +89,14 @@ function checkOutput(files,cfg){
  }
 }
 checkOutput(panels,config);
+for(const suffix of ['.svg','-small.svg']){
+ const profile=panels['assets/profile'+suffix];
+ assert(profile.includes('class="visor"')&&profile.includes('class="lens"'));
+ for(let i=0;i<4;i++)assert(profile.includes('id="mark'+i+'"'));
+ assert(profile.includes('3D Reconstruction'));
+ checkTraveler(panels['assets/camp'+suffix],true);
+}
+assert(panels['README.md'].includes('Go — Backend Services · Python — AI &amp; Automation · C++ — Algorithms · CV (Computer Vision) — 3D Reconstruction'));
 for(const [name,expected] of Object.entries(panels)){
  const actual=fs.readFileSync(path.join(__dirname,'..',name),'utf8');
  assert(actual===expected, name+' is stale. Run node tools/panels.cjs');
@@ -103,6 +129,7 @@ console.log('Verified both layouts, map alignment, public links, empty and fille
 
 for(const [file,content] of Object.entries(generated)){
  assert(fs.readFileSync(path.join(__dirname,'..',file),'utf8')===content,'Stale gallery file: '+file);
+ if(file.endsWith('.svg'))checkReferences(content,file);
  if(file.endsWith('.md')){
   for(const [,url] of content.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)){
    assert(Object.hasOwn(generated,path.posix.join('scenes',url)),file+' -> '+url);
@@ -110,11 +137,16 @@ for(const [file,content] of Object.entries(generated)){
  }
 }
 const directory=generated['scenes/README.md'];
+checkTraveler(generated['scenes/art/directory.svg'],false);
 const nav=hrefs(directory).slice(1,-1);
 assert.deepEqual(nav,maps.map(scene=>'./'+scene.file+'.md'));
 for(const [i,{file}] of maps.entries()){
  const image=generated['scenes/art/'+file+'.svg'];
  const preview=generated['scenes/art/'+file+'-card.svg'];
+ checkTraveler(image,true);
+ checkTraveler(preview,false);
+ assert.equal(image.includes('class="capture"'),[5,6,9,15].includes(maps[i].id));
+ assert(image.includes('id="light'+maps[i].id+'"'));
  assert(image.includes('prefers-reduced-motion')&&image.includes('@keyframes'));
  assert.equal((image.match(/data:image\/png;base64,/g)||[]).length,1);
  assert(!preview.includes('@keyframes'));
