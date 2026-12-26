@@ -279,4 +279,4 @@ function landscape(id){
  for(let i=0;i<8;i++)r(0,148+i,384,1,night,i/7);
  return png();
 }
-module.exports={landscape,canvas,mix,rnd,int,night};
+module.exports={landscape,canvas,mix,gradient,night};

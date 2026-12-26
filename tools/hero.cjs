@@ -1,9 +1,12 @@
 // node tools/hero.cjs     |   node tools/hero.cjs scene seconds > frame.svg
 const fs=require('node:fs'), path=require('node:path');
 const {landscape}=require('./land.cjs');
-const backgrounds=[0,1,2,3].map(i=>landscape(i).toString('base64'));
-const route=[0,1,2,3,1,0,3,2,0,2,1,3];
-const titles=['TWIN CROWNS','LANTERN WOODS','FROSTFALL','EMBER PEAK'];
+const {map}=require('./worlds.cjs');
+const events=require('./events.cjs');
+const backgrounds=Array.from({length:12},(_,i)=>(i<4?landscape(i):map(i)).toString('base64'));
+// Each group is a permutation. The 36 cuts have distinct ordered pairs.
+const route=[0,5,4,6,7,9,10,3,2,8,1,11, 4,5,6,0,10,9,8,7,1,2,3,11, 5,0,9,4,7,8,6,3,1,10,2,11];
+const seconds=5;
 const ink='#070e20';
 const fill=(d,c,att='')=>'<path fill="'+c+'" d="'+d+'" '+att+'/>';
 const box=(x,y,w,h)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z';
@@ -39,9 +42,17 @@ const colors=[
  ['#fffdeb','#ffecab','#ffd270','#ff9852','#e85547'],
  ['#fffdd5','#e5ff8b','#88f997','#24e0ac','#149a9b'],
  ['#ffffff','#d6ffff','#87e9ff','#6bb5ff','#8987ff'],
- ['#fffce2','#ffe66a','#ffab28','#ff6427','#fc2941']
+ ['#fffce2','#ffe66a','#ffab28','#ff6427','#fc2941'],
+ ['#fff9e8','#ffc9bf','#fe7d75','#ed2d53','#ce0537'],
+ ['#f6ffff','#a4ffee','#48efd6','#21b9e4','#4974df'],
+ ['#fffbf3','#fff4b3','#ffcc70','#ff8a52','#f05357'],
+ ['#fefeff','#77feff','#35d1fe','#bb84ff','#f951b6'],
+ ['#fffde4','#fff194','#ffc849','#ff9857','#c34c59'],
+ ['#fff6fe','#ffd9ef','#ff9fbe','#ff6ca4','#c94b84'],
+ ['#f2fcff','#bfe9ff','#b893ff','#9962eb','#eb73c9'],
+ ['#fffded','#fce6a1','#fbb558','#ce7235','#d84547']
 ];
-function render(still=null,time=4){
+function render(still=null,time=4,previous=null,layerOnly=false){
  let css='',defs='',uid=0,seed=219;
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
  const int=n=>Math.floor(random()*n);
@@ -74,7 +85,7 @@ function render(still=null,time=4){
  }
  css+='@keyframes cloth{0%,33.32%{opacity:1}33.34%,100%{opacity:0}}@keyframes wink{0%,100%{opacity:.14}50%{opacity:1}}@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(-24px,40px)}}';
  defs+='<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#070e20" stop-opacity=".55"/><stop offset="1" stop-color="#070e20" stop-opacity="0"/></linearGradient>';
- for(let i=0;i<4;i++){
+ for(let i=0;i<colors.length;i++){
   defs+='<linearGradient id="color'+i+'" x2="0" y2="1">'+colors[i].map((c,k)=>'<stop offset="'+k/5+'" stop-color="'+c+'"/><stop offset="'+(k+1)/5+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
  }
  defs+='<radialGradient id="firefly"><stop stop-color="#ffffb8"/><stop offset=".24" stop-color="#eaff62" stop-opacity=".67"/><stop offset="1" stop-color="#affd49" stop-opacity="0"/></radialGradient>';
@@ -83,8 +94,8 @@ function render(still=null,time=4){
   let s='';
   for(const [i,[d,w]] of glyphs.entries()){
    const path=(c,stroke='',a='')=>fill(d,c,'fill-rule="evenodd" '+(stroke?'stroke="'+stroke+'" stroke-width="1.05" ':'')+a);
-   let ch=at(path(ink,ink),0,1.52)+at(path(['#753266','#095367','#3b3a9a','#a91738'][id],ink),0,.82)+path(ink,ink)+path('url(#color'+id+')');
-   let ex=0;
+   let ch=at(path(ink,ink),0,1.52)+at(path(['#753266','#095367','#3b3a9a','#a91738','#75061c','#0b5087','#a33745','#542d9b','#933345','#98264f','#513084','#8f4323'][id],ink),0,.82)+path(ink,ink)+path('url(#color'+id+')');
+
    if(id===1){
     const x=[1,6,2,2,6,8][i],y=[0,5,0,0,5,5][i];
     ch+=at(fill('M0 0V-1H-1V-2H-3V-1H-2V0ZM0 0H2V-1H3V-2H4V-3H1V-2H0Z','#9af97e')+rect(1,-2,2,.5,'#eeff92'),x,y,.82);
@@ -96,6 +107,8 @@ function render(still=null,time=4){
     const x=i===0?3:i===1?9:3;
     ch+=at(fill('M0 0h.7v2h-.8v1h.5v1.5H0V3.2h-.65V1.7H0Z','#ba2b36'),x,12);
    }
+   if(id===4)ch+=fill('M1 16H3V18H2V19H1Z','#d7103a');
+   if(id===9)ch+=at(fill('M-1 -1H0V-2H1V-1H2V0H1V1H0V2H-1V1H-2V0H-1Z','#ffdfe9')+rect(-.5,-.5,1,1,'#ff82a2'),w-1,i===0||i===3||i===2?1:6,.83);
    let t=.95+i*.165;
    const x=(coords[i]-36.5)*2.7, y=-45.9;
    ch=at(ch,0,y,2.7);
@@ -107,6 +120,29 @@ function render(still=null,time=4){
    }else if(id===3){
     t=.78+[4,2,0,1,3,5][i]*.12;
     ch=anim(ch,[[t-.13,-x, -36,0,.06,.06,-16],[t+.2,-x*.53,-54,1,.58,.58,-8],[t+.55,0,1],[t+.72,0,-1],[t+.82,0,0]]);
+   }else if(id===4){
+    t=.62+i*.139;
+    ch=anim(ch,[[t-.08,0,-4,0,.95,.05],[t+.08,0,-3,1,1,1.06],[t+.31,0,0]]);
+   }else if(id===5){
+    t=.62+Math.abs(2.5-i)*.18;
+    ch=anim(ch,[[t-.4,3,80,0,.9,.6],[t+.42,-2,-5],[t+.88,1,1],[t+1.3,0,0],[5,0,-2],[7.74,0,0]]);
+   }else if(id===6){
+    ch=anim(ch,[[t-.7,-220,7,0,1,1,-15],[t-.19,-25,-4,1,1,1,4],[t+.06,2,0],[t+.32,0,0]]);
+   }else if(id===7){
+    t=.39+i*.17;
+    ch=anim(ch,[[t-.08,-13,-8,0,2,.03],[t,6,-8,1,1.4,.32],[t+.11,-5,0,.62,.91,1.2],[t+.18,3,0,1],[t+.26,0,0]]);
+   }else if(id===8){
+    t=.3+i*.16;
+    ch=anim(ch,[[t,-45,38,0,.1,.1,14],[t+.3,-18,12,.75,.85,.6,5],[t+.58,0,-2],[t+.81,0,0]]);
+   }else if(id===9){
+    t=.6+(5-i)*.165;
+    ch=anim(ch,[[t-.17,19,-36,0,.28,.65,30],[t+.34,-5,2,1,1,1,-4],[t+.56,1,-1],[t+.7,0,0]]);
+   }else if(id===10){
+    t=.68+i*.13;
+    ch=anim(ch,[[t-.38,-x,-60,0,.05,.05,80],[t+.3,2,-3,1,1.08,1.08,-8],[t+.62,0,0]]);
+   }else if(id===11){
+    t=.4+[0,2,4,5,3,1][i]*.16;
+    ch=anim(ch,[[t,0,-23,0,1,.02],[t+.11,0,-18,1,1,.23],[t+.31,0,3,1,1,1.15],[t+.48,0,0]]);
    }else{
     const sign=i<3?-1:1;
     ch=anim(ch,[[.91,sign*18,0,0],[1.04,sign*12,0,.4],[1.38,sign*1,0,1],[1.57,0,0]]);
@@ -118,13 +154,13 @@ function render(still=null,time=4){
    const a=2.4+i*.8;
    s+=anim(spark(0,0,'#fff')+rect(-.5,-.5,1,1,'white'),[[a,x-192,y-90,0,.1],[a+.24,x-192,y-90,1,1.7],[a+.58,x-192,y-90,0,.1]]);
   });
-  return fade(at(s,192,90),[[0,1],[6.91,1],[7.53,0]]);
+  return fade(at(s,192,90),[[0,1],[7.53,1],[7.99,0]]);
  }
  function scene(id){
   let base='<image xlink:href="data:image/png;base64,'+backgrounds[id]+'" width="384" height="156" style="image-rendering:pixelated"/>',front='';
   const glow=colors[id][2];
   base+=rect(0,0,384,30,'url(#rim)');
-  for(let i=0;i<5;i++){
+  for(let i=0;i<(id<4?5:2);i++){
    const glints=rep(6,()=>spark(9+int(364),12+int(60),glow));
    base+=cycle(glints,'wink',2+.5*i,-i*.53,'opacity=".6"');
   }
@@ -176,35 +212,54 @@ function render(still=null,time=4){
    }
   }
   // Faint reflection flickers under the foreground character.
-  base+=rep(3,j=>cycle(rep(10,()=>rect(134+int(110),114+int(14),1+int(10),1,glow,.4)),'wink',2+j,-j,'opacity=".65"'));
-  const caption='<text x="16" y="15" font-size="5.2" fill="#f2f4ff" font-weight="bold" font-family="monospace" letter-spacing=".85">0'+(id+1)+' / '+titles[id]+'</text>';
-  let dots=rep(4,j=>rect(337+8*j,11,6,2,id===j?glow:'#656687'));
-  return base+word(id)+front+wanderer()+caption+dots;
+  if(id<=4||id===9)base+=rep(3,j=>cycle(rep(10,()=>rect(134+int(110),114+int(14),1+int(10),1,glow,.4)),'wink',2+j,-j,'opacity=".65"'));
+  if(id>=4){
+   let [back,fwd]=events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink});
+   base+=back;front+=fwd;
+  }
+  return base+word(id)+front;
  }
+ // The upper of two neighbouring layers fades while the lower stays opaque.
+ // The traveller remains outside the blend, so its silhouette never flickers.
+ const overlap=.58;
  let html='';
- if(fixed)html=scene(still);
- else{
-  css+=':root{animation-delay:-4s}@supports (animation-delay:random(-92s,-4s,8s)){:root{animation-delay:random(-92s,-4s,8s)}}.act{animation-duration:8s;animation-delay:-4s;animation-iteration-count:infinite;animation-timing-function:linear}.chapter{animation-duration:96s;animation-iteration-count:infinite;animation-timing-function:steps(1,end);animation-delay:inherit}';
-  for(let i=0;i<4;i++){
-   css+='@keyframes show'+i+'{'+route.map((v,k)=>+(k*100/12).toFixed(5)+'%{opacity:'+(v===i?1:0)+'}').join('')+'100%{opacity:'+(i===0?1:0)+'}}';
+ if(fixed){
+  html=scene(still);
+  if(previous!==null&&time<overlap){
+   const prev=render(previous,time,null,true);
+   html=prev+group(html,'opacity="'+time/overlap+'"');
+  }
+ }else{
+  const offset=seconds/2, period=seconds*route.length;
+  const delay='random(-'+(period-offset)+'s,-'+offset+'s,'+seconds+'s)';
+  css+=':root{animation-delay:-'+offset+'s}@supports (animation-delay:'+delay+'){ :root{animation-delay:'+delay+'}}.act{animation-duration:'+seconds+'s;animation-delay:-'+offset+'s;animation-iteration-count:infinite;animation-timing-function:linear}.chapter{animation-duration:'+period+'s;animation-iteration-count:infinite;animation-timing-function:linear;animation-delay:inherit}';
+  for(let i=0;i<colors.length;i++){
+   let keys=[];
+   const on=(t,a)=>keys.push([t,a]);
+   for(let k=0;k<route.length;k++){
+    const current=route[k],previous=route[(k+route.length-1)%route.length];
+    const v=i===previous?1:i===current&&i<previous?1:0;
+    const end=i===current?1:0;
+    if(i!==current&&i!==previous){if(!k)on(0,0);continue}
+    if(i===current&&i<previous&&k>0)on(k-.0001,0);
+    on(k,v);
+    if(i===previous&&i<current)on(k+overlap/8,1);
+    on(k+overlap/8+.0001,end);
+    if(i===current)on(k+1-.0002,1);
+   }
+   const wrap=keys[0][1];
+   if(wrap&&i!==route.at(-1))on(route.length-.0001,0);
+   on(route.length,wrap);
+   css+='@keyframes show'+i+'{'+keys.map(([t,v])=>+(t*100/route.length).toFixed(6)+'%{opacity:'+v+';visibility:'+(v?'visible':'hidden')+'}').join('')+'}';
    html+=group(scene(i),'class="chapter" style="animation-name:show'+i+'" opacity="'+(i===0?1:0)+'"');
   }
+  css+='@media(prefers-reduced-motion:reduce){g{animation-play-state:paused!important}.chapter{animation-delay:-2.5s!important}}';
  }
- // A pair of stepped shutters hides the frame at which the chapter changes.
- let shutters='';
- for(let j=0;j<13;j++){
-   const y=j*12,delay=Math.abs(j-6)*.038;
-   for(let sign of [-1,1]){
-    const panel=rect(-99,y,198,12,ink)+rect(sign*95,y,2,12,'#4cd5ea')+rect(sign*89,y,1,12,'#39416b');
-    const home=192-sign*97;
-    shutters+=anim(panel,[[0,home,0],[.08+delay,home,0],[.27+delay,home-sign*121,0],[.58+delay,home-sign*209,0],[7.12+delay,home-sign*209,0],[7.49+delay,home-sign*41,0],[7.71+delay,home,0]]);
-   }
- }
- shutters+=anim(star(0,-7,'#f9fcff'),[[0,192,78,1],[.21,192,78,0,.15],[7.73,192,78,0,.15],[8,192,78,1]]);
- if(!fixed)css+='@media(prefers-reduced-motion:reduce){.act,.chapter{animation-play-state:paused!important}.chapter{animation-delay:-4s!important}}';
- return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="468" viewBox="0 0 384 156" role="img" aria-label="Dailen"><title>Dailen</title><style>'+css+'</style><defs>'+defs+'</defs>'+rect(0,0,384,156,ink)+html+shutters+'</svg>\n';
+ if(layerOnly)return html;
+ html+=wanderer();
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="468" viewBox="0 0 384 156" role="img" aria-label="Dailen"><title>Dailen</title><style>'+css+'</style><defs>'+defs+'</defs>'+rect(0,0,384,156,ink)+html+'</svg>\n';
 }
-module.exports={render,route};
+module.exports={render,route,seconds};
 if(require.main===module){
  if(process.argv.length>3)process.stdout.write(render(+process.argv[2],+process.argv[3]));
  else fs.writeFileSync(path.join(__dirname,'../assets/dailen.svg'),render());
