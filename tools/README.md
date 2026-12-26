@@ -1,8 +1,18 @@
 # Dailen 主页维护
 
-## 简介与装备
+## 更新内容
 
-[panels.cjs](panels.cjs) 中的 `bio` 默认是空数组，页面不显示个人简介，也不占用空白区域。需要展示时填入一至两行简短文字。装备、饰品和三个项目成就也在这里维护。修改后运行 `node tools/panels.cjs`，并同步更新 [主页](../README.md) 的图片替代文字和仓库链接。
+在 [panels.cjs](panels.cjs) 顶部修改 `technologies` 和 `projects`。每个项目的 `detail` 用于桌面端，`short` 用于窄屏，`repo` 是 GitHub 仓库路径。可选的 `bio` 接受一到两行短句。留空时不占位置。
+
+在仓库根目录使用 Node.js 24 运行以下命令。生成器只依赖内置模块，提交时请一同提交生成后的 README 和 SVG。
+
+```sh
+node tools/hero.cjs
+node tools/panels.cjs
+node tools/verify.cjs
+```
+
+[frame.cjs](frame.cjs) 定义边框、切角和装饰。每段 SVG 共用边框比例，README 中的图片左浮动，以便项目卡片独立链接且上下连贯。[vistas.cjs](vistas.cjs) 生成头像背景、项目插画和页尾。浏览器视口不超过 600px 时，picture 选择 640 单位宽的紧凑版，省去大头像并裁切插画。请在两种宽度下检查新文字是否超出卡片。不要直接改生成的 SVG 或 README，重新生成会覆盖修改。
 
 ## 地图与动画
 

@@ -2,6 +2,7 @@
 const fs=require('node:fs'), path=require('node:path');
 const {landscape}=require('./land.cjs');
 const {map}=require('./worlds.cjs');
+const {rails,cap,gem}=require('./frame.cjs');
 const events=require('./events.cjs');
 const backgrounds=Array.from({length:12},(_,i)=>(i<4?landscape(i):map(i)).toString('base64'));
 // Each group is a permutation. The 36 cuts have distinct ordered pairs.
@@ -257,9 +258,12 @@ function render(still=null,time=4,previous=null,layerOnly=false){
  }
  if(layerOnly)return html;
  html+=wanderer();
- return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="468" viewBox="0 0 384 156" role="img" aria-label="Dailen"><title>Dailen</title><style>'+css+'</style><defs>'+defs+'</defs>'+rect(0,0,384,156,ink)+html+'</svg>\n';
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="406" viewBox="0 0 960 406" role="img" aria-label="Dailen"><title>Dailen</title><style>'+css+'</style><defs>'+defs+'</defs>'+rect(0,0,960,406,ink)+
+  '<svg x="21" y="21" width="918" height="373" viewBox="0 0 384 156" overflow="hidden" style="animation-delay:inherit">'+html+'</svg>'+
+  rails(406)+cap(406)+rect(21,393,918,2,'#415774')+rect(428,392,104,4,ink)+
+  rect(438,393,24,2,'#ae8a58')+rect(498,393,24,2,'#ae8a58')+gem(480,394,1.25)+'</svg>\n';
 }
-module.exports={render,route,seconds};
+module.exports={render,route,seconds,traveler,scarves};
 if(require.main===module){
  if(process.argv.length>3)process.stdout.write(render(+process.argv[2],+process.argv[3]));
  else fs.writeFileSync(path.join(__dirname,'../assets/dailen.svg'),render());

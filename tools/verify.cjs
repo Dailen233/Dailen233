@@ -18,3 +18,22 @@ for(let t=0;t<duration*100;t++){
 }
 assert.deepEqual(samples,route);
 console.log('Verified playback coverage, spacing, chapter order and banner reproducibility.');
+
+const {renderPanels}=require('./panels.cjs');
+const panels=renderPanels();
+for(const [name,expected] of Object.entries(panels)){
+ const actual=fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+ assert.ok(actual===expected, name+' is stale. Run node tools/panels.cjs');
+ assert(!/(主手|副手|饰品|EQUIPMENT|ACHIEVEMENTS|undefined|NaN)/.test(actual.replace(/data:image\/png;base64,[^"]+/g,"")));
+ if(name.endsWith('.svg')){
+  assert(actual.includes('width="'+(name.endsWith('-small.svg')?640:960)+'"'));
+  assert(actual.includes('data:image/png;')||name.endsWith('profile-small.svg'));
+ }
+}
+const readme=panels['README.md'];
+assert.equal((readme.match(/<a href=/g)||[]).length,3);
+assert.equal((readme.match(/<picture>/g)||[]).length,5);
+for(const [,file] of readme.matchAll(/src(?:set)?="\.\/(.*?)"/g)){
+ assert(file==='assets/dailen.svg'||Object.hasOwn(panels,file),file);
+}
+console.log('Verified desktop and mobile panels, README, and project links.');
