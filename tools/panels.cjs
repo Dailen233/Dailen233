@@ -14,6 +14,7 @@ const technologies=[
  ['C++','Algorithms'],
  ['CV','3D Reconstruction']
 ];
+const {city,commute}=require('./midnight.cjs');
 const projects=[
  {file:'fast-https',name:'Fast-Https',repo:'ncepu-iDealStudio/Fast-Https',
   detail:'Web server and reverse proxy.',
@@ -23,7 +24,9 @@ const projects=[
   short:'Service checks in DSH',stack:'Node.js  ·  SSH',a:'#c5abff',b:'#6447a7'},
  {file:'fire-x',name:'Fire-X Platform',repo:'Dailen233/firex-platform',
   detail:'Power plant maps and 3D models.',
-  short:'Power plant maps in 3D',stack:'Vue 3  ·  TypeScript  ·  FastAPI',a:'#ffac77',b:'#a93450'}
+  short:'Power plant maps in 3D',stack:'Vue 3  ·  TypeScript  ·  FastAPI',a:'#ffac77',b:'#a93450'},
+ {file:'jobinsight',name:'JobInsight',repo:null,detail:'Core contributor.',
+  short:'Core contributor',stack:'iDeal Studio  ·  Private',a:'#79f3cd',b:'#166368'}
 ];
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const white='#eff5ff',muted='#b6c7dc';
@@ -108,6 +111,7 @@ const bow=sprite([
 '.....................'
 ],{y:'#ffd57c',g:'#b96939',s:'#97afcf',w:'#e3fbff',c:'#62d8ff',b:'#4486ec',r:'#fb6351'});
 function icon(i,a,b){
+ if(i===3)return draw('M7 2H19V5H23V9H25V18H22V21H19V24H8V22H4V18H2V9H4V5H7Z',a)+rect(6,7,15,12,b)+rect(9,13,2,4,a)+rect(13,11,2,6,a)+rect(17,9,2,8,a)+draw('M18 21H23V23H26V26H29V30H25V28H22V25H19Z',a);
  if(!i)return draw('M3 5h5V3h5V1h6v2h5v2h5v13h-2v4h-3v3h-3v2h-3v2h-4v-2h-3v-2H8v-3H5v-4H3Z',b)+
   draw('M3 5h5V3h5V1h6v2h5v2h5v13h-2v4h-3v3h-3v2h-3v2h-4v-2h-3v-2H8v-3H5v-4H3ZM6 8v9h2v4h3v2h3v2h4v-2h3v-2h3v-4h2V8h-4V6h-4V4h-4v2h-4v2Z',a)+
   draw('M15 7h6v2h-2v2h-2v2h6v2h-2v2h-2v2h-2v2h-2v2h-3v-3h2v-4H9v-2h2v-3h2V9h2Z','#e1ffff');
@@ -185,13 +189,13 @@ function profile(w,small,data,play){
 function project(i,w,small,play){
  const {name,detail,short,stack,a,b}=projects[i];
  const m=small?30:42, width=w-2*m, height=184;
- const image=picture(skies[i+(small?5:0)],6,4,width-12,176);
+ const image=picture(i===3?city(small):skies[i+(small?5:0)],6,4,width-12,176);
  const x=small?22:30;
- let card=inset(width,height,'#101b32','#425473','#536887')+image+projectLights(i,small,play);
+ let card=inset(width,height,'#101b32','#425473','#536887')+image+(i===3?commute(small,play):projectLights(i,small,play));
  card+=at(icon(i,a,b),x,26,small?1.32:1.62)+text(x+(small?56:70),64,name,small?31:35,white,670);
  card+=text(x,107,small?short:detail,small?24:20,white,430);
  card+=text(x,151,stack,small?22:20,a,520);
- card+=at(rect(0,0,38,38,'#0a142c')+at(arrow,11,11),width-55,17);
+ if(projects[i].repo)card+=at(rect(0,0,38,38,'#0a142c')+at(arrow,11,11),width-55,17);
  return [height+16,at(card,m,0)];
 }
 function footer(w,small,play){
@@ -282,7 +286,7 @@ function renderPanels(config=data){
  const intro=['About',...config.about,config.focus&&'Focus · '+config.focus,'Tech stack',
   ...technologies.map(([name,sub])=>(name==='CV'?'CV (Computer Vision)':name)+' — '+sub),'Selected projects'].filter(Boolean);
  tags.push(image('profile',intro.join(' · '),(w,s,play)=>profile(w,s,config,play)));
- projects.forEach((p,i)=>tags.push(image(p.file,p.name+' — '+p.detail+' '+p.stack,(w,s,play)=>project(i,w,s,play),'https://github.com/'+p.repo)));
+ projects.forEach((p,i)=>tags.push(image(p.file,p.name+' — '+p.detail+' '+p.stack,(w,s,play)=>project(i,w,s,play),p.repo?'https://github.com/'+p.repo:'')));
 
  for(const [kind,heading] of [['contributions','Open source'],['highlights','Highlights'],['articles','Recent writing']]){
   const rows=config[kind].map(item=>prepare(kind,item));

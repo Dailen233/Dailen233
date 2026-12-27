@@ -63,6 +63,7 @@ function checkOutput(files,cfg){
  const refs=hrefs(md);
  assert.equal(refs.shift(),"./scenes/README.md");
  assert.equal(refs.length,3+cfg.contributions.length+linked.length+active.length);
+ assert(md.includes("JobInsight")&&!refs.some(url=>/jobinsight/i.test(url)));
  for(const {repo,pr} of cfg.contributions)assert(refs.includes('https://github.com/'+repo+'/pull/'+pr));
  for(const row of linked)assert(refs.includes(row.url));
  for(const key of active)assert(refs.includes(cfg.links[key]));
@@ -91,6 +92,7 @@ function checkOutput(files,cfg){
 checkOutput(panels,config);
 const {phase,period}=require('./insignia.cjs');
 const effects={
+ jobinsight:['commute','rooftop'],
  profile:['steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus','finder'],
  'fast-https':['beamTurn','lampTurn','waterline'],dsh:['packet','uplink','answer'],
  'fire-x':['steam','grid276','grid404'],camp:['flame','firelight','meteor']
