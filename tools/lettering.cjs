@@ -81,7 +81,19 @@ function letter(id,i,w){
  let s=stroke('#080d21',+(size+1.92).toFixed(2),.72)+stroke('#'+shade,+(size+1.15).toFixed(2),1)+stroke('#'+rim,+(size+.67).toFixed(2))+stroke('url(#pen'+id+')',size);
  if(inlay)s+=stroke('#'+inlay,.82);
  const x=w/2;
- if(id===2)s+=face('bfffff','M1 15L2 19.7L3 15ZM'+(w-4)+' 15l1 3.5 1-3.5Z')+line('ffffff',1.14,'M1 '+([1,4,5].includes(i)?6:1)+'h'+(w-2));
+ if(id===2){
+  // Follow the bevels of D, a, the detached dot, l, e and n respectively.
+  const caps=[
+   'M1 1L3 -1H4V-1.55H7V-1H9L11 1H9V1.6H8V.5H4V1H3V2H2V1Z',
+   'M2 6L4 4H6V3.5H8V4H11V6H10V7H9V5.7H6V6H4V7H3V6Z',
+   'M1 1V-.5H2V-1H4V-.5H5V.7H4V1.3H3V.7H2V1Z',
+   'M2 1V.1H3V-.4H4V.1H5V2H4V1.5H3V1Z',
+   'M2 5.9L3.5 4.4H5V4H7V4.4H8.6L10 5.8V6.6H9V6.1H6V6.8H5V6H3V6.6H2Z',
+   'M.3 7V6H2V5.3H4L5 4.8H7V4.25H9V4.8H10L11.6 6.4H10V7.1H9V6H6V6.6H4V7Z'
+  ];
+  const ice=['M2 16l.8 3.3 1-3.3ZM8 16l.6 2 1-2Z','M3 16l1 3 1-3ZM9 15l.7 2 1-2Z','M2 16l.9 2.7 1-2.7Z','M3 16l1 2.6 1-2.6Z','M4 16l.7 2.5 1-2.5Z','M1 14.6l1 3.4 1-3.4ZM10 14.6l.8 2.5 1-2.5Z'];
+  s+=face('bfffff',ice[i])+face('ffffff',caps[i]);
+ }
  if(id===4)s+=face('e81438','M2 14L2.6 19L3.4 15Z');
  if(id===1||id===9||id===15){
   const y=[1,4,5].includes(i)?6:1;
