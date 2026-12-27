@@ -89,8 +89,29 @@ function checkOutput(files,cfg){
  }
 }
 checkOutput(panels,config);
+const {phase,period}=require('./insignia.cjs');
+const effects={
+ profile:['steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus','finder'],
+ 'fast-https':['beamTurn','lampTurn','waterline'],dsh:['packet','uplink','answer'],
+ 'fire-x':['steam','grid276','grid404'],camp:['flame','firelight','meteor']
+};
+for(const name of map)effects[name]=['cascade'];
 for(const suffix of ['.svg','-small.svg']){
+ for(const [panel,names] of Object.entries(effects)){
+  const art=panels['assets/'+panel+suffix];
+  for(const [,css] of art.matchAll(/<style>(.*?)<\/style>/g)){
+   assert(/^@media\s*\(prefers-reduced-motion:no-preference\)/.test(css),panel);
+  }
+  for(const name of names){
+   assert(art.includes('@keyframes '+name+'{')&&art.includes('class="'+name+'"'),panel+' '+name);
+  }
+ }
  const profile=panels['assets/profile'+suffix];
+ for(const [i,key] of ['iceEdge','crystalLight','arrowLight','lensGlint'].entries()){
+  const offset=+profile.split('class="'+key+'" opacity="0" style="animation-delay:-')[1]?.split('s"')[0];
+  assert(Math.abs(offset-phase(i))<.001);
+  assert(profile.includes('animation:'+key+' '+period+'s '));
+ }
  assert(profile.includes('class="visor"')&&profile.includes('class="lens"'));
  for(let i=0;i<4;i++)assert(profile.includes('id="mark'+i+'"'));
  assert(profile.includes('3D Reconstruction'));
@@ -114,6 +135,8 @@ const full={...empty,about:['<About> & "test"','中英混排'],focus:'Tooling',
  contributions:config.contributions};
 const filled=renderPanels(full);
 checkOutput(filled,full);
+assert(!filled['assets/profile.svg'].includes('class="birdFlight"'));
+assert(blank['assets/profile.svg'].includes('class="birdFlight"'));
 assert(filled['README.md'].includes('&lt;About&gt; &amp; &quot;test&quot;'));
 assert(filled['README.md'].includes('?a=1&amp;b=2'));
 for(const suffix of ['.svg','-small.svg']){

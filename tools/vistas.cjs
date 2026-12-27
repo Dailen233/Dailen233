@@ -150,7 +150,6 @@ function vista(id,small=false){
   for(let x=-4;x<=4;x++)l(228+x,80,229+x,69+Math.abs(x)*2+int(4),0xff6926);
   d(228,78,2,0xffef99,1,1.8);
   for(let i=0;i<9;i++)p(225+int(11),57+int(17),lamp);
-  for(let k=0;k<20;k++)p(142-k,16+k*.43,0xffffff,1-k/20);
  }
  if(!end&&!portrait){
   // Crop the coastline around its landmark at phone widths.

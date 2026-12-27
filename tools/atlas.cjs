@@ -42,6 +42,12 @@ function scene(width,height,seed) {
   return {...paint,rnd,int,sparkle,sky,pine,ridge};
 }
 
+// Keep the light trail and the static constellation on the same pixel centres.
+function birdStars(small){
+  const x=small?126:207,y=35,k=small?.74:1.07;
+  const bird=[[-43,6],[-21,0],[-12,-8],[20,-21],[7,-4],[37,4],[16,8],[-7,7],[-20,21],[-16,6]];
+  return bird.map(([u,v])=>[Math.round(x+k*u),Math.round(y+k*v)]);
+}
 // A brass telescope points to an origami bird traced in starlight.
 // The constellation occupies the biography space only while that field is empty.
 function observatory(small,empty) {
@@ -96,9 +102,7 @@ function observatory(small,empty) {
   r(w-18,59,9,11,0xf8873d);r(w-16,61,5,8,0xffeb83);r(w-14,58,1,13,wood);
   g(w-14,65,23,0xff932f,.6);r(w-16,64,3,5,0xffedac);
   if(empty){
-    const x=small?126:207,y=35,k=small?.74:1.07;
-    const bird=[[-43,6],[-21,0],[-12,-8],[20,-21],[7,-4],[37,4],[16,8],[-7,7],[-20,21],[-16,6]];
-    const points=bird.map(([u,v])=>[Math.round(x+k*u),Math.round(y+k*v)]);
+    const points=birdStars(small);
     for(const [a,b] of [[0,1],[1,2],[2,3],[3,4],[2,4],[4,5],[5,6],[6,7],[4,7],[7,8],[8,9],[9,0],[1,9],[7,9],[7,2]]){
       l(...points[a],...points[b],0x8fddff,.65);
     }
@@ -276,4 +280,4 @@ function landmarks(){
   });
 }
 
-module.exports={observatory,landmarks};
+module.exports={observatory,landmarks,birdStars};

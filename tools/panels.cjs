@@ -2,7 +2,9 @@ const fs=require('node:fs'),path=require('node:path');
 const {ink,gold,bronze,blue,pale,rect,draw,at,mirror,gem,rails,cap,inset}=require('./frame.cjs');
 const {vista}=require('./vistas.cjs');
 const {traveler,portrait:portraitArt}=require('./traveler.cjs');
-const {equipment,effects}=require('./insignia.cjs');
+const {equipment}=require('./insignia.cjs');
+const {motion}=require('./motion.cjs');
+const {nightSky,projectLights,waterfall,campsite}=require('./lights.cjs');
 
 const data=require('../profile.json');
 const {observatory,landmarks}=require('./atlas.cjs');
@@ -33,7 +35,8 @@ function sprite(rows,colors){
  rows.forEach((row,y)=>[...row].forEach((c,x)=>{
   if(c!=='.')paths[c]=(paths[c]||'')+'M'+x+' '+y+'h1v1h-1z';
  }));
- return Object.entries(paths).map(([c,d])=>draw(d,colors[c])).join('');
+ // Keep the metal, gem, shaft and limbs separable without another bitmap.
+ return (keys=Object.keys(paths))=>[...keys].map(c=>draw(paths[c],colors[c])).join('');
 }
 const blade=sprite([
 '...................ww',
@@ -121,9 +124,9 @@ function title(label,w,y){
 }
 const center='text-anchor="middle"';
 const arrow=draw('M2 0h14v16h-3V5h-2v2H9v2H7v2H5v2H3v2H0v-4h2V9h2V7h2V5h2V3H2Z',white);
-function slot(i,w,h,small){
+function slot(i,w,h,small,play){
  const [name,sub]=technologies[i];
- return equipment(i,w,h,small,name,sub,[blade,staff,bow][i],text);
+ return equipment(i,w,h,small,name,sub,[blade,staff,bow][i],text,play);
 }
 
 // Prefer word boundaries in Latin scripts and allow breaks between CJK characters.
@@ -147,7 +150,7 @@ function twinkle(points){
  const light=draw('M-1 -7H1V-2H3V-1H7V1H2V3H1V7H-1V2H-3V1H-7V-1H-2V-3H-1Z','#fffad9');
  return style+points.map(([x,y,delay])=>'<g class="glint" opacity="0" style="animation-delay:-'+delay+'s">'+at(light,x,y)+'</g>').join('');
 }
-function portrait(width,small,{about,focus}){
+function portrait(width,small,{about,focus},play){
  const size=small?24:22;
  function copy(max){
   const lines=about.flatMap(s=>wrap(s,max,size).map(t=>[t,white]));
@@ -161,49 +164,49 @@ function portrait(width,small,{about,focus}){
  const scale=small?3.2:3.4;
  const sky=picture(observatory(small,!inline),6,4,width-12,164);
  const face=at(portraitArt,10,168-46*scale,scale);
- const stars=inline?'':twinkle(small?[[195,83,0],[289,45,1.5],[249,85,3]]:[[329,87,0],[463,31,1.5],[407,89,3]]);
+ const stars=nightSky(small,!inline,play);
  const y=inline?94-(lines.length-1)*17:205;
  const copySvg=lines.map(([s,c],i)=>text(inline?187:24,y+34*i,s,size,c,500)).join('');
  return [172+extra,inset(width,172+extra,'#0e1a31','#7e684c',gold)+sky+face+stars+
   rect(6,168,width-12,2,bronze)+copySvg];
 }
-function profile(w,small,data){
+function profile(w,small,data,play){
  const margin=small?30:42, gap=small?14:16, box=small?205:184;
  const cols=small?2:4, width=w-2*margin,cell=(width-(cols-1)*gap)/cols;
- const [h,art]=portrait(width,small,data);
+ const [h,art]=portrait(width,small,data,play);
  let s=title('ABOUT',w,40)+at(art,margin,78);
  const y=78+h+90;
- s+=effects+title('TECH STACK',w,y-38);
- technologies.forEach((t,i)=>{s+=at(slot(i,cell,box,small),margin+i%cols*(cell+gap),y+Math.floor(i/cols)*(box+gap))});
+ s+=title('TECH STACK',w,y-38);
+ technologies.forEach((t,i)=>{s+=at(slot(i,cell,box,small,play),margin+i%cols*(cell+gap),y+Math.floor(i/cols)*(box+gap))});
  const bottom=y+(small?2*box+gap:box);
  s+=title('SELECTED PROJECTS',w,bottom+52);
  return [bottom+90,s];
 }
-function project(i,w,small){
+function project(i,w,small,play){
  const {name,detail,short,stack,a,b}=projects[i];
  const m=small?30:42, width=w-2*m, height=184;
  const image=picture(skies[i+(small?5:0)],6,4,width-12,176);
  const x=small?22:30;
- let card=inset(width,height,'#101b32','#425473','#536887')+image;
+ let card=inset(width,height,'#101b32','#425473','#536887')+image+projectLights(i,small,play);
  card+=at(icon(i,a,b),x,26,small?1.32:1.62)+text(x+(small?56:70),64,name,small?31:35,white,670);
  card+=text(x,107,small?short:detail,small?24:20,white,430);
  card+=text(x,151,stack,small?22:20,a,520);
  card+=at(rect(0,0,38,38,'#0a142c')+at(arrow,11,11),width-55,17);
  return [height+16,at(card,m,0)];
 }
-function footer(w){
+function footer(w,small,play){
  const h=204;
  const sparks='<style>@media (prefers-reduced-motion:no-preference){.ember{animation:up 2.8s steps(12) infinite}@keyframes up{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translate(8px,-36px)}}}</style>'+
    [0,1,2,3].map(i=>'<g class="ember" style="animation-delay:-'+i*.7+'s">'+rect(447+i*4,149+i%2*3,3,3,'#ffb653')+'</g>').join('');
  const bg='<svg x="21" y="0" width="'+(w-42)+'" height="182" viewBox="'+((920-w+42)/2)+' 0 '+(w-42)+' 182" overflow="hidden">'+
-  picture(skies[3],0,0,920,184)+sparks+at(traveler({animate:true}),414,168,2)+'</svg>';
+  picture(skies[3],0,0,920,184)+campsite(play)+sparks+at(traveler({animate:true}),414,168,2)+'</svg>';
  const fade='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="'+ink+'"/><stop offset=".27" stop-color="'+ink+'" stop-opacity="0"/></linearGradient></defs>';
  return [h,fade+bg+rect(21,0,w-42,182,'url(#fade)')+cap(h,true,w)+rect(w/2-32,h-18,64,16,ink)+gem(w/2,h-11)];
 }
 
 const destinations=[['website','Website'],['writing','Writing'],['resume','Résumé'],['contact','Contact']];
 const islands=landmarks();
-function destination(i,w,small,enabled){
+function destination(i,w,small,enabled,play){
  const {center:cx,src}=islands[i];
  const tile=w/4, k=tile/120, height=108*k;
  const [key,label]=destinations[i],x=cx*k;
@@ -212,7 +215,7 @@ function destination(i,w,small,enabled){
  const y=height+(small?21:24);
  const name=text(x-(enabled?12:0),y,label,small?22:24,enabled?gold:muted,enabled?650:520,center);
  const jump=enabled?at(arrow,x+(key==='writing'?35:41),y-14,.8):'';
- return [y+24,picture(src,0,0,tile,height)+sparkle+name+jump];
+ return [y+24,picture(src,0,0,tile,height)+waterfall(i,cx,k,play)+sparkle+name+jump];
 }
 
 // A branch for merges, a four-pointed star for milestones, a notebook for writing.
@@ -267,9 +270,10 @@ function renderPanels(config=data){
  function image(name,alt,art,url='',tile=null){
   for(const w of [960,640]){
    const small=w===640,width=tile===null?w:w/4;
-   const [h,content]=art(w,small);
+   const play=motion();
+   const [h,content]=art(w,small,play);
    const border=tile===null?rails(h,w):at(rails(h,w),-tile*width,0);
-   out['assets/'+name+(small?'-small':'')+'.svg']='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+width+'" height="'+h+'" viewBox="0 0 '+width+' '+h+'">\n'+rect(0,0,width,h,ink)+(tile===null?border:'')+'\n'+content+(tile===null?'':border)+'\n</svg>\n';
+   out['assets/'+name+(small?'-small':'')+'.svg']='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+width+'" height="'+h+'" viewBox="0 0 '+width+' '+h+'">\n'+play.css()+rect(0,0,width,h,ink)+(tile===null?border:'')+'\n'+content+(tile===null?'':border)+'\n</svg>\n';
   }
   const layout=tile===null?'align="left" width="100%"':'align="top" width="25%"';
   const pic='<picture><source media="(max-width: 959px)" srcset="./assets/'+name+'-small.svg" /><img '+layout+' src="./assets/'+name+'.svg" alt="'+escape(alt)+'" /></picture>';
@@ -277,8 +281,8 @@ function renderPanels(config=data){
  }
  const intro=['About',...config.about,config.focus&&'Focus · '+config.focus,'Tech stack',
   ...technologies.map(([name,sub])=>(name==='CV'?'CV (Computer Vision)':name)+' — '+sub),'Selected projects'].filter(Boolean);
- tags.push(image('profile',intro.join(' · '),(w,s)=>profile(w,s,config)));
- projects.forEach((p,i)=>tags.push(image(p.file,p.name+' — '+p.detail+' '+p.stack,(w,s)=>project(i,w,s),'https://github.com/'+p.repo)));
+ tags.push(image('profile',intro.join(' · '),(w,s,play)=>profile(w,s,config,play)));
+ projects.forEach((p,i)=>tags.push(image(p.file,p.name+' — '+p.detail+' '+p.stack,(w,s,play)=>project(i,w,s,play),'https://github.com/'+p.repo)));
 
  for(const [kind,heading] of [['contributions','Open source'],['highlights','Highlights'],['articles','Recent writing']]){
   const rows=config[kind].map(item=>prepare(kind,item));
@@ -291,7 +295,7 @@ function renderPanels(config=data){
  // Keep the four pictures adjacent so the landscape spans one line.
  tags.push(destinations.map(([key,label],i)=>{
   const url=checkedUrl(config.links[key],key==='contact');
-  return image(key,label,(w,s)=>destination(i,w,s,!!url),url,i);
+  return image(key,label,(w,s,play)=>destination(i,w,s,!!url,play),url,i);
  }).join(''));
  tags.push(image('camp','',footer));
  out['README.md']='<div>\n  '+tags.join('\n  ')+'\n</div>\n';

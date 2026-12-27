@@ -2,6 +2,7 @@
 // plus signs, diagonal of the V and counters are native paths, not fonts.
 const {rect,draw,at,inset}=require('./frame.cjs');
 const {optic}=require('./traveler.cjs');
+const {fade,lamp,glow,spark}=require('./motion.cjs');
 const glyphs={
  G:[10,'M2 0H8V1H9V2H10V4H7V3H3V8H7V7H5V5H10V10H9V11H2V10H1V9H0V2H1V1H2Z'],
  o:[8,'M1 3H7V4H8V10H7V11H1V10H0V4H1ZM3 5V9H5V5Z'],
@@ -81,19 +82,70 @@ function horizon(i,w,h){
  }
  return s+rect(7,h-2,w-14,7,'#0c172c');
 }
-function equipment(i,w,h,small,name,sub,item,text){
+// All four slots run on one clock. An accent gets the first 20% of its own
+// cycle, then rests. Each slot starts a quarter-cycle after its neighbour.
+const period=10.4;
+const phase=i=>(.35+(4-i)*period/4)%period;
+function sword(sprite,play){
+ const edge='<defs><clipPath id="steel">'+sprite('wcb')+'</clipPath></defs>';
+ const band=draw('M-4 -2H0L4 2H0ZM-6 -2H-5L-1 2H-2Z','#ffffff');
+ const slash=play('steelSweep',band,period,[[0,8,13,0],[3,10,11,.8],[11,21,0,.96],[12,23,-2,0],[100,8,13,0]],phase(0));
+ const ice=play('iceEdge',glow('frost',0,0,6)+spark(0,0,1.17,'#f1ffff'),period,
+  [[0,9,11,0,.2],[4,11,10,.58,.53],[10,19.5,1.5,1,1.18],[12,19.5,1.5,.96,.9],[18,19.5,1.5,0,.18],[100,9,11,0,.2]],phase(0));
+ const raise=play('drawSword',sprite()+'<g clip-path="url(#steel)">'+slash+'</g>'+ice,period,
+  [[0],[4,-.6,.55],[10,.96,-.82],[14,.85,-.68],[20],[100]],phase(0),1,'ease-in-out');
+ return edge+lamp('frost','#8affff')+at(raise,-10.5,-10.5);
+}
+function scepter(sprite,play){
+ const orbit=[[0,-7,1,0],[3,-6,2,.55],[7,0,3,1],[11,6,0,.9],[14,3,-2,.45],[18,-6,-1,0],[100,-7,1,0]];
+ const speck=spark(0,0,.55)+glow('amber',0,0,2.4);
+ const fireflies=play('goldDust',speck,period,orbit,phase(1))+
+  '<g transform="scale(-1 -1)">'+play('goldDust',speck,period,orbit,phase(1))+'</g>';
+ const charge=play('crystalLight',glow('amber',0,0,7.3)+spark(0,0,1.17),period,
+  fade([[0,0],[6,.41],[10,.91],[13,.52],[20,0],[100,0]]),phase(1));
+ const stone=play('liftCrystal',at(sprite('wcb'),-15.5,-4.5)+charge,4,
+  [[0,0,.42],[50,0,-.9],[100,0,.42]],.6,1,'ease-in-out');
+ return lamp('amber','#ffda76')+at(sprite('yg'),-10.5,-10.5)+at(stone+fireflies,5,-6);
+}
+function longbow(sprite,play){
+ // Keep both ends on the limbs. The nock follows the arrow's diagonal,
+ // so string angle and length come from the same draw distance as the shaft.
+ const pull=[[0,0],[4,.55],[9,2.62],[11,2.7],[12.4,-1.78],[14,.48],[16,-.19],[19,0],[100,0]];
+ function string(x,y,key){
+  const dx=4.5-x,dy=15.5-y,len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+  const keys=pull.map(([p,d])=>[p,0,0,1,Math.hypot(dx-d,dy+d)/len,1,
+   (Math.atan2(dy+d,dx-d)-angle)*180/Math.PI]);
+  const thread=play(key,rect(0,-.42,len,.84,'#b3c7f8'),period,keys,phase(2),1);
+  return '<g transform="translate('+x+' '+y+') rotate('+(angle*180/Math.PI)+')">'+thread+'</g>';
+ }
+ const hit=play('arrowLight',glow('violet',0,0,6.4)+spark(0,0,1.15),period,
+  fade([[0,0],[8,.19],[11,.52],[12.4,1],[17,0],[100,0]]),phase(2));
+ const arrow=play('drawArrow',sprite('rwcb')+at(hit,19,1.5),period,pull.map(([p,d])=>[p,-d,d]),phase(2),1);
+ const flash=play('stringEcho',draw('M-1 20L14 6L0 21Z','#e2d5ff'),period,
+  fade([[0,0],[11,0],[12.5,.68],[16,0],[100,0]]),phase(2));
+ const limbs=rect(12,6,3,1,'#ffd57c')+rect(13,7,3,1,'#b96939')+sprite('yg');
+ return lamp('violet','#dbb5ff')+at(string(2.5,2.5,'upperCord')+string(18.5,18.5,'lowerCord')+limbs+flash+arrow,-10.5,-10.5);
+}
+function camera(_,play){
+ const corners=draw('M-6 -6H-3V-5H-5V-3H-6ZM6 -6H3V-5H5V-3H6ZM-6 6H-3V5H-5V3H-6ZM6 6H3V5H5V3H6Z','#abfff1');
+ const focus=play('lensFocus',corners,period,
+  [[0,0,0,0,1.75],[6,0,0,.63,1.4],[9,0,0,.97,1.12],[14,0,0,.82,1.16],[19,0,0,0,1.32],[100,0,0,0,1.75]],phase(3));
+ const glint=play('lensGlint',glow('irisLight',0,0,7)+spark(0,0,1.3),period,
+  fade([[0,0],[8,.08],[11,1],[14,.38],[19,0],[100,0]]),phase(3));
+ return lamp('irisLight','#52ffe2')+at(optic+focus+at(glint,.5,.5),0,0,1.05);
+}
+function equipment(i,w,h,small,name,sub,item,text,play){
  const pal=palettes[i],x=w/2,land=small?92:88;
  const scale=small?3.2:3;
- const body=i===3?at(optic,0,0,scale*1.05):at(item,-10.5*scale,-10.5*scale,scale);
- const tool=at(body,x,land*.52);
- const point=draw('M0 -5H2V-1H6V1H2V5H0V1H-4V-1H0Z',pal[0]);
- const glint=at(point,x+[25,18,24,0][i],i===3?land*.52-3:23,.89);
+ const sprite=[sword,scepter,longbow,camera][i](item,play);
+ const [lift,tilt]=[[.85,0],[.75,3],[.65,-2],[1.13,0]][i];
+ const low=[0,lift,1,1,1,-tilt],high=[0,-lift,1,1,1,tilt];
+ const tool=play('hover'+i,sprite,[4.2,4.8,4.5,4][i],
+  [[0,...low],[50,...high],[100,...low]],.8*i,1,'ease-in-out');
  let s=inset(w,h,'#0c172c','#314660',pal[3])+horizon(i,w,land);
- s+='<g class="relic'+(i===3?' hovering':'')+'">'+tool+'</g>';
- s+='<g opacity="0" class="edgeFlash" style="animation-delay:-'+(i*2+.6)+'s">'+glint+'</g>';
+ s+=at(tool,x,land*.52,scale);
  s+=at(wordmark(name,i,small,text),x,land+8);
  s+=text(x,h-15,sub,small?23:18.6,'#c9d6e9',480,'text-anchor="middle"');
  return s;
 }
-const effects='<style>@media(prefers-reduced-motion:no-preference){.edgeFlash{animation:edge 8s steps(5) infinite}.hovering{animation:float 4s ease-in-out infinite}@keyframes edge{0%,14%,100%{opacity:0}6%{opacity:1}}@keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}}</style>';
-module.exports={equipment,effects};
+module.exports={equipment,phase,period};
