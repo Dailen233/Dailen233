@@ -203,7 +203,7 @@ function footer(w,small,play){
  const sparks='<style>@media (prefers-reduced-motion:no-preference){.ember{animation:up 2.8s steps(12) infinite}@keyframes up{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translate(8px,-36px)}}}</style>'+
    [0,1,2,3].map(i=>'<g class="ember" style="animation-delay:-'+i*.7+'s">'+rect(447+i*4,149+i%2*3,3,3,'#ffb653')+'</g>').join('');
  const bg='<svg x="21" y="0" width="'+(w-42)+'" height="182" viewBox="'+((920-w+42)/2)+' 0 '+(w-42)+' 182" overflow="hidden">'+
-  picture(skies[3],0,0,920,184)+campsite(play)+sparks+at(traveler({animate:true}),414,168,2)+'</svg>';
+  picture(skies[3],0,0,920,184)+campsite(play,firelight=>traveler({animate:true,firelight}))+sparks+'</svg>';
  const fade='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="'+ink+'"/><stop offset=".27" stop-color="'+ink+'" stop-opacity="0"/></linearGradient></defs>';
  return [h,fade+bg+rect(21,0,w-42,182,'url(#fade)')+cap(h,true,w)+rect(w/2-32,h-18,64,16,ink)+gem(w/2,h-11)];
 }

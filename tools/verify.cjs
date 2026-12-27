@@ -16,7 +16,10 @@ for(let i=0;i<route.length;i++){
  assert(new Set(route.concat(route).slice(i,i+15)).size===15);
 }
 assert.equal((svg.match(/<text /g)||[]).length,1); // Scenes link only.
-function checkTraveler(art,animated){
+function checkTraveler(art,animated,camp=false){
+ assert(art.includes(camp?'class="campBack"':'class="trailBack"'));
+ assert(!art.includes('opticPulse'));
+ if(camp)assert.equal((art.match(/class="firelight"/g)||[]).length,2);
  assert.equal((art.match(/class="scout"/g)||[]).length,1);
  assert.equal((art.match(/class="foxFold"/g)||[]).length,animated?6:0);
  if(animated)assert(art.includes('prefers-reduced-motion:no-preference'));
@@ -124,7 +127,7 @@ for(const suffix of ['.svg','-small.svg']){
  assert(profile.includes('class="visor"')&&profile.includes('class="lens"'));
  for(let i=0;i<4;i++)assert(profile.includes('id="mark'+i+'"'));
  assert(profile.includes('3D Reconstruction'));
- checkTraveler(panels['assets/camp'+suffix],true);
+ checkTraveler(panels['assets/camp'+suffix],true,true);
 }
 assert(panels['README.md'].includes('Go — Backend Services · Python — AI &amp; Automation · C++ — Algorithms · CV (Computer Vision) — 3D Reconstruction'));
 for(const [name,expected] of Object.entries(panels)){

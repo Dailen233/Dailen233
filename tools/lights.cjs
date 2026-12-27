@@ -105,9 +105,10 @@ function waterfall(i,cx,k,play){
  return at(play('cascade',strand,1.86,fall,i*.38)+
   at(play('cascade',strand,1.86,fall,i*.38+.93),-2,1),x*k,65*k,k);
 }
-function campsite(play){
+function campsite(play,guest){
  const glowKeys=fade([[0,.21],[13,.39],[26,.23],[42,.47],[54,.31],[69,.38],[85,.17],[100,.21]]);
- const fire=play('firelight',glow('fireGold',228.5,77,28,17)+glow('fireGold',220,83,29,3),2.9,glowKeys);
+ const light=body=>play('firelight',body,2.9,glowKeys,0,.28);
+ const fire=light(glow('fireGold',228.5,77,28,17)+glow('fireGold',220,83,29,3));
  const tongue=draw('M-3 0V-4H-2V-3H-1V-7H0V-9H1V-5H2V-3H3V0Z','#ffb646')+
   draw('M-2 0V-2H-1V-4H0V-5H1V-2H2V0Z','#fff5a7');
  const flame=play('flame',tongue,1.46,[[0,0,0,.84,1,.74],[18,0,0,.9,.91,1.04,-7],
@@ -116,6 +117,6 @@ function campsite(play){
   rect(-i,Math.round(i*.43),1,1,'#d6fcff')+'</g>').join('');
  const meteor=play('meteor',tail+spark(0,0,.65,'#eeffff'),12.4,
   [[0,108,39,0],[8,108,39,0],[11,138,26,.9],[16,183,7,0],[100,183,7,0]]);
- return at(lamp('fireGold','#ff8a30')+meteor+ripples(play,273,74,'#d3ffff',.7)+fire+at(flame,228.5,80),0,0,2);
+ return at(lamp('fireGold','#ff8a30')+meteor+ripples(play,273,74,'#d3ffff',.7)+fire+at(flame,228.5,80)+at(guest(light),212,86),0,0,2);
 }
 module.exports={nightSky,projectLights,waterfall,campsite};

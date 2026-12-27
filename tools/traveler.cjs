@@ -1,4 +1,4 @@
-// The same split scarf, brass monocle and paired ear fins appear at both scales.
+// Both scales share the split scarf and paired ear fins.
 // Polygons are rasterised on the sprite grid, then runs of one colour are joined.
 const {at,draw,rect}=require('./frame.cjs');
 const palette={
@@ -107,27 +107,62 @@ const glint=draw('M-3 0H0V-3H1V0H4V1H1V4H0V1H-3Z','#ffffff');
 const portrait='<style>@media(prefers-reduced-motion:no-preference){.visor{transform-origin:26px 25px;animation:blink 6.4s steps(2) infinite}.lens{animation:shine 6.4s steps(5) infinite}@keyframes blink{0%,72%,76%,100%{transform:scaleY(1)}74%{transform:scaleY(.16)}}@keyframes shine{0%,18%,32%,100%{opacity:0}24%{opacity:1}}}</style>'+
  head+'<g class="visor">'+eye+'</g><g opacity="0" class="lens">'+at(glint,35,22)+'</g>';
 
-// Compact field sprite. Its coordinate origin is between the two boots.
-const field=sprite(({line:L,polygon:P,block:B,pixel:p,disk:D})=>{
- P('k',-6,-1,-6,-8,-4,-13,3,-13,9,-3,6,-4,6,-1,2,-1,1,-3,-2,-3,-2,-1);
- P('p',-5,-6,-3,-11,3,-10,6,-5,2,-4,-1,-5,-3,-4);
- P('b',-4,-6,-2,-10,0,-8,-1,-5,-3,-5);L('d',-4,-6,-3,-9);L('c',2,-9,5,-6,2,-5);
- B(-5,-2,3,1,'v');B(3,-2,2,1,'b');
- L('o',-1,-5,1,-7,2,-7);p(0,-6,'y');p(-2,-4,'z');
- P('k',-9,-14,-9,-19,-8,-21,-9,-26,-8,-26,-3,-23,2,-23,8,-27,7,-20,8,-17,7,-13,4,-11,-5,-11);
- P('p',-8,-24,-3,-21,1,-22,6,-25,5,-20,7,-17,4,-12,-6,-12);
- L('h',-8,-24,-5,-22,-2,-22,1,-22);L('d',2,-22,6,-25,6,-23);p(-7,-22,'y');
- P('o',3,-21,6,-24,5,-21);p(5,-23,'w');
- P('c',-8,-18,-7,-21,-3,-22,1,-21,4,-19,3,-15,-6,-13);
- L('h',-8,-19,-6,-21,-2,-21);L('d',-1,-21,2,-20,3,-19);
- P('k',-8,-15,-8,-18,-6,-19,-1,-19,2,-17,2,-13,-5,-12);
- L('v',-7,-18,-5,-18,-4,-19,-2,-19);B(-7,-16,1,2,'a');
- D(-2,-16,2,'y');D(-2,-16,1,'e');B(-2,-17,1,2,'a');p(-3,-18,'w');p(-1,-14,'o');
- D(5,-16,2,'i');B(4,-17,2,3,'b');B(4,-17,1,2,'h');p(2,-19,'y');
- P('j',-6,-13,2,-13,6,-14,6,-11,1,-10,-2,-8,-1,-10,-6,-11);
- L('f',-6,-12,2,-12,5,-13);L('m',-5,-12,-1,-12);B(2,-11,3,1,'r');
- p(-2,-11,'w');p(-2,-10,'y');
-});
+// The bottom row is the contact line, shared by both poses.
+const hood=[
+ 'kk.............kk',
+ 'kdk...........kdk',
+ 'kcdkk.......kkdck',
+ '.kbcchhhhhhhccbk.',
+ '.kpcddcccccccbpk.',
+ '.kbccbbbbbbbbcbk.',
+ 'kdcbbbbbbbbbbbpck',
+ 'kcbpbbbbbbbbpppbk',
+ 'kbppppbbbbppppppk',
+ 'kpppppppppppppvvk',
+ '.kvvppppppppvvvk.',
+ '..kivvvvvvvvvik..',
+ '..kffrrrrrrrffmk.',
+ '..kjrfffffffrrjk.',
+ '...kqjjjrrrjjqk..'
+];
+const hike=[
+ '....kcbppppbck...',
+ '...kdpbpppppbck..',
+ '...kbbppvvpppbk..',
+ '..kcbppvvvvpppbk.',
+ '..kbppvvivvvppbk.',
+ '..kipvviiivvvvik.',
+ '.kibvviiiivvppvik',
+ '.kbppbbbccbbpppvk',
+ '..kkvvvkkkvvvkk..',
+ '...kipik.kipik...',
+ '..kbvvvk.kvvvbk..',
+ '..kkkkkk.kkkkkk..'
+];
+const rest=[
+ '.....kcbpppppbck.....',
+ '....kcbpppppppbok....',
+ '...kkkkdbpppvvvpppbkkkk..',
+ 'kccbvkiippvvvvvppiikbyynk',
+ 'kbppvkipvvvivvivvvikpppok',
+ '.kvvviivvvviivvvviivvvvk.',
+ '..kiiippbbbbbbbpppiiiik..',
+ '..kkkkkkkkkkkkkkkkk..'
+];
+function back(rows,lit=false){
+ return sprite(({pixel})=>rows.forEach((row,i)=>{
+  const edge=row.lastIndexOf('k');
+  [...row].forEach((c,j)=>{
+   if(c==='.')return;
+   if(lit){
+    if(j===edge-1&&i>1)pixel(j-(row.length>>1),i-rows.length+1,'n');
+    if(j===edge&&i>5&&i<rows.length-2)pixel(j-(row.length>>1),i-rows.length+1,'y');
+   }else pixel(j-(row.length>>1),i-rows.length+1,c);
+  });
+ }));
+}
+const standing=back(hood.concat(hike)),seated=back(hood.concat(rest));
+const rim=back(hood.concat(rest),true);
 // The drone is also the optic in the CV card. The iris and blades keep
 // separate silhouettes even when rendered at a single pixel per cell.
 const optic=sprite(({line:L,disk:D,block:B,pixel:p,polygon:P})=>{
@@ -155,11 +190,13 @@ const fold=[
  'M8 -15h4v1h4v1h-5v-1H8Z','M8 -14h5v1h4v1h-5v-1H8Z','M8 -14h5v-1h4v1h-3v1H8Z'
 ];
 const scarf=i=>'<path d="'+tails[i]+'" stroke="#481735" stroke-width="1.5" fill="#ff4629" paint-order="stroke"/>'+draw(fold[i],'#ffb35b');
-const loopCss='<style>@media(prefers-reduced-motion:no-preference){.foxFold{animation:foxWind .84s steps(1,end) infinite}.scout{animation:watch 5s ease-in-out infinite}.opticPulse{animation:iris 3s steps(5) infinite}@keyframes foxWind{0%{opacity:1}16.6667%,100%{opacity:0}}@keyframes watch{0%,100%{transform:translate(-21px,-14px)}19%{transform:translate(-24px,-19px)}43%{transform:translate(-22px,-16px)}76%{transform:translate(-20px,-12px)}}@keyframes iris{0%,22%,32%,100%{opacity:0}26%{opacity:1}}}</style>';
-function traveler({animate=false,frame=0,companion=true}={}){
- const tail=animate?tails.map((_,i)=>'<g class="foxFold" opacity="'+(i===0?1:0)+'" style="animation-delay:-'+((6-i)%6*.14).toFixed(2)+'s">'+scarf(i)+'</g>').join(''):scarf(frame%6);
+const loopCss='<style>@media(prefers-reduced-motion:no-preference){.foxFold{animation:foxWind .84s steps(1,end) infinite}.scout{animation:watch 5s ease-in-out infinite}.campBack .foxFold{animation-duration:1.8s}.campBack .scout{animation-duration:7s}@keyframes foxWind{0%{opacity:1}16.6667%,100%{opacity:0}}@keyframes watch{0%,100%{transform:translate(-21px,-14px)}19%{transform:translate(-24px,-19px)}43%{transform:translate(-22px,-16px)}76%{transform:translate(-20px,-12px)}}}</style>';
+function traveler({animate=false,frame=0,companion=true,firelight=null}={}){
+ const camp=!!firelight;
+ const tail=animate?tails.map((_,i)=>'<g class="foxFold" opacity="'+(i===0?1:0)+'" style="animation-delay:-'+((6-i)%6*(camp ? .3 : .14)).toFixed(2)+'s">'+scarf(i)+'</g>').join(''):scarf(frame%6);
  const friend=companion?'<g class="scout" transform="translate(-22 -16)">'+scout+'</g>':'';
- const shine=animate?'<g class="opticPulse" opacity="0">'+at(glint,-3,-18,.56)+'</g>':'';
- return (animate?loopCss:'')+friend+tail+field+shine;
+ const body=camp?'<ellipse rx="13" ry="1.5" fill="#040716"/>'+
+  '<g transform="translate(0 2) scale(-.82 .75)">'+tail+'</g>'+seated+firelight(rim):tail+standing;
+ return (animate?loopCss:'')+'<g class="'+(camp?'campBack':'trailBack')+'">'+(camp?at(friend,-4,0):friend)+body+'</g>';
 }
 module.exports={portrait,traveler,optic,scout,sprite};
