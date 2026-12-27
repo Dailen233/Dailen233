@@ -26,15 +26,8 @@ const pct=t=>+(t*12.5).toFixed(5)+'%';
 const spark=(x,y,c)=>fill(box(x-2,y,5,1)+box(x,y-2,1,5),c);
 const star=(x,y,c)=>fill('M'+x+' '+y+'l2 5 4 2-4 2-2 5-2-5-4-2 4-2z',c);
 const {traveler}=require('./traveler.cjs');
-// Draw Dailen on a 17-row grid, with serifs cut into the outline.
-const glyphs=[
- ['M0 0H9V1H11V2H12V4H13V13H12V15H11V16H9V17H0V16H1V1H0ZM5 2V15H8V14H9V3H8V2Z',13],
- ['M1 5H9V6H10V7H11V16H12V17H8V16H7V17H2V16H1V15H0V11H1V10H3V9H7V7H3V8H1ZM4 11V15H6V14H7V11Z',12],
- ['M1 1H2V0H4V1H5V3H4V4H2V3H1ZM0 5H5V15H6V17H0V16H1V7H0Z',6],
- ['M0 1H2V0H5V15H6V16H7V17H0V16H1V2H0Z',7],
- ['M2 5H9V6H10V7H11V12H4V14H5V15H9V14H11V16H10V17H2V16H1V15H0V7H1V6H2ZM4 8V10H7V7H5V8Z',11],
- ['M0 5H4V6H5V5H10V6H11V7H12V16H13V17H8V8H7V7H6V8H5V16H6V17H0V16H1V7H0Z',13]
-];
+const {texture,letter}=require('./lettering.cjs');
+const widths=[13,12,6,7,11,13];
 const coords=[0,15,29,38,47,60];
 const colors=[
  ['#fffdeb','#ffecab','#ffd270','#ff9852','#e85547'],
@@ -113,38 +106,25 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
  defs+='<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#070e20" stop-opacity=".55"/><stop offset="1" stop-color="#070e20" stop-opacity="0"/></linearGradient>';
  for(let i=0;i<colors.length;i++){
   if(selected!==null&&i!==selected&&i!==previous)continue;
-  defs+='<linearGradient id="color'+i+'" x2="0" y2="1">'+colors[i].map((c,k)=>'<stop offset="'+k/5+'" stop-color="'+c+'"/><stop offset="'+(k+1)/5+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+  defs+=texture(i);
  }
  defs+='<radialGradient id="firefly"><stop stop-color="#ffffb8"/><stop offset=".24" stop-color="#eaff62" stop-opacity=".67"/><stop offset="1" stop-color="#affd49" stop-opacity="0"/></radialGradient>';
  const mote=rect(-5,-5,10,10,'url(#firefly)')+rect(-.5,-.5,1,1,'#ffffff');
  // Share the outlines between scenes. No web font or external SVG reference.
  const define=svg=>{defs+=svg};
- glyphs.forEach(([d],i)=>define('<path id="letter'+i+'" fill-rule="evenodd" d="'+d+'"/>'));
- arrivals.terminal.forEach((d,i)=>define('<path id="mono'+i+'" fill-rule="evenodd" d="'+d+'"/>'));
  const seam='M-80 -18L8 -23L98 -17';
  define('<clipPath id="north"><path d="'+seam+'V-88H-80Z"/></clipPath><clipPath id="south"><path transform="translate(0 -1)" d="'+seam+'V22H-80Z"/></clipPath>');
  const split=ch=>['north','south'].map(part=>group(ch,'clip-path="url(#'+part+')"'));
  function word(id){
   let s='';
-  for(const [i,[,width]] of glyphs.entries()){
-   const mono=id===19, w=mono?9:width;
-   const path=(c,stroke='')=>'<use xlink:href="#'+(mono?'mono':'letter')+i+'" fill="'+c+'"'+(stroke?' stroke="'+stroke+'" stroke-width="1.05"':'')+'/>';
-   const depth=id<12?['#753266','#095367','#3b3a9a','#a91738','#75061c','#0b5087','#a33745','#542d9b','#933345','#98264f','#513084','#8f4323'][id]:arrivals.palette[id-12][5];
-   const edge=id===13?'#ffedd1':ink;
-   let ch=(mono?at(path(depth),0,.9):at(path(ink,ink),0,1.52)+at(path(depth,ink),0,.82)+path(edge,edge))+path('url(#color'+id+')');
-   if(id===1){
-    const x=[1,6,2,2,6,8][i],y=[0,5,0,0,5,5][i];
-    ch+=at(fill('M0 0V-1H-1V-2H-3V-1H-2V0ZM0 0H2V-1H3V-2H4V-3H1V-2H0Z','#9af97e')+rect(1,-2,2,.5,'#eeff92'),x,y,.82);
-   }else if(id===2){
-    const x=i===0?2:i===3?2:1,y=i===0||i===3||i===2?0:5;
-    ch+=rect(x,y-.5,w-3,.7,'#fff');
-    if(w>7)ch+=fill('M2 17h1v2H2zM4 17h.7v3H4z','#adefff');
-   }else if(id===3){
-    const x=i===0?3:i===1?9:3;
-    ch+=at(fill('M0 0h.7v2h-.8v1h.5v1.5H0V3.2h-.65V1.7H0Z','#ba2b36'),x,12);
+  for(const [i,width] of widths.entries()){
+   const mono=id===19,w=mono?9:width;
+   let ch=letter(id,i,w);
+   if(id===3){
+    const vein=['M1 4L3 6L2 8L4 10','M6 6L7 7L10 8L9 10','M2 8L4 10L3 12L4 14','M2 3L4 5L3 6','M3 8L2 10L4 11','M7 5L8 7L10 8L9 10'][i];
+    const heat=fill(vein,'none','stroke="#fff6af" stroke-width=".53"');
+    ch+=cycle(heat,'wink',1.95+i*.16,-i*.41,'opacity=".72"');
    }
-   if(id===4)ch+=fill('M1 16H3V18H2V19H1Z','#d7103a');
-   if(id===9)ch+=at(fill('M-1 -1H0V-2H1V-1H2V0H1V1H0V2H-1V1H-2V0H-1Z','#ffdfe9')+rect(-.5,-.5,1,1,'#ff82a2'),w-1,i===0||i===3||i===2?1:6,.83);
    let t=.95+i*.165;
    const x=mono?-89+i*29.7:(coords[i]-36.5)*2.7, y=-45.9;
    ch=at(ch,0,y,2.7);

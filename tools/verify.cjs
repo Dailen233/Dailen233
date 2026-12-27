@@ -35,6 +35,13 @@ function checkReferences(art,file){
 }
 checkReferences(svg,'dailen.svg');
 const keys=[...svg.matchAll(/@keyframes show(\d+)\{(.*?)\}\}/g)].map(m=>[...m[2].matchAll(/([0-9.]+)%\{opacity:(\d)/g)].map(a=>[+a[1],+a[2]]));
+const {pens}=require('./lettering.cjs');
+assert.equal(new Set(pens.map(p=>p[6])).size,maps.length);
+assert.equal(new Set(pens.map(p=>p[0].join('|'))).size,maps.length);
+for(const {id} of maps){
+ assert.equal(pens[id][0].length,6);
+ assert(svg.includes('id="pen'+id+'"'));
+}
 const samples=[];
 const duration=route.length*seconds;
 for(let t=0;t<duration*100;t++){
