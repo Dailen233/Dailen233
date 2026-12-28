@@ -63,7 +63,7 @@ function canvas(w,h){
 const W=384,H=156,night=0x070e20;
 function landscape(id){
  seed=713+id*914;
- const {pixel:p,rect:r,line:l,disk:d,glow:g,png,get}=canvas(W,H);
+ const ground=[],ctx=canvas(W,H); const {pixel:p,rect:r,line:l,disk:d,glow:g,png,get}=ctx;
  const castle=id===0,woods=id===1,snow=id===2,fire=id===3;
  const palettes=[
  [0x100e31,0x2e2159,0x79407e,0xf66970,0xffb56a],
@@ -267,6 +267,7 @@ function landscape(id){
    let edge=Math.abs(x-192)/192;
    let y=round(142-32*edge**4-10*Math.exp(-(((x-192)/33)**2))+Math.sin(x*.134)*1.7)+int(3);
    if(Math.abs(x-192)<12)y=132;
+   ground[x]=y;
    r(x,y,1,H-y,night);
    let light=[0x3d406e,0x148368,0xa5d9ff,0xe84922][id];
    r(x,y,1,1+int(3),light,.85);
@@ -280,6 +281,7 @@ function landscape(id){
    if(fire)l(x,y,x+int(7),y-int(30),night);
    if(castle||snow)pine(x,y,Math.floor(42*(Math.abs(x-192)/192)**4)+int(12),night);
  }
+ require("./terrain.cjs")(id,ground,[0x5965a4,0x16885d,0x6398ee,0xe84922][id],ctx);
  for(let i=0;i<8;i++)r(0,148+i,384,1,night,i/7);
  return png(true);
 }

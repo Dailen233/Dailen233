@@ -37,10 +37,13 @@ function expanse(id){
   }
  }
  function ledge(top,edge,c=night){
+  const ground=[];
   for(let x=0;x<W;x++){
    const h=abs(x-192)<16?132:min(151,round(top(x))+I(3),round(127+.35*abs(x-192))+I(2));
+   ground[x]=h;
    r(x,h,1,156-h,c);r(x,h,1,1+I(2),edge,.78);if(I(3)===0)r(x,h+3,1,I(8),edge,.2);
   }
+  require("./terrain.cjs")(id,ground,edge,ctx);
  }
  function cloud(x,y,s,c1,c2,c3){
   const clumps=[];
@@ -395,6 +398,8 @@ function expanse(id){
    const x=114+7*i+j,y=120+j*3;r(x,y,6,2,pick([0x685775,0x62899c,0x457b83]));
   }
   r(141,129,102,2,0x947983);r(0,132,W,24,night);r(0,132,W,2,0x9a5059);
+  for(let i=0;i<24;i++){const x=I(380),y=134+I(10);r(x,y,3+I(19),1,0xa9554a,.29)}
+  for(let x of [261,267,273]){r(x,113,4,2,0x162136);p(x+1,113,0x78ffbc)}
  }
  for(let i=0;i<10;i++)r(0,146+i,W,1,night,i/9);
  return ctx.png(true);

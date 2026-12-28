@@ -1,11 +1,16 @@
 {
-  "about": [],
+  "about": [
+    "North China Electric Power University",
+    "Software Engineering · Undergraduate",
+    "I love coding, music and football.",
+    "Manchester City is my team."
+  ],
   "focus": "",
   "links": {
     "website": "",
     "writing": "",
     "resume": "",
-    "contact": ""
+    "contact": "mailto:1327714119@qq.com"
   },
   "highlights": [],
   "articles": [],

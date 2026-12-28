@@ -72,7 +72,7 @@ function checkOutput(files,cfg){
  const active=map.filter(k=>cfg.links[k]);
  const refs=hrefs(md);
  assert.equal(refs.shift(),"./scenes/README.md");
- assert.equal(refs.length,3+cfg.contributions.length+linked.length+active.length);
+ assert.equal(refs.length,3+cfg.contributions.length+linked.length+active.length+Number(cfg.links.contact.startsWith('mailto:')));
  assert(md.includes("JobInsight")&&!refs.some(url=>/jobinsight/i.test(url)));
  for(const {repo,pr} of cfg.contributions)assert(refs.includes('https://github.com/'+repo+'/pull/'+pr));
  for(const row of linked)assert(refs.includes(row.url));

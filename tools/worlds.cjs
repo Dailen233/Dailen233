@@ -11,7 +11,7 @@ const skies=[
  [0x091327,0x164453,0x2c8086,0xffc170,0x64332c]
 ];
 function map(id){
- const {pixel:p,rect:r,line:l,disk:d,glow:g,png,get}=canvas(384,156);
+ const ctx=canvas(384,156); const {pixel:p,rect:r,line:l,disk:d,glow:g,png,get}=ctx;
  let seed=id*3017;
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const I=n=>Math.floor(rand()*n),pick=a=>a[I(a.length)],{sin,cos,abs,round,sqrt,PI}=Math;
@@ -56,11 +56,14 @@ function map(id){
   }
  }
  function ledge(c,edge,shape){
+  const ground=[];
   loop(384,x=>{
    let u=abs(x-192),y=u<15?132:Math.min(150,round(shape(x,u))+I(3));
+   ground[x]=y;
    r(x,y,1,156-y,c);r(x,y,1,1+I(3),edge,.79);
    if(I(4)===0)r(x,y+4,1,I(11),edge,.25);
   });
+  require("./terrain.cjs")(id,ground,edge,ctx);
  }
  if(id===4){
   // Blood moon, spires, a broken viaduct and ravens' perches.

@@ -155,13 +155,13 @@ function twinkle(points){
  return style+points.map(([x,y,delay])=>'<g class="glint" opacity="0" style="animation-delay:-'+delay+'s">'+at(light,x,y)+'</g>').join('');
 }
 function portrait(width,small,{about,focus},play){
- const size=small?24:22;
+ const size=small?22:20;
  function copy(max){
-  const lines=about.flatMap(s=>wrap(s,max,size).map(t=>[t,white]));
+  const lines=about.flatMap((s,i)=>wrap(s,max,size).map(t=>[t,i===0?gold:white]));
   if(focus.trim())for(const t of wrap('Focus · '+focus.trim(),max,size))lines.push([t,gold]);
   return lines;
  }
- const compact=copy(456);
+ const compact=copy(470);
  const inline=!small && compact.length<=4 && compact.length>0;
  const lines=inline?compact:copy(width-48);
  const extra=inline||!lines.length?0:lines.length*34+30;
@@ -301,6 +301,14 @@ function renderPanels(config=data){
   const url=checkedUrl(config.links[key],key==='contact');
   return image(key,label,(w,s,play)=>destination(i,w,s,!!url,play),url,i);
  }).join(''));
+ if(config.links.contact.startsWith('mailto:')){
+  const address=config.links.contact.slice(7);
+  tags.push(image('email',address,(w,small)=>{
+   const x=w/2;
+   const bar=rect(48,22,x-222,1,blue)+gem(x-165,22,.68);
+   return [54,bar+mirror(bar,w,0,-1,1)+text(x,30,address,small?25:23,gold,550,center)];
+  },config.links.contact));
+ }
  tags.push(image('camp','',footer));
  out['README.md']='<div>\n  '+tags.join('\n  ')+'\n</div>\n';
  return out;
