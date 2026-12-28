@@ -1,3 +1,4 @@
+const {dialogue,contacts}=require('./dialogue.cjs');
 const fs=require('node:fs'),path=require('node:path');
 const {ink,gold,bronze,blue,pale,rect,draw,at,mirror,gem,rails,cap,inset}=require('./frame.cjs');
 const {vista}=require('./vistas.cjs');
@@ -174,11 +175,17 @@ function portrait(width,small,{about,focus},play){
  return [172+extra,inset(width,172+extra,'#0e1a31','#7e684c',gold)+sky+face+stars+
   rect(6,168,width-12,2,bronze)+copySvg];
 }
+function talk(w,small,lines,index,play){
+ const width=w-(small?60:84);
+ const sky=picture(observatory(small,true),6,4,width-12,164)+at(portraitArt,10,168-46*3.4,3.4)+nightSky(small,true,play);
+ const [h,art]=dialogue(lines,index,w,sky);
+ return [h+78,title('ABOUT',w,40)+at(art,0,78)];
+}
 function profile(w,small,data,play){
  const margin=small?30:42, gap=small?14:16, box=small?205:184;
  const cols=small?2:4, width=w-2*margin,cell=(width-(cols-1)*gap)/cols;
- const [h,art]=portrait(width,small,data,play);
- let s=title('ABOUT',w,40)+at(art,margin,78);
+ const [h,art]=data.dialogue?[0,""]:portrait(width,small,data,play);
+ let s=data.dialogue?'':title('ABOUT',w,40)+at(art,margin,78);
  const y=78+h+90;
  s+=title('TECH STACK',w,y-38);
  technologies.forEach((t,i)=>{s+=at(slot(i,cell,box,small,play),margin+i%cols*(cell+gap),y+Math.floor(i/cols)*(box+gap))});
@@ -271,19 +278,37 @@ function prepare(kind,item){
 
 function renderPanels(config=data){
  const out={},tags=['<a href="./scenes/README.md" title="Choose a scene"><img align="left" width="100%" src="./assets/dailen.svg" alt="Dailen · Open the scene gallery" /></a>'];
- function image(name,alt,art,url='',tile=null){
+ function image(name,alt,art,url='',tile=null,parts=4){
   for(const w of [960,640]){
-   const small=w===640,width=tile===null?w:w/4;
+   const small=w===640,width=tile===null?w:w/parts;
    const play=motion();
    const [h,content]=art(w,small,play);
    const border=tile===null?rails(h,w):at(rails(h,w),-tile*width,0);
    out['assets/'+name+(small?'-small':'')+'.svg']='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+width+'" height="'+h+'" viewBox="0 0 '+width+' '+h+'">\n'+play.css()+rect(0,0,width,h,ink)+(tile===null?border:'')+'\n'+content+(tile===null?'':border)+'\n</svg>\n';
   }
-  const layout=tile===null?'align="left" width="100%"':'align="top" width="25%"';
+  const layout=tile===null?'align="left" width="100%"':'align="top" width="'+100/parts+'%"';
   const pic='<picture><source media="(max-width: 959px)" srcset="./assets/'+name+'-small.svg" /><img '+layout+' src="./assets/'+name+'.svg" alt="'+escape(alt)+'" /></picture>';
   return url?'<a href="'+escape(url)+'">'+pic+'</a>':pic;
  }
- const intro=['About',...config.about,config.focus&&'Focus · '+config.focus,'Tech stack',
+ const lines=config.dialogue;
+ if(lines){
+  const labels=lines.map(s=>s.replaceAll('|',' '));
+  tags.push('<a name="about"></a>'+image('talk',labels.join(' ')+' Click for manual mode.',(w,s,p)=>talk(w,s,lines,null,p),'./dialogue/1.md'));
+  for(let i=0;i<lines.length;i++){
+   const next=(i+1)%lines.length+1;
+   const pic=image('line-'+(i+1),labels[i]+' · Next',(w,s,p)=>talk(w,s,lines,i,p),'./'+next+'.md').replaceAll('./assets/','../assets/').replace('align="left" ','');
+   out['dialogue/'+(i+1)+'.md']=pic+'\n\n[← Back](./'+((i+lines.length-1)%lines.length+1)+'.md) · '+(i+1)+' / '+lines.length+' · [Next →](./'+next+'.md) · [Auto](https://github.com/Dailen233#about)\n\n[Email]('+checkedUrl(config.links.contact,true)+') · WeChat `'+config.wechat+'`\n';
+  }
+ }
+ if(config.links.contact?.startsWith('mailto:')){
+  const address=config.links.contact.slice(7);
+  const mail=checkedUrl(config.links.contact,true);
+  if(config.wechat){
+   tags.push(image('email',address,w=>contacts(w,'Email',address,false),mail,0,2)+
+    image('wechat','WeChat '+config.wechat,w=>contacts(w,'WeChat',config.wechat,true),'',1,2));
+  }else tags.push(image('email',address,w=>[54,text(w/2,30,address,23,gold,550,center)],mail));
+ }
+ const intro=['About',...(config.about||[]),config.focus&&'Focus · '+config.focus,'Tech stack',
   ...technologies.map(([name,sub])=>(name==='CV'?'CV (Computer Vision)':name)+' — '+sub),'Selected projects'].filter(Boolean);
  tags.push(image('profile',intro.join(' · '),(w,s,play)=>profile(w,s,config,play)));
  projects.forEach((p,i)=>tags.push(image(p.file,p.name+' — '+p.detail+' '+p.stack,(w,s,play)=>project(i,w,s,play),p.repo?'https://github.com/'+p.repo:'')));
@@ -301,19 +326,12 @@ function renderPanels(config=data){
   const url=checkedUrl(config.links[key],key==='contact');
   return image(key,label,(w,s,play)=>destination(i,w,s,!!url,play),url,i);
  }).join(''));
- if(config.links.contact.startsWith('mailto:')){
-  const address=config.links.contact.slice(7);
-  tags.push(image('email',address,(w,small)=>{
-   const x=w/2;
-   const bar=rect(48,22,x-222,1,blue)+gem(x-165,22,.68);
-   return [54,bar+mirror(bar,w,0,-1,1)+text(x,30,address,small?25:23,gold,550,center)];
-  },config.links.contact));
- }
  tags.push(image('camp','',footer));
  out['README.md']='<div>\n  '+tags.join('\n  ')+'\n</div>\n';
  return out;
 }
 module.exports={renderPanels};
 if(require.main===module){
+ fs.mkdirSync(path.join(__dirname,'../dialogue'),{recursive:true});
  for(const [name,content] of Object.entries(renderPanels()))fs.writeFileSync(path.join(__dirname,'..',name),content);
 }

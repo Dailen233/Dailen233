@@ -1,10 +1,4 @@
 {
-  "about": [
-    "North China Electric Power University",
-    "Software Engineering · Undergraduate",
-    "I love coding, music and football.",
-    "Manchester City is my team."
-  ],
   "focus": "",
   "links": {
     "website": "",
@@ -27,5 +21,15 @@
       "title": "Fixed stale PID handling on Docker restart",
       "short": "Fixed Docker restart failures"
     }
+  ],
+  "wechat": "dailen233",
+  "dialogue": [
+    "Hey, I'm Dailen!|Glad you stopped by.",
+    "I'm a software engineering|undergrad at NCEPU.",
+    "That's short for North China|Electric Power University.",
+    "I love turning a small idea|into something I can run.",
+    "Away from the keyboard,|I'm usually listening to music.",
+    "On match days, I'm cheering|for Manchester City!",
+    "What are you working on?|I'd love to hear about it."
   ]
 }

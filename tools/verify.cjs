@@ -72,6 +72,7 @@ function checkOutput(files,cfg){
  const active=map.filter(k=>cfg.links[k]);
  const refs=hrefs(md);
  assert.equal(refs.shift(),"./scenes/README.md");
+ if(cfg.dialogue)assert.equal(refs.shift(),"./dialogue/1.md");
  assert.equal(refs.length,3+cfg.contributions.length+linked.length+active.length+Number(cfg.links.contact.startsWith('mailto:')));
  assert(md.includes("JobInsight")&&!refs.some(url=>/jobinsight/i.test(url)));
  for(const {repo,pr} of cfg.contributions)assert(refs.includes('https://github.com/'+repo+'/pull/'+pr));
@@ -81,15 +82,24 @@ function checkOutput(files,cfg){
   assert.equal(md.includes('assets/'+key+'.svg'),cfg[key].length>0);
  }
  const used=new Set([...md.matchAll(/src(?:set)?="\.\/(.*?)"/g)].map(m=>m[1]));
+ if(cfg.dialogue)for(const [i,line] of cfg.dialogue.entries()){
+  const page=files["dialogue/"+(i+1)+".md"];
+  assert(page.includes("href=\"./"+((i+1)%cfg.dialogue.length+1)+".md\""));
+  for(const suffix of [".svg","-small.svg"]){
+   const file="assets/line-"+(i+1)+suffix;
+   assert(page.includes("../"+file));used.add(file);
+   assert(files[file].includes("class=\"letter\""));
+  }
+ }
  assert(used.delete('assets/dailen.svg'));
  assert.deepEqual([...used].sort(),Object.keys(files).filter(name=>name.endsWith('.svg')).sort());
- assert.equal((md.match(/max-width: 959px/g)||[]).length,used.size/2);
+ assert.equal((md.match(/max-width: 959px/g)||[]).length,(used.size/2-(cfg.dialogue?.length||0)));
  assert.equal((md.match(/width="25%"/g)||[]).length,4);
- assert.equal((md.match(/<picture>/g)||[]).length*2,used.size);
+ assert.equal((md.match(/<picture>/g)||[]).length*2,used.size-2*(cfg.dialogue?.length||0));
  for(const name of used){
   const art=files[name],small=name.endsWith('-small.svg');
   const tile=map.some(key=>name==='assets/'+key+(small?'-small':'')+'.svg');
-  const width=(small?640:960)/(tile?4:1);
+  const width=(small?640:960)/(tile?4:cfg.wechat&&/^assets\/(email|wechat)/.test(name)?2:1);
   assert(art.split('\n')[0].includes('width="'+width+'"'),name);
   assert(!/(主手|副手|饰品|EQUIPMENT|ACHIEVEMENTS|undefined|NaN|<script\b|<foreignObject\b)/.test(art.replace(/data:image\/png;base64,[^"]+/g,'')),name);
   checkReferences(art,name);
@@ -102,8 +112,9 @@ function checkOutput(files,cfg){
 checkOutput(panels,config);
 const {phase,period}=require('./insignia.cjs');
 const effects={
+ talk:['finder'],
  jobinsight:['commute','rooftop'],
- profile:['steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus','finder'],
+ profile:['steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus'],
  'fast-https':['beamTurn','lampTurn','waterline'],dsh:['packet','uplink','answer'],
  'fire-x':['steam','grid276','grid404'],camp:['flame','firelight','meteor']
 };
@@ -118,7 +129,7 @@ for(const suffix of ['.svg','-small.svg']){
    assert(art.includes('@keyframes '+name+'{')&&art.includes('class="'+name+'"'),panel+' '+name);
   }
  }
- const profile=panels['assets/profile'+suffix];
+ const profile=panels["assets/profile"+suffix]+panels["assets/talk"+suffix];
  for(const [i,key] of ['iceEdge','crystalLight','arrowLight','lensGlint'].entries()){
   const offset=+profile.split('class="'+key+'" opacity="0" style="animation-delay:-')[1]?.split('s"')[0];
   assert(Math.abs(offset-phase(i))<.001);
