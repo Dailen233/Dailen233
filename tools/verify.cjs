@@ -86,7 +86,7 @@ function checkOutput(files,cfg){
   const page=files["dialogue/"+(i+1)+".md"];
   assert(page.includes("href=\"./"+((i+1)%cfg.dialogue.length+1)+".md\""));
   for(const suffix of [".svg","-small.svg"]){
-   const file="assets/line-"+(i+1)+suffix;
+   const file="assets/observatory-line-"+(i+1)+suffix;
    assert(page.includes("../"+file));used.add(file);
    assert(files[file].includes("class=\"letter\""));
   }
@@ -112,7 +112,7 @@ function checkOutput(files,cfg){
 checkOutput(panels,config);
 const {phase,period}=require('./insignia.cjs');
 const effects={
- talk:['finder'],
+ observatory:['finder'],
  jobinsight:['commute','rooftop'],
  "tech-stack":['steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus'],
  'fast-https':['beamTurn','lampTurn','waterline'],dsh:['packet','uplink','answer'],
@@ -129,7 +129,7 @@ for(const suffix of ['.svg','-small.svg']){
    assert(art.includes('@keyframes '+name+'{')&&art.includes('class="'+name+'"'),panel+' '+name);
   }
  }
- const profile=panels["assets/tech-stack"+suffix]+panels["assets/talk"+suffix];
+ const profile=panels["assets/tech-stack"+suffix]+panels["assets/observatory"+suffix];
  for(const [i,key] of ['iceEdge','crystalLight','arrowLight','lensGlint'].entries()){
   const offset=+profile.split('class="'+key+'" opacity="0" style="animation-delay:-')[1]?.split('s"')[0];
   assert(Math.abs(offset-phase(i))<.001);

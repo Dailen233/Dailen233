@@ -293,10 +293,10 @@ function renderPanels(config=data){
  const lines=config.dialogue;
  if(lines){
   const labels=lines.map(s=>s.replaceAll('|',' '));
-  tags.push('<a name="about"></a>'+image('talk',labels.join(' ')+' Click for manual mode.',(w,s,p)=>talk(w,s,lines,null,p),'./dialogue/1.md'));
+  tags.push('<a name="about"></a>'+image('observatory',labels.join(' ')+' Click for manual mode.',(w,s,p)=>talk(w,s,lines,null,p),'./dialogue/1.md'));
   for(let i=0;i<lines.length;i++){
    const next=(i+1)%lines.length+1;
-   const pic=image('line-'+(i+1),labels[i]+' · Next',(w,s,p)=>talk(w,s,lines,i,p),'./'+next+'.md').replaceAll('./assets/','../assets/').replace('align="left" ','');
+   const pic=image('observatory-line-'+(i+1),labels[i]+' · Next',(w,s,p)=>talk(w,s,lines,i,p),'./'+next+'.md').replaceAll('./assets/','../assets/').replace('align="left" ','');
    out['dialogue/'+(i+1)+'.md']=pic+'\n\n[← Back](./'+((i+lines.length-1)%lines.length+1)+'.md) · '+(i+1)+' / '+lines.length+' · [Next →](./'+next+'.md) · [Auto](https://github.com/Dailen233#about)\n\n[Email]('+checkedUrl(config.links.contact,true)+') · WeChat `'+config.wechat+'`\n';
   }
  }
