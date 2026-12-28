@@ -186,7 +186,7 @@ function profile(w,small,data,play){
  const cols=small?2:4, width=w-2*margin,cell=(width-(cols-1)*gap)/cols;
  const [h,art]=data.dialogue?[0,""]:portrait(width,small,data,play);
  let s=data.dialogue?'':title('ABOUT',w,40)+at(art,margin,78);
- const y=78+h+90;
+ const y=(data.dialogue?0:78+h)+90;
  s+=title('TECH STACK',w,y-38);
  technologies.forEach((t,i)=>{s+=at(slot(i,cell,box,small,play),margin+i%cols*(cell+gap),y+Math.floor(i/cols)*(box+gap))});
  const bottom=y+(small?2*box+gap:box);
