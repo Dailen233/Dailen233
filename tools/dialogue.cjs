@@ -24,7 +24,7 @@ function type(s,x,y,k,color,delay){
 }
 function dialogue(lines,index,w,sky){
  const auto=index===null,small=w===640,m=small?30:42,b=w-2*m;
- const x=small?18:196,y=small?156:14,a=b-x-16,h=y+168;
+ const x=small?18:16,y=small?156:168,a=b-x-16,h=y+168;
  let art=inset(b,h,'#0c182f',bronze,gold)+sky;
  art+=at(inset(a,146,'#263957',bronze,gold)+at(inset(a-8,138,'#091529',blue,'#7691b2'),4,4),x,y);
  art+=at(inset(132,32,'#14233e',bronze,gold)+gem(15,16,.72)+type('Dailen',32,7,2.5,gold),x+14,y-10);
