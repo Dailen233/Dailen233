@@ -186,8 +186,8 @@ function profile(w,small,data,play){
  const cols=small?2:4, width=w-2*margin,cell=(width-(cols-1)*gap)/cols;
  const [h,art]=data.dialogue?[0,""]:portrait(width,small,data,play);
  let s=data.dialogue?'':title('ABOUT',w,40)+at(art,margin,78);
- const y=(data.dialogue?0:78+h)+90;
- s+=title('TECH STACK',w,y-38);
+ const y=data.dialogue?54:78+h+90;
+ s+=title('TECH STACK',w,y-(data.dialogue?27:38));
  technologies.forEach((t,i)=>{s+=at(slot(i,cell,box,small,play),margin+i%cols*(cell+gap),y+Math.floor(i/cols)*(box+gap))});
  const bottom=y+(small?2*box+gap:box);
  s+=title('SELECTED PROJECTS',w,bottom+52);
@@ -310,7 +310,7 @@ function renderPanels(config=data){
  }
  const intro=['About',...(config.about||[]),config.focus&&'Focus · '+config.focus,'Tech stack',
   ...technologies.map(([name,sub])=>(name==='CV'?'CV (Computer Vision)':name)+' — '+sub),'Selected projects'].filter(Boolean);
- tags.push(image('profile',intro.join(' · '),(w,s,play)=>profile(w,s,config,play)));
+ tags.push(image(lines?'tech-stack':'profile',intro.join(' · '),(w,s,play)=>profile(w,s,config,play)));
  projects.forEach((p,i)=>tags.push(image(p.file,p.name+' — '+p.detail+' '+p.stack,(w,s,play)=>project(i,w,s,play),p.repo?'https://github.com/'+p.repo:'')));
 
  for(const [kind,heading] of [['contributions','Open source'],['highlights','Highlights'],['articles','Recent writing']]){
