@@ -273,20 +273,7 @@ function expanse(id){
   }
   const dark=0x11152e;
   rock(43,93,72,0x132449);rock(366,98,41,0x132149);
-  for(let i=0;i<59;i++){
-   const y=44+i,b=round(5+i*.114);
-   r(53-b,y,b*2+1,1,i%24<12?0xa4384b:0xe2d3be);
-   r(53-b,y,b-1,1,0x201e44,.5);r(53+b-1,y,2,1,0xffbc74,.6);
-   if(i%18<5)r(55,y,2,1,0x1f3250);
-  }
-  r(42,42,23,4,dark);r(46,29,15,13,dark);r(48,32,11,8,0xffbe59);r(51,32,4,8,0xffffcf);
-  r(42,38,23,1,dark);for(let x=42;x<=64;x+=5)r(x,38,1,5,dark);
-  for(let i=0;i<12;i++)r(53-i,21+i,1+i*2,1,dark);
-  r(53,13,1,10,dark);p(53,13,0xff4851);g(53,36,24,0xffc33f,.83);g(53,36,11,0xffedaa,.87);
-  r(59,87,23,17,0xe9b384);r(61,92,20,12,0x273248);
-  for(let x=61;x<82;x+=6)r(x+1,95,3,4,0xffaf46);
-  for(let i=0;i<15;i++)r(70-i,76+i,2*i,1,0x862e45);
-  rock(30,100,68,night);rock(349,111,43,night);
+  require("./tempest.cjs")(ctx,I);
   for(let i=0;i<4;i++){
    const t=118+i*6;
    for(let x=0;x<W;x++){

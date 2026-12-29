@@ -185,8 +185,25 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
  if(id===18){
   const beam=fill('M0 -1L342 -18V18L0 1Z','#fff9c4','opacity=".24"')+fill('M0 0L342 -5V5Z','#fff4b4','opacity=".19"');
   back+=anim(beam,[[0,53,36,0,1,1,86],[.37,53,36,.91,1,1,46],[.68,53,36,1,1,1,30],[1.04,53,36,1,1,1,15],[1.85,53,36,1,1,1,6],[3.2,53,36,.53,1,1,-8],[5.3,53,36,.72,1,1,-2],[7.8,53,36,0,1,1,23]]);
-  const ship=fill('M-20 -4H20L12 2H-12Z',ink)+rect(0,-36,1,35,ink)+fill('M-2 -34L-15 -7H-2ZM3 -28L15 -8H3Z','#ece2c6')+rect(1,-36,9,3,'#ec544c');
-  back+=anim(ship,[[0,360,114,1,.81,.81,-4],[2,346,111,1,.85,.85,5],[4,330,115,1,.88,.88,-5],[6,312,111,1,.93,.93,6],[8,300,114,1,.97,.97,-3]]);
+  // A cutter running before the squall. The beam catches the canvas on both passes.
+  const canvas='M-2 -34L-3 -8H-17L-14 -16L-9 -25ZM2 -31L10 -24L15 -16L17 -9H2Z';
+  const rig=fill('M-21 -6L20 -6L16 0H-13Z',ink)+
+   fill('M-18 -5H18L16 -3H-15Z','#9f483b')+rect(-19,-6,38,1,'#ffc675')+
+   rect(-1,-39,2,34,ink)+rect(-2,-36,1,28,'#d4975a')+
+   fill('M-2 -37L-19 -6M1 -35L19 -6M-5 -8L-14 -5M2 -8L11 -5','none','stroke="#23394b" stroke-width=".7"')+
+   fill(canvas,'#ffdeb0')+fill('M-2 -34L-3 -8H-17L-14 -13H-6ZM2 -31L5 -15L17 -9H2Z','#88a6b5')+
+   fill('M2 -28L10 -23L14 -16L7 -18ZM-5 -25L-7 -14H-13Z','#fff4d2')+
+   fill('M2 -23L10 -22M2 -16L15 -15M-10 -21L-3 -20M-14 -15L-3 -14','none','stroke="#af7759" stroke-width=".6"')+
+   anim(fill(canvas,'#fffbc5'),[[.84,0,0,0],[1.14,0,0,.76],[1.61,0,0,0],[6.42,0,0,0],[6.96,0,0,.49],[7.39,0,0,0]])+
+   rect(4,-10,10,4,ink)+rect(3,-11,12,1,'#a34032')+rep(3,i=>rect(5+i*3,-9,2,2,'#ffd974'))+
+   rep(4,i=>rect(-10+4*i,-4,2,1,'#ffe4a6'))+
+   anim(fill('M0 0L6 -1L13 1L8 2L12 4L5 3H0Z','#ef4835')+rect(1,0,2,3,'#ffc368'),
+    Array.from({length:17},(_,i)=>[i/2,1,-38,1,i%2?.78:1,i%2?1:.7,i%2?-8:6]));
+  const wake=anim(rep(3,i=>rect(i*6,i,14-i*2,1,'#a2faff',.9-i*.18)),
+   Array.from({length:17},(_,j)=>[j/2,11+(j%2)*4,1+(j%2),j%2?.42:.84]));
+  const bow=anim(fill('M0 0h3v1H0ZM4 2h2v1H4ZM-2 3h3v1h-3ZM1 4h8v1H1Z','#dbffff'),
+   Array.from({length:17},(_,j)=>[j/2,-17+(j%2)*2,j%2?-5:-2,j%2?.95:.52,1,j%2?1:.46]));
+  back+=anim(wake+rig+bow,[[0,360,114,1,.81,.81,-4],[2,346,111,1,.85,.85,5],[4,330,115,1,.88,.88,-5],[6,312,111,1,.93,.93,6],[8,300,114,1,.97,.97,-3]]);
   for(let j=0;j<4;j++){
    let rain=rep(39,()=>'M'+int(448)+' '+(int(280)-120)+'l-2 5');
    front+=anim('<path d="'+rain+'" stroke="#c3e6ff" stroke-width=".58" opacity=".48"/>',[[0,int(20),0],[8,-54,111+j*12]]);
