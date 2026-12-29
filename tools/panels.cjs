@@ -1,3 +1,4 @@
+const {room}=require('./after-hours.cjs');
 const {shoreline,trim}=require('./foreground.cjs');
 const {dialogue,contacts}=require('./dialogue.cjs');
 const fs=require('node:fs'),path=require('node:path');
@@ -322,6 +323,7 @@ function renderPanels(config=data){
   rows.forEach((row,i)=>tags.push(image(kind+'-'+(i+1),[row.title,row.meta].filter(Boolean).join(' — '),
    (w,s)=>entry(kind,row,i,rows.length,w,s),row.url)));
  }
+ tags.push(image('after-hours','After Hours · A sleeping tabby, coffee and vinyl beside my desk on a rainy night.',(w,s)=>room(w,s,title)));
  tags.push(image('elsewhere','Elsewhere',w=>[70,title('ELSEWHERE',w,47)]));
  // Keep the four pictures adjacent so the landscape spans one line.
  tags.push(destinations.map(([key,label],i)=>{

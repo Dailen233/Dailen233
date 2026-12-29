@@ -110,8 +110,12 @@ function checkOutput(files,cfg){
  }
 }
 checkOutput(panels,config);
+const home=panels["README.md"];
+assert(home.indexOf("assets/contributions.svg") < home.indexOf("assets/after-hours.svg"));
+assert(home.indexOf("assets/after-hours.svg") < home.indexOf("assets/elsewhere.svg"));
 const {phase,period}=require('./insignia.cjs');
 const effects={
+ 'after-hours':['rain','bead','crossing','river','steam','purr','earFlick','tailTip','vinyl','listen'],
  observatory:['finder'],
  jobinsight:['drizzle','commute','rooftop'],
  "tech-stack":['mote','steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus'],
