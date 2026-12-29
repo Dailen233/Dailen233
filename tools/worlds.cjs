@@ -118,29 +118,7 @@ function map(id){
   }
   ledge(night,0x7bcc80,(x,u)=>132+17*sin(u*.04)-13*(u/192)**2);
  }
- if(id===7){
-  // Rain city with elevated rail and cables.
-  d(271,62,39,0xfa79a6);for(let j=57;j<103;j+=5)r(230,j,81,2,0x9c408a);
-  for(let layer=0;layer<3;layer++){
-   for(let x=-6;x<390;){
-    let w=6+I(19),y=57+layer*19-abs(x-192)*.16+I(27),c=[0x522568,0x2a1854,0x101539][layer];
-    r(x,y,w,147-y,c);r(x+4,y-I(10),w/2,12,c);r(x+5,y-14,1,16,c);p(x+5,y-14,0xff4374);
-    for(let j=y+3;j<132;j+=4)for(let i=1;i<w-2;i+=4)if(I(3)===0)r(x+i,j,2,2,pick([0x50d7fd,0xf36ca4,0x9140ca,0xffad77]),.42+.2*layer);
-    if(layer>0)r(x,y,1,I(56),pick([0x19f6ff,0xeb3cba]));
-    x+=w+I(3);
-   }
-  }
-  for(let x of [17,56,326,359]){
-    let y=25+I(29),c=x%2?0x33e7f1:0xff38a1;
-    r(x,y,15,41,night);r(x,y,14,1,c);r(x,y,1,41,c);r(x+14,y,1,41,c);r(x,y+40,15,1,c);
-    for(let j=0;j<3;j++){let a=y+6+j*11;r(x+3,a,9,2,c);r(x+4+I(6),a-2,2,8,c);r(x+4,a+4,6,1,c)}
-    g(x+7,y+20,24,c,.3);
-  }
-  for(let x=0;x<384;x++){let y=12+16*abs(sin(x*.018));p(x,y,night);p(x,y+4,night)}
-  r(0,110,384,6,night);r(0,110,384,1,0x52e7ff);for(let x=0;x<384;x+=42)r(x,115,5,22,night);
-  reflection(125,night,0xfa41ab);
-  ledge(night,0x35789b,(x,u)=>u>65?145:132);
- }
+ if(id===7)require("./neon.cjs").city(ctx,I);
  if(id===8){
   // The eclipse aligned above a sandstone gate.
   g(192,42,80,0xffca77,.9);d(192,42,32,0xfff2a3);d(192,42,30,0x301530);ring(192,42,37,0xffae62);

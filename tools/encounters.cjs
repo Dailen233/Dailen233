@@ -60,7 +60,7 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(flock('#494463'),[[1,392,31,0],[2,344,20],[6,117,31],[8,-24,11,0]]);
  }
  if(id===7||id===13||id===18){
-  for(let j=0;j<9;j++)ring([42,312,87,247,139,339,68,278,117][j],106+j*7%13,.5+j*.7,id===7?(j%2?'#fd7bce':'#65faff'):white);
+  for(let j=0;j<9;j++)ring((id===7?[42,312,87,296,16,339,68,362,51]:[42,312,87,247,139,339,68,278,117])[j],id===7?128+j%3*3:106+j*7%13,.5+j*.7,id===7?(j%2?'#fd7bce':'#65faff'):white);
  }
  if(id===8){
   const caravan=rep(3,j=>at(fill('M0 0V-7H2V-4H5V-6H8V-4H10V0H9V3H8V0H3V3H2V0Z','#401f36')+r(4,-8,2,4,ink)+r(4,-9,3,1,gold),j*16,0,1));

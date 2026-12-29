@@ -72,8 +72,11 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
   for(let j=0;j<3;j++)over+=anim(rep(4,()=>rect(int(100),int(20),14+int(33),1,'#fff',.64)),[[.1+j*.3,-160,49+j*13],[1.5+j*.3,395,44+j*12]]);
  }
  if(id===7){
-  const cars=rep(4,i=>at(rect(0,0,61,12,'#151a39')+rect(1,0,59,2,'#a9faff')+rect(1,9,58,1,'#ed42b0')+rep(7,k=>rect(3+8*k,3,6,4,k%3?'#5aeaff':'#f0ffff')),i*62,0));
-  behind+=anim(cars+rect(244,6,5,2,'#fff')+rect(-68,9,64,1,'#fe42bf'),[[.03,-262,98],[2.4,462,98]]);
+  behind+=require('./neon.cjs').commute({anim,fill,rect,rep,at,ink});
+  for(let j=0;j<6;j++){
+   const x=[123,263,147,236,108,272][j],t=1.7+j*.91;
+   over+=anim(fill('M-4 -3h1v2h1v1h-1v-1h-1ZM2 -2h1v-2h1v3H2Z','#85eaff'),[[t,x,130,0,.3],[t+.12,x,130,.95],[t+.4,x,130,0,1.5,.3]]);
+  }
   for(let j=0;j<4;j++)over+=anim(rep(56,()=>rect(int(410),int(251)-119, .55,3+int(6),'#91f5ff',.46)),[[0,int(8),0],[8,-28,108+j*17]]);
   for(let i=0;i<5;i++){
    let t=.56+i*.19;
