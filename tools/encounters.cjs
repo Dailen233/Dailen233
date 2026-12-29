@@ -10,9 +10,18 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
  const flock=(col)=>rep(3,i=>at(fill('M-5 -2h3v1h2v1h1v-1h2v-1h3v1H4v1H2v1h-3V0h-2v-1h-2Z',col),i*12,i===1?-5:2,1-i*.15));
  if(id===0){
   // A pair of pennants and a spreading fault in the water after impact.
-  for(const [x,c] of [[48,'#67ddff'],[338,'#ff8962']]){
+  for(const [x,c] of [[47,'#67ddff'],[337,'#ff8962']]){
    add(fill('M0 0h4v1h5v3H5V3H0Z',c),[[0,x,13,1,.9,1],[2,x,13,1,1.3,.7],[4,x,13,1,.72,1],[6,x,13,1,1.25,.8],[8,x,13,1,.9,1]]);
    shine(x,13,3+x/120,c);
+  }
+  // The strike travels back from the inner piers to both rose windows.
+  for(const [x,dir,col] of [[47,1,"#91faff"],[337,-1,"#ffad61"]]){
+   for(let j=4;j>=0;j--){
+    const u=x+16*j*dir,t=1.12+(4-j)*.19;
+    shine(u,93,t,gold,.82);
+    add(r(-3,0,7,1,col)+r(-1,2,4,1,gold),[[t,u,114,0],[t+.28,u,115,.94],[t+.93,u+dir*2,119,0]]);
+   }
+   shine(x,50,2.09,col,1.46);
   }
   for(let j=0;j<3;j++)ring(192,107+j*2,.93+j*.24,gold);
   add(flock(ink),[[2,60,29,0],[3,87,22,1],[6,175,33,.88],[7.7,235,19,0]]);

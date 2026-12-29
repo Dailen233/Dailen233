@@ -191,35 +191,7 @@ function landscape(id){
     r(x,y,1+int(11),1,fire?0xff5624:woods?0x55ffc3:castle&&x>190?0xffab87:0x98ddff,.15+rnd()*.35);
    }
  }
- function tower(x,base,w,h,c,light,flag){
-   let y=base-h;
-   r(x-w,y,2*w+1,h,c);r(x-w,y,2,h,light,.5);
-   r(x-w-1,y,w*2+3,2,c);
-   for(let i=0;i<=w+1;i++){
-    r(x-i,y-(w+1-i)*2-1,1,(w+1-i)*2+1,light);
-    r(x+i,y-(w+1-i)*2-1,1,(w+1-i)*2+1,c);
-   }
-   const top=y-(w+1)*2;
-   if(flag){l(x,top,x,top-8,c);r(x+1,top-8,6,3,flag);r(x+5,top-7,4,3,flag)}
-   for(let j=y+3;j<base-2;j+=6)for(let i=x-w+2;i<x+w;i+=3)if(int(4))r(i,j,1,2,pick([0xffd893,0xfff7c3,light]));
- }
- if(castle){
-  for(let q=0;q<2;q++){
-   let x=q?337:47,c=q?0x291537:0x101d4a,light=q?0x88324a:0x2056a1;
-   for(let i=0;i<15;i++)tower(x-36+int(70),92,2+int(4),12+int(21),light,c);
-   tower(x,90,7,53,c,light,q?0xff644b:0x4de7ff);
-   tower(x-15,93,4,41,c,light);tower(x+13,93,4,38,c,light);
-   r(x-28,76,57,19,c);
-   for(let i=-28;i<29;i+=4)r(x+i,74,2,3,c);
-   for(let i=-24;i<25;i+=4)r(x+i,80,1,3,0xffe799);
-   tower(x+26,95,5,30,c,light);tower(x-25,95,5,26,c,light);
-   for(let i=-53;i<=53;i++){
-    const y=87+round(Math.max(0,Math.abs(i)-27)*.96)+int(3);
-    r(x+i,y,1,118-y,c);if(int(4)===0)r(x+i,y,1,int(16),light,.58);
-   }
-   for(let i=0;i<7;i++)pine(x-50+int(103),112,15+int(23),c);
-  }
- }
+ if(castle)require("./kingdoms.cjs")(ctx,int);
  if(woods){
   for(let q=0;q<2;q++)for(let k=0;k<5;k++){
    let x=q?381-k*18:3+k*18;
