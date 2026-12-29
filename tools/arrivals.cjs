@@ -179,6 +179,22 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
   }
  }
  if(id===19){
+  // Glass beads follow each pane, never passing over the bezel or the lamp.
+  for(const [x,y,t,h] of [[18,24,.3,32],[50,26,1,23],[61,34,2.8,32],[6,45,1.9,47],[326,21,2,25],[366,18,.7,23],[382,31,3,45]]){
+   const bead=rect(0,-6,1,6,'#96cfff',.33)+rect(0,0,1,2,'#d5faff');
+   back+=anim(bead,[[t,x,y,0],[t+.55,x,y+2,.88],[t+2,x,y+4,.56],[t+2.7,x,y+h*.74,.93],[t+3.9,x,y+h,0]]);
+  }
+  for(let j=0;j<5;j++){
+   let t=.3+j*.79,x=331+j*8;
+   front+=anim(rect(0,0,1,1,'#fff6bc'),[[t,x,92,0],[t+1,x+3,81,.91],[t+2.9,x-1,68,0]]);
+  }
+  // The face of the tube brightens with the keystrokes.
+  const phase=[[0,0,0,0]];
+  for(let j=0;j<6;j++)phase.push([.56+j*.215,0,0,.14+j*.07]);
+  phase.push([3,0,0,.42],[6,0,0,.47],[7.95,0,0,0]);
+  back+=anim('<ellipse cx="192" cy="66" rx="107" ry="33" fill="url(#tubeBloom)"/>',phase);
+  define('<radialGradient id="tubeBloom"><stop stop-color="#40ffc2" stop-opacity=".46"/><stop offset="1" stop-color="#16ceab" stop-opacity="0"/></radialGradient>');
+  front+=anim(rect(289,105,7,4,'#9effd2'),[[0,0,0,0],[1.8,0,0,.1],[2,0,0,.86],[2.4,0,0,0],[5,0,0,.4],[8,0,0,0]]);
   const keys=[[0,103,85,0],[.22,103,85,1]];
   for(let j=0;j<6;j++)keys.push([.56+j*.215,103+29.7*(j+1),85,1]);
   for(let j=0;j<10;j++)keys.push([2.06+j*.6,281,85,j%2]);
@@ -189,8 +205,8 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
    front+=anim(steam,[[.23+j,341+6*j,95,0],[2.1+j,343+4*j,87,.76],[5+j,338+4*j,77,0]]);
   }
   for(let j=0;j<6;j++){
-   const t=.44+j*.215;
-   front+=anim(rect(0,0,6,2,'#adffed'),[[t,126+int(129),123,0],[t+.09,138+j*15,123,1],[t+.28,138+j*15,123,0]]);
+   const t=.44+j*.215,key=[0,3,12,17,14,5][j],x=114+key*7+Math.round((key-10)*.25);
+   front+=anim(rect(0,0,6,2,'#adffed'),[[t,x,123,0],[t+.09,x,123,1],[t+.28,x,123,0]]);
   }
  }
  return [back,front];

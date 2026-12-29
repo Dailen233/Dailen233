@@ -96,9 +96,25 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(flock(ink),[[1,380,57,0],[3,303,36],[6,146,21],[8,83,31,0]]);
  }
  if(id===19){
-  const cat=fill('M-11 0V-9H-9V-17L-4 -13H4L9 -17V-9H11V0Z','#e68c4f','stroke="#251932" stroke-width="1"')+
-    r(-5,-5,11,5,'#ffdfad')+r(-1,-13,2,5,'#a25039')+r(-4,-13,2,3,'#a25039')+r(3,-13,2,3,'#a25039')+
-    r(-6,-7,2,2,ink)+r(5,-7,2,2,ink)+r(-1,-4,2,1,'#a55249')+r(-10,-2,6,3,white)+r(5,-2,6,3,white);
+  const fur={k:ink,o:'#ea8542',s:'#ad4832',h:'#ffbe6a',w:'#ffedcf',b:'#83ddda',p:'#fc9485'};
+  const rows=[
+   '..kk..............kk..',
+   '..khk............kbk..',
+   '..khhk..........kbbk..',
+   '..khphkkkkkkkkkkbpbk..',
+   '..khpphhsshsshhbppbk..',
+   '..khoooohsoshooooobk..',
+   '.khoooooowwoooooooobk.',
+   '.khooooowwwwooooooobk.',
+   '.ksooooowwwwoooooosbk.',
+   '.koooowwwppwwwwoooobk.',
+   '..kswwwwwwwwwwwwwwbk..',
+   '..kwwwkkwwwwwwkkwwwk..',
+   '..kwbwkwkkkkkkwkwbwk..',
+   '...kkkk........kkkk...'];
+  let cat=Object.entries(fur).map(([c,col])=>fill(rows.map((row,y)=>[...row].map((ch,x)=>ch===c?'M'+(x-11)+' '+(y-13)+'h1v1h-1Z':'').join('')).join(''),col)).join('');
+  const eye=r(-1,-1,3,3,ink)+r(0,-1,1,1,white);
+  cat+=anim(at(eye,-5,0)+at(eye,5,0),[[0,0,-6],[3.48,0,-6,1,1,.2],[3.66,0,-6],[5.73,0,-6,1,1,.2],[5.9,0,-6]],true);
   add(cat,[[2,81,122,0,.6,.1],[2.8,81,122,1,1,1],[4,81,122,1,1,1,-5],[6,81,122,1,1,1,4],[7,81,122,1],[7.55,81,122,0,1,.1]]);
  }
  return s;

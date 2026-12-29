@@ -348,59 +348,7 @@ function expanse(id){
   }
   ledge(x=>145-17*(abs(x-192)/192)**2+4*cos(x*.097),0x21587e);
  }
- if(id===19){
-  // Midnight Shell. City through the blinds, amber desk lamp and bottle-green CRT.
-  sky([0x181531,0x513966,0xd16d78,0x885173]);
-  stars(94,74,0xffdacb);d(332,25,11,0xffdda6);d(336,21,10,0x78466b);
-  for(let j=0;j<2;j++)for(let x=0;x<W;x+=10+I(11)){
-   const y=44+I(46)+j*13,c=j?0x14182f:0x302442;
-   r(x,y,10+I(12),80,c);r(x+4,y-3,6,6,c);r(x+6,y-I(22),1,24,c);
-   for(let v=y+3;v<112;v+=5)for(let u=x+2;u<x+11;u+=4)if(I(3))r(u,v,2,2,pick([0xffb767,0xd57069,0x4898ab]));
-  }
-  for(let x of [6,25,309,371])r(x,0,4,129,0x080f20);
-  for(let j=0;j<4;j++)r(0,j*7,384,3,0x0f1027,.8);
-  r(0,108,384,5,0x713948);r(0,113,384,43,0x371d34);
-  for(let i=0;i<120;i++)r(I(384),115+I(34),I(46),1,0xc56845,.3);
-  const dark=0x0e0e21,edge=0x6a5870;
-  function bezel(x,y,w,h,c,k){
-   r(x+k,y,w-k*2,h,c);r(x+2,y+2,w-4,h-4,c);r(x,y+k,w,h-k*2,c);
-  }
-  r(81,107,222,12,dark);r(83,115,218,2,edge);
-  bezel(66,10,252,104,dark,7);bezel(68,12,248,99,0x504256,7);bezel(69,12,246,96,0x88767b,7);
-  bezel(72,15,240,92,0x41394d,6);bezel(76,19,232,85,dark,5);bezel(79,22,226,79,0x062630,4);
-  for(let x=80;x<304;x++)for(let y=23;y<100;y++){
-   const u=max(0,1-((x-192)/113)**2-((y-61)/43)**2);
-   p(x,y,0x20b999,(y%2?.36:.28)*u);
-  }
-  for(let j=0;j<6;j++)r(84+j*3,27,1,21-j*3,0x9cf2cd,.13);
-  r(274,105,9,2,0x1b152d);r(288,105,4,2,0x28ffa6);g(290,106,6,0x1cee9a,.5);
-  for(let i=0;i<6;i++)r(88+i*6,105,4,2,0x171931);
-  for(let i=0;i<5;i++){
-   let x=14+I(9),y=112-i*6;
-   r(x,y,46,6,dark);r(x+2,y,40,4,pick([0x3b6978,0xc95052,0xe3a775,0x61355e]));r(x+6,y,2,4,0xffcc78);
-  }
-  r(22,65,24,19,0x924543);r(20,64,28,5,0xf17851);
-  for(let i=0;i<15;i++){
-   const x=34,y=64,u=I(42)-21,v=I(26)+8;
-   for(let k=0;k<v;k++){
-    const b=round(3*sin(k/v*PI));
-    r(x+u*k/v-b,y-k,b*2+1,1,i%2?0x286263:0x168078);p(x+u*k/v-b,y-k,0x7bcf95);
-   }
-  }
-  // Machined lamp and a ceramic coffee cup.
-  l(373,108,376,54,dark);l(376,54,349,41,dark);l(370,109,373,55,0xf6784a);l(373,55,349,44,0xcc6e51);
-  for(let i=0;i<13;i++)r(345-i,40+i*1.3,2*i+9,2,0x9b3c48);
-  r(331,56,34,3,0xff9b49);d(348,60,4,0xffdf84);g(348,62,37,0xff9636,.85);
-  for(let y=61;y<=113;y++)r(332-(y-61)*.24,y,32+(y-61)*.48,1,0xffc148,.24*(115-y)/54);
-  d(356,104,8,0xe9935b);d(356,104,5,0x25172e);r(333,95,23,20,0xbf5749);r(335,96,7,17,0xf08a54);r(333,95,23,2,0xffc773);
-  for(let i=0;i<12;i++)r(113-i,119+i,159+2*i,1,dark);
-  for(let j=0;j<3;j++)for(let i=0;i<22;i++){
-   const x=114+7*i+j,y=120+j*3;r(x,y,6,2,pick([0x685775,0x62899c,0x457b83]));
-  }
-  r(141,129,102,2,0x947983);r(0,132,W,24,night);r(0,132,W,2,0x9a5059);
-  for(let i=0;i<24;i++){const x=I(380),y=134+I(10);r(x,y,3+I(19),1,0xa9554a,.29)}
-  for(let x of [261,267,273]){r(x,113,4,2,0x162136);p(x+1,113,0x78ffbc)}
- }
+ if(id===19)require("./shell.cjs")(ctx,I);
  for(let i=0;i<10;i++)r(0,146+i,W,1,night,i/9);
  return ctx.png(true);
 }
