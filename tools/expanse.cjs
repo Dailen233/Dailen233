@@ -181,14 +181,7 @@ function expanse(id){
     cloud(x,y,32+I(27),0xfff5bc,0xffb698,[0xdf82a3,0xa7629b,0x494282][j]);
    }
   }
-  for(let x of [34,351]){
-   const y=x===34?90:69;
-   r(x-4,y,9,65,0x302857);r(x-7,y+1,15,3,0x643966);
-   for(let j=-5;j<6;j++)r(x+j,y-2*(6-abs(j)),1,2*(6-abs(j)),0x452650);
-   r(x-1,y-24,1,20,night);r(x,y-24,9,4,0xff6244);r(x+5,y-23,8,3,0xfe9760);
-   for(let u=0;u<3;u++)r(x-2,y+7+10*u,2,4,0xffdc87);
-   for(let j=0;j<41;j++)p(x+(x<100?j:-j),y+4+15*sin(j/40*2),0x493153);
-  }
+  require("./skyport.cjs")(ctx);
   ledge(x=>144-9*cos(x*.05)-13*(abs(x-192)/192)**2,0xd06877,0x251e44);
   for(let i=0;i<97;i++){
    const x=I(2)?I(90):294+I(94),y=130+I(21);
