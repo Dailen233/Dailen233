@@ -126,35 +126,23 @@ function expanse(id){
    }
    haze(76+plane*10,17,50,0xfff5d9,.29);
   }
-  const dark=0x132d36;
   ridge(107,4,0x416662);
   for(let i=0;i<36;i++){
    const x=I(380),y=102+I(7),h=4+I(15);
    for(let u=0;u<h;u++)r(x-u*.23,y-h+u,1+.46*u,1,0x375f58);
   }
-  for(let x of [82,102,109])r(x,84,2,24,dark);
-  r(77,101,37,2,dark);roof(96,83,22,dark,0x25414a);r(95,73,2,8,dark);d(96,74,1,0xaff0da);
-  for(let x of [85,106]){r(x,87,1,5,dark);d(x,92,2,0xd13223,1,1.4)}
+  const bamboo=require("./bamboo.cjs");
+  bamboo.shore(ctx,I);
   lagoon(110,0x5f9087,.35,0xfff5db);
-  function bamboo(x,dx,thick,c,tone){
-   for(let y=0;y<145;y++){
-    const u=round(x+dx*y);
-    r(u,y,thick,1,c);p(u+1,y,tone,.55);
-    if((y+x)%27===0){r(u-1,y,thick+2,2,c);r(u,y,thick,1,tone)}
-   }
-   for(let j=0;j<7;j++){
-    const y=I(120),q=x+dx*y,side=I(2)?1:-1,span=16+I(31);
-    l(q,y,q+span*side,y-18,c);
-    for(let i=1;i<=7;i++){
-     const u=q+i/7*span*side,v=y-i/7*18,dir=(i%2?15:-5)+I(9);
-     for(let k=0;k<15;k++)r(u+side*k,v+dir*k/15-3*sin(k*.2),1,1+3*sin(k*.21),c);
-    }
-   }
-  }
-  for(let x of [13,45,335,357,382])bamboo(x,(I(25)-12)/100,3,0x265053,0x66917b);
-  for(let x of [-3,28,363,377])bamboo(x,x<100?.17:-.19,6,0x0a2330,0x30555b);
+  bamboo.grove(ctx,I);
   ledge(x=>142-28*(abs(x-192)/192)**2+sin(.1*x)*3,0x2c5c56);
-  for(let i=0;i<25;i++)d(I(2)?I(69):318+I(67),129+I(15),4+I(13),night,1,.68);
+  for(let side of [-1,1])for(let j=0;j<19;j++){
+   const x=192+side*(120+I(71)),y=125+I(8)-round((abs(x-192)-120)*.15);
+   const w=3+I(7);
+   for(let k=0;k<w;k++)r(x-k,y+k,2*k+3,13,night);
+   r(x-2,y+1,5,1,0x38635b);p(x,y,0x85a479);
+   for(let k=-2;k<=2;k++)l(x,y+1,x+k*2,y-I(9),0x143b40);
+  }
  }
  if(id===14){
   // Prism Hollow. Faceted mineral veins, reflected in an underground lake.
