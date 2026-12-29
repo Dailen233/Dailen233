@@ -190,7 +190,13 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    front+=anim(swarm,[[0,0,0,.38],[2,8,-4-j,.88],[4,2,j,.38],[6,-7,-6,.9],[8,0,0,.38]]);
   }
   if(id===2)for(let j=0;j<3;j++){
-    let field=rep(95,()=>rect(int(420)-9,int(199)-40,j===0?1.5:1,j===0?1.5:1,'#fff',.25+random()*.68));
+    // Batch equal-opacity flakes while retaining the seeded positions.
+    const flakes=['','','',''],w=j===0?1.5:1;
+    for(let k=0;k<95;k++){
+     const x=int(420)-9,y=int(199)-40;
+     flakes[int(4)]+='M'+x+' '+y+'h'+w+'v'+w+'h-'+w+'Z';
+    }
+    const field=flakes.map((path,k)=>fill(path,'#fff','opacity="'+(.3+.21*k)+'"')).join('');
     front+=anim(field,[[0,0,0,0],[.44,-2,6,.95],[7.46,-35,36+j*10,.95],[8,-37,40+j*10,0]]);
   }
   if(id===3)for(let j=0;j<7;j++){

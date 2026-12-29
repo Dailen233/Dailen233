@@ -220,19 +220,7 @@ function landscape(id){
   }
  }
  if(snow){
-  for(let i=0;i<80;i++){
-   let x=int(W),h=Math.abs(x-192)/4+int(27);
-   if(Math.abs(x-192)>94)pine(x,122,h,0x101940,0x8598de);
-  }
-  for(let x=0;x<W;x++){
-   let y=round(124+8*Math.sin(x*.045)+5*Math.cos(x*.1));
-   r(x,y,1,165-y,0x647cce);r(x,y,1,3,0xb0daf2);
-  }
-  for(const x of [46,79,310]){
-   r(x,101,18,13,0x231a40);r(x+3,98,3,6,0x20132b);
-   for(let j=0;j<9;j++){r(x+8-j,94+j,j*2+2,1,0x231a40);r(x+7-j,94+j,3,1,0xeafaff);r(x+8+j,94+j,3,1,0xa2c4fa)}
-   for(let i=0;i<3;i++){r(x+2+i*5,105,3,5,0xffb858);g(x+4+i*5,108,10,0xff7932,.5)}
-  }
+  require("./winter.cjs")(ctx,int);
  }
  // Foreground silhouette and the traveller's ledge.
  for(let x=0;x<W;x++){

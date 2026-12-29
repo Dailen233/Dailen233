@@ -34,11 +34,14 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(anim(wing,Array.from({length:21},(_,i)=>[i*.4,0,0,1,i%2?.22:1,1])),[[1,20,107,0],[2,37,82],[3.5,60,92],[5,72,69],[6,65,64],[7.8,94,33,0]]);
  }
  if(id===2){
-  for(const x of [50,83,314])for(let j=0;j<2;j++){
-   const t=1+j*2.1+x%3*.31;
-   add(fill('M-5 0v-2h3v-2h5v2h3v3H2v2h-5V1Z','#ffe9d4'),[[t,x,98,0,.3],[t+.6,x+1,93,.65,.6],[t+2,x+7,86,.32,1],[t+3.7,x+19,77,0,1.5]]);
+  const smoke=fill('M-5 0v-2h3v-2h5v2h3v3H2v2h-5V1Z','#ffe9d4');
+  for(let t of [0,1.5,3,4.5,6]){
+   add(smoke,[[t,69,65,0,.22],[t+.45,69,60,.62,.55],[t+1.3,64,55,.38,.87],[Math.min(8,t+2.7),53,46,0,1.48]]);
   }
-  shine(302,29,4,white,1.65);
+  const trail=fill('M0 0L-41 -10L-4 -2Z','#90dbff')+r(-2,-1,3,1,white);
+  add(trail,[[2.25,183,8,0],[2.75,216,15,.95],[3.38,259,25,.87],[3.77,283,31,0]]);
+  shine(259,25,3.1,white,1.2);
+  shine(303,59,3.5,'#affaff',1.35);
  }
  if(id===3){
   for(let i=0;i<4;i++){
