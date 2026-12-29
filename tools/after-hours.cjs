@@ -138,6 +138,48 @@ r(242,110,11,2,0x452234);r(247,115,4,3,0x854539);
 for(let j=0;j<3;j++)fx+=at(play('steam',draw('M0 0v-3h1v-2H0v-2h-1v2h1v2h-1v3Z','#fff8df'),4,[[0,0,0,0],[25,1,-3,.72],[70,-2,-9,.36],[100,2,-14,0]],j*1.33,0,'steps(4)'),245+j*2,109);
 fx+=lamp('warm','#ffba62')+at(play('pool',glow('warm',0,0,16),7,fade([[0,.18],[55,.33],[100,.18]]),0,.18),258,88);
 const hood=traveler({companion:false,firelight:()=>''});
+// Ginger tabby asleep beside the left monitor. Tail pivots at the desk edge.
+function tabby(){
+ const colors={k:'#251932',s:'#a24a3a',o:'#e98648',h:'#ffbd72',w:'#fff0c7',p:'#f38483',b:'#b4d8ee'};
+ function fur(rows){
+  return rows.map((row,y)=>[...row].map((v,x)=>colors[v]?rect(x,y,1,1,colors[v]):'').join('')).join('');
+ }
+ const back=fur([
+ '......kkkkkkkkkkk......',
+ '....kkhhsshhsshhhkk....',
+ '...khhoohsoohsoohhhk...',
+ '..khsoooosooosooooohk..',
+ '.khosssooooooooooooohk.',
+ '.khoooooooooooooooooook',
+ 'khoossooooooooooooooook',
+ 'khooosssooooooooooooosk',
+ 'khooooooooooooooooossk.',
+ 'koooooooooooosssssssk..',
+ '.kssssssssswwwwwwwwk...',
+ '..kkkkkkkkkkkkkkkkk....']);
+ const face=fur([
+ '.kk............kk.',
+ '.khk..........kbk.',
+ '.khhk........kbbk.',
+ '.khphkkkkkkkkbpbk.',
+ '.khpphhsshhshppbk.',
+ '.khoooohsoosooobk.',
+ 'khoooooosooooooobk',
+ 'khooohoowwoohooobk',
+ 'khoooooowwoooooobk',
+ 'kosokkowwwwokkoobk',
+ 'kookwwkwwwwkwwkoob',
+ '.kowwwwwppwwwwwbk.',
+ '..kswwwwkkwwwwbk..',
+ '...ksswwwwwwbbk...',
+ '.....kkkkkkkk.....']);
+ const paw=fur(['.kkkkk.','kwwwwwk','kwbwbwk','.kkkkk.']);
+ const tail=fur(['..kkkk','.khoosk','khooosk','khosssk','khsssk.','khoook.','khoook.','khosok.','kssssk.','khoook.','.khoook','..kwwwwkk','...kwwwwwk','....kkkkk']);
+ const breath=play('purr',at(back,0,-12),3.8,[[0,0,0,1,1,1],[43,0,0,1,1,1.09],[90,0,0,1,1,1],[100,0,0,1,1,1]],0,1,'ease-in-out');
+ const swish=play('tailTip',at(tail,-4,0),8,[[0,0,0,1,1,1,0],[62,0,0,1,1,1,0],[70,0,0,1,1,1,16],[80,0,0,1,1,1,-9],[91,0,0,1,1,1,0],[100,0,0,1,1,1,0]],0,1,'steps(4)');
+ return at(rect(-2,-1,37,2,'#281528')+breath+at(swish,2,-3)+at(face,15,-16)+at(paw,16,-3)+at(paw,25,-3),73,124);
+}
+fx+=tabby();
 const phones=rect(-5,-21,11,1,'#8cbce7')+draw('M-10 -12V-17H-8V-19H-5V-20H6V-19H9V-17H11V-12H9V-16H7V-17H-6V-16H-8V-12Z','#101329')+
  [-10,8].map(x=>rect(x,-15,4,7,'#0a1026')+rect(x+1,-14,2,5,'#50759b')+rect(x+1,-13,1,3,'#8bf8ff')).join('');
 fx+=at(play('listen',hood+phones,5.2,[[0,0,0],[50,0,-.55],[100,0,0]],0,1,'ease-in-out'),174,144,2);
