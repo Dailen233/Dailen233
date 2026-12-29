@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {route,render,seconds}=require('./hero.cjs');
-const svg=fs.readFileSync(path.join(__dirname,'../assets/dailen.svg'),'utf8');
+const svg=fs.readFileSync(path.join(__dirname,'../assets/dailen-worlds.svg'),'utf8');
 assert.ok(svg===render(),'Run node tools/hero.cjs');
 const {gallery,maps}=require('./gallery.cjs');
 const generated=gallery();
@@ -36,8 +36,8 @@ function checkReferences(art,file){
  }
  for(const [,ref] of art.matchAll(/url\(#([^)]*)\)/g))assert(unique.has(ref),file+' -> '+ref);
 }
-checkReferences(svg,'dailen.svg');
-const keys=[...svg.matchAll(/@keyframes show(\d+)\{(.*?)\}\}/g)].map(m=>[...m[2].matchAll(/([0-9.]+)%\{opacity:(\d)/g)].map(a=>[+a[1],+a[2]]));
+checkReferences(svg,'dailen-worlds.svg');
+const keys=[...svg.matchAll(/@keyframes show(\d+)\{(.*?)\}\}/g)].map(m=>[...m[2].matchAll(/([0-9.]+)%\{opacity:([0-9.]+)/g)].map(a=>[+a[1],+a[2]]));
 const {pens}=require('./lettering.cjs');
 assert.equal(new Set(pens.map(p=>p[6])).size,maps.length);
 assert.equal(new Set(pens.map(p=>p[0].join('|'))).size,maps.length);
@@ -45,6 +45,7 @@ for(const {id} of maps){
  assert.equal(pens[id][0].length,6);
  assert(svg.includes('id="pen'+id+'"'));
 }
+assert.equal(keys.flat().filter(([,a])=>a>0&&a<1).length,route.length*5);
 const samples=[];
 const duration=route.length*seconds;
 for(let t=0;t<duration*100;t++){
@@ -91,7 +92,7 @@ function checkOutput(files,cfg){
    assert(files[file].includes("class=\"letter\""));
   }
  }
- assert(used.delete('assets/dailen.svg'));
+ assert(used.delete('assets/dailen-worlds.svg'));
  assert.deepEqual([...used].sort(),Object.keys(files).filter(name=>name.endsWith('.svg')).sort());
  assert.equal((md.match(/max-width: 959px/g)||[]).length,(used.size/2-(cfg.dialogue?.length||0)));
  assert.equal((md.match(/width="25%"/g)||[]).length,4);

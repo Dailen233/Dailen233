@@ -3,6 +3,7 @@ const fs=require('node:fs'), path=require('node:path');
 const {landscape}=require('./land.cjs');
 const {map}=require('./worlds.cjs');
 const {rails,cap,gem}=require('./frame.cjs');
+const encounters=require('./encounters.cjs');
 const events=require('./events.cjs');
 const {expanse}=require('./expanse.cjs');
 const arrivals=require('./arrivals.cjs');
@@ -239,17 +240,19 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    let [back,fwd]=events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn});
    base+=back;front+=fwd;
   }
+  base+=encounters(id,{anim,at,fill,rect,rep,spark,ink});
   return base+(cover&&id!==19?"":word(id))+front+footlight(id);
  }
  // The upper of two neighbouring layers fades while the lower stays opaque.
  // The traveller remains outside the blend, so its silhouette never flickers.
- const overlap=.58;
+ const overlap=.56;
+ const smooth=u=>u*u*(3-2*u);
  let html='';
  if(fixed){
   html=scene(still);
   if(previous!==null&&time<overlap){
    const prev=scene(previous);
-   html=prev+group(html,'opacity="'+time/overlap+'"');
+   html=prev+group(html,'opacity="'+smooth(time/overlap)+'"');
   }
  }else if(solo!==null){
   html=scene(solo);
@@ -269,8 +272,9 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
     if(i!==current&&i!==previous){if(!k)on(0,0);continue}
     if(i===current&&i<previous&&k>0)on(k-.0001,0);
     on(k,v);
+    if(v!==end&&i===Math.max(previous,current))for(let j=1;j<6;j++)on(k+j*overlap/48,+(v+(end-v)*smooth(j/6)).toFixed(4));
     if(i===previous&&i<current)on(k+overlap/8,1);
-    on(k+overlap/8+.0001,end);
+    on(k+overlap/8+(i===previous&&i<current ? .0001 : 0),end);
     if(i===current)on(k+1-.0002,1);
    }
    const wrap=keys[0][1];
@@ -301,5 +305,5 @@ const stillScene=(id,t)=>render(id,t,null,{cover:true});
 module.exports={render,route,seconds,singleScene,stillScene};
 if(require.main===module){
  if(process.argv.length>3)process.stdout.write(render(+process.argv[2],+process.argv[3]));
- else fs.writeFileSync(path.join(__dirname,'../assets/dailen.svg'),render());
+ else fs.writeFileSync(path.join(__dirname,'../assets/dailen-worlds.svg'),render());
 }

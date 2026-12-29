@@ -280,7 +280,7 @@ function prepare(kind,item){
 }
 
 function renderPanels(config=data){
- const out={},tags=['<a href="./scenes/README.md" title="Choose a scene"><img align="left" width="100%" src="./assets/dailen.svg" alt="Dailen · Open the scene gallery" /></a>'];
+ const out={},tags=['<a href="./scenes/README.md" title="Choose a scene"><img align="left" width="100%" src="./assets/dailen-worlds.svg" alt="Dailen · Open the scene gallery" /></a>'];
  function image(name,alt,art,url='',tile=null,parts=4){
   for(const w of [960,640]){
    const small=w===640,width=tile===null?w:w/parts;
