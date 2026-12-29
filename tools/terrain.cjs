@@ -36,9 +36,19 @@ function terrain(id,top,edge,{pixel:p,rect:r,line:l,disk:d,glow:g}){
     const c=id===9?0xff98bc:n(2)?0xffbd73:0xff839e;
     l(x,y,x,y-h,edge);d(x,y-h,2,shade);r(x-2,y-h,5,1,c);r(x,y-h-2,1,5,c);p(x,y-h,0xfffaba);
    }
-  }else if([3,8,14,16].includes(id)){
+  }else if(id===14){
+   for(let j=-1;j<=1;j++){
+    const b=x+j*4,k=(j?4:8)+n(5),u=b+3*j,t=top[b];
+    for(let m=0;m<k;m++){
+     const a=b+Math.round(j*3*m/k);
+     r(a-2,t-m,5,1,shade);r(a-1,t-m,2,1,j?0x463888:0x175c96);
+     p(a-1,t-m,j?0xb497ff:0x71edff,.3+.6*m/k);
+    }
+    l(u-1,t-k,u,t-k-2,sun);p(u,t-k,0xeaffff);
+   }
+  }else if([3,8,16].includes(id)){
    for(let j=0;j<3;j++){
-    const b=x+j*3,t=top[b],k=id===14?5+n(11):2+n(5);
+    const b=x+j*3,t=top[b],k=2+n(5);
     r(b-1,t-k+1,4,k,shade);r(b,t-k,2,k,edge,.74);l(b,t-k,b+1,t-k-2,sun);r(b,t-k+1,1,k-1,sun,.5);
    }
   }else if(id===7||id===10){

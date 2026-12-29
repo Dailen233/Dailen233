@@ -168,14 +168,11 @@ function expanse(id){
    }
    g(x+slant,y-dir*h,24,colors[2],.42);
   }
-  for(let i=0;i<44;i++)gem(I(384),114,14+I(28),3+I(6),I(24)-12,1,I(3));
-  for(let s of [-1,1])for(const [x,h,w,k,col] of [[10,94,15,-9,1],[23,76,13,14,0],[39,66,16,-12,1],[54,82,9,14,2],[53,47,10,38,0],[79,27,7,22,1],[91,21,6,9,0]]){
-   const u=s===1?x:383-x;
-   gem(u,112,h,w,s*k,1,col);gem(u,-5,h*.55,w*.77,s*k*.55,-1,(col+1)%3);
-  }
+  for(let i=0;i<24;i++)gem(87+I(211),114,9+I(19),3+I(4),I(16)-8,1,I(3));
+  require("./prism.cjs")(ctx,I,gem);
   stars(132,111,0xd4ffff);lagoon(111,0x051634,.45,0xa0ffff);
   ledge(x=>141-22*(abs(x-192)/192)**3+sin(x*.07)*5,0x148097);
-  for(let i=0;i<33;i++){const x=I(2)?I(75):309+I(75);gem(x,146,8+I(28),2+I(5),I(21)-10,1,I(3))}
+  for(const x of [3,10,15,24,36,56,309,327,339,354,369,378])gem(x,146,9+I(19),3+I(4),I(17)-8,1,I(3));
  }
  if(id===15){
   // A sky harbour at the top of a sunlit sea of clouds.

@@ -114,7 +114,7 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
    back+=anim(pieces,[[0,0,79,0],[1.7,-4,56,.91],[4,3,34,1],[7,-1,10,.77],[8,2,-1,0]]);
   }
   for(let j=0;j<6;j++){
-   const x=[67,311,89,296,34,340][j],y=[38,55,78,68,70,30][j],t=.4+j*.76;
+   const x=[43,76,87,315,37,349][j],y=[37,59,91,64,71,64][j],t=.4+j*.76;
    front+=anim(star(0,-7,'#e8ffff'),[[t,x,y,0,.3],[t+.31,x,y,1,1.3],[t+.78,x,y,0,.2]]);
   }
   back+=anim('<ellipse rx="99" ry="10" fill="none" stroke="#73ebff"/>',[[1.1,192,117,0,.05],[1.46,192,117,1,.78],[2.17,192,117,0,1.63]]);

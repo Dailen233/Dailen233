@@ -136,8 +136,21 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   for(let j=0;j<4;j++)add(r(-9,0,15,1,gold,.66)+r(-16,2,10,1,'#ff9345',.75),[[1+j,60+j*7,117,0],[2+j,63+j*7,117,.96],[3.7+j,54+j*7,119,0]]);
  }
  if(id===14){
-  const beam=fill('M0 0L39 -63H47Z','#b4fcff','opacity=".22"');
-  for(let j=0;j<3;j++){const x=43+j*141;add(beam,[[2+j,x,112,0],[3+j,x,112,.82],[5+j,x,112,0]]);shine(x,112,3+j,white,1.7)}
+  // Light enters through a crack, then splits into a fan behind the word.
+  const rays=['#ae80ff','#4ccfff','#87fff3'].map((c,i)=>
+   fill('M332 54L'+(225+i*22)+' 114h11Z',c,'opacity=".31"')).join('');
+  add(fill('M353 0H360L332 54Z','#cffeff','opacity=".3"')+rays,
+   [[.4,0,0,0],[1.15,0,0,1],[2.25,0,0,.12],[4,0,0,.79],[5.2,0,0,0],[6.7,0,0,.67],[8,0,0,0]]);
+  const jewel=fill('M0 -21L12 -4L9 6L0 19L-10 5L-12 -4Z','#131942')+
+   fill('M0 -19L11 -4L8 5L0 17L-9 4L-11 -4Z','#856aff')+
+   fill('M0 -19L-11 -4L-4 -6L0 17L3 -5Z','#56eefd')+
+   fill('M0 -19L3 -5L11 -4L6 -6Z','#ffddff')+
+   fill('M-11 -4L-4 -6L0 17Z','#3362d0')+
+   fill('M3 -5L11 -4L0 17Z','#5c39ba')+
+   fill('M0 -19L-4 -6L-11 -4ZM-3 -4L3 -5L0 3Z','#eaffff');
+  add(jewel,[[0,332,63,.7,.75],[1.14,332,54],[2.6,332,50],[4,332,54],[5.4,332,49],[6.7,332,54],[8,332,63,.7,.75]]);
+  shine(332,52,.85,white,1.4);shine(327,47,3.74,white,1.15);
+  for(let j=0;j<3;j++)ring(230+j*22,114,1.17+j*.13,white);
  }
  if(id===15){
   const calf=fill('M0 0L-5 -4L-3 1L-6 4L0 3Q17 11 25 1Q25 -7 0 0Z','#34537b')+fill('M3 3Q15 10 24 2Z','#c5efff')+r(19,-1,1,1,ink);
