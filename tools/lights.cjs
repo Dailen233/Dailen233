@@ -1,3 +1,4 @@
+const {evening}=require('./foreground.cjs');
 // All effects use source pixels, before the desktop / phone crop. Anything
 // with a zero resting opacity disappears when the viewer requests still art.
 const {at,draw,rect,mirror}=require('./frame.cjs');
@@ -117,6 +118,6 @@ function campsite(play,guest){
   rect(-i,Math.round(i*.43),1,1,'#d6fcff')+'</g>').join('');
  const meteor=play('meteor',tail+spark(0,0,.65,'#eeffff'),12.4,
   [[0,108,39,0],[8,108,39,0],[11,138,26,.9],[16,183,7,0],[100,183,7,0]]);
- return at(lamp('fireGold','#ff8a30')+meteor+ripples(play,273,74,'#d3ffff',.7)+fire+at(flame,228.5,80)+at(guest(light),212,86),0,0,2);
+ return at(lamp('fireGold','#ff8a30')+meteor+ripples(play,273,74,'#d3ffff',.7)+fire+evening(play)+at(flame,228.5,80)+at(guest(light),212,86),0,0,2);
 }
 module.exports={nightSky,projectLights,waterfall,campsite};

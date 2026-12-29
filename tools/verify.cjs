@@ -113,10 +113,10 @@ checkOutput(panels,config);
 const {phase,period}=require('./insignia.cjs');
 const effects={
  observatory:['finder'],
- jobinsight:['commute','rooftop'],
- "tech-stack":['steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus'],
- 'fast-https':['beamTurn','lampTurn','waterline'],dsh:['packet','uplink','answer'],
- 'fire-x':['steam','grid276','grid404'],camp:['flame','firelight','meteor']
+ jobinsight:['drizzle','commute','rooftop'],
+ "tech-stack":['mote','steelSweep','iceEdge','drawSword','liftCrystal','goldDust','upperCord','lowerCord','drawArrow','lensFocus'],
+ 'fast-https':['moored','beamTurn','lampTurn','waterline'],dsh:['receiver','packet','uplink','answer'],
+ 'fire-x':['steam','grid276','grid404'],camp:['coffee','firefly','flame','firelight','meteor']
 };
 for(const name of map)effects[name]=['cascade'];
 for(const suffix of ['.svg','-small.svg']){

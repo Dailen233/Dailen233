@@ -28,6 +28,7 @@ function dialogue(lines,index,w,sky){
  let art=inset(b,h,'#0c182f',bronze,gold)+sky;
  art+=at(inset(a,146,'#263957',bronze,gold)+at(inset(a-8,138,'#091529',blue,'#7691b2'),4,4),x,y);
  art+=at(inset(132,32,'#14233e',bronze,gold)+gem(15,16,.72)+type('Dailen',32,7,2.5,gold),x+14,y-10);
+ art+=at(draw('M0 0h12v3H9v3H6v3H3v3H0Z',bronze),x+a-20,y+8);
  const total=lines.length*5;
  let css='@keyframes tap{50%{transform:translateY(4px)}}.tap{animation:tap 1s steps(2) infinite}';
  if(auto)css+='@keyframes page{0%{opacity:1}'+100/lines.length+'%,100%{opacity:0}}.page{animation:page '+total+'s steps(1,end) infinite}@keyframes key{0%{opacity:1}'+100/lines.length+'%,100%{opacity:0}}.letter{opacity:0;animation:key '+total+'s steps(1,end) infinite}';
@@ -40,7 +41,7 @@ function dialogue(lines,index,w,sky){
   for(const [j,row] of words.entries()){
    part+=type(row,x+24,y+36+j*36,k,'#edf6ff',z=>((auto?5*i:0)+.045*(n+z)).toFixed(3));n+=row.length;
   }
-  lines.forEach((_,j)=>{part+=rect(x+24+j*16,y+119,10,5,i===j?gold:blue)});
+  lines.forEach((_,j)=>{part+=i===j?gem(x+29+j*16,y+121,.7):rect(x+26+j*16,y+119,6,4,blue)});
   art+=auto?'<g class="page" opacity="'+Number(!i)+'" style="animation-delay:'+5*i+'s">'+part+'</g>':part;
  });
  const hint=auto?'Click to read':index===lines.length-1?'Replay':'Next';

@@ -1,3 +1,4 @@
+const {trim}=require('./foreground.cjs');
 // Pixel lettering on an 11-unit cap line. "y" descends two units. The two
 // plus signs, diagonal of the V and counters are native paths, not fonts.
 const {rect,draw,at,inset}=require('./frame.cjs');
@@ -143,6 +144,11 @@ function equipment(i,w,h,small,name,sub,item,text,play){
  const tool=play('hover'+i,sprite,[4.2,4.8,4.5,4][i],
   [[0,...low],[50,...high],[100,...low]],.8*i,1,'ease-in-out');
  let s=inset(w,h,'#0c172c','#314660',pal[3])+horizon(i,w,land);
+ s+=trim(w,h,pal[3]);
+ for(let j=0;j<3;j++){
+  const mote=play("mote",spark(0,0,.63,pal[1]),5.8,[[0,0,0,0],[38,3,-10,.86],[75,1,-19,0],[100,0,-20,0]],i*1.4+j*1.9);
+  s+=at(mote,x+[-48,51,38][j],land-[16,27,1][j]);
+ }
  s+=at(tool,x,land*.52,scale);
  s+=at(wordmark(name,i,small,text),x,land+8);
  s+=text(x,h-15,sub,small?23:18.6,'#c9d6e9',480,'text-anchor="middle"');

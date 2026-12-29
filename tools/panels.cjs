@@ -1,3 +1,4 @@
+const {shoreline,trim}=require('./foreground.cjs');
 const {dialogue,contacts}=require('./dialogue.cjs');
 const fs=require('node:fs'),path=require('node:path');
 const {ink,gold,bronze,blue,pale,rect,draw,at,mirror,gem,rails,cap,inset}=require('./frame.cjs');
@@ -124,7 +125,7 @@ function icon(i,a,b){
 
 function title(label,w,y){
  const x=w/2,half=label.length*9+26;
- const arm=rect(42,0,x-half-60,2,'#3b506e')+rect(x-half-59,0,35,2,bronze)+gem(x-half-10,1,.78);
+ const arm=rect(42,-3,3,8,blue)+rect(48,-1,4,4,pale)+rect(55,0,x-half-73,2,'#3b506e')+rect(x-half-59,0,35,2,bronze)+rect(x-half-66,-2,3,6,bronze)+gem(x-half-10,1,.78);
  return at(arm+mirror(arm,w,0,-1,1)+text(x,9,label,w===640?25:23,gold,620,'text-anchor="middle" letter-spacing="4"'),0,y);
 }
 const center='text-anchor="middle"';
@@ -199,10 +200,11 @@ function project(i,w,small,play){
  const image=picture(i===3?city(small):skies[i+(small?5:0)],6,4,width-12,176);
  const x=small?22:30;
  let card=inset(width,height,'#101b32','#425473','#536887')+image+(i===3?commute(small,play):projectLights(i,small,play));
+ card+=shoreline(i,small,play)+trim(width,height,a);
  card+=at(icon(i,a,b),x,26,small?1.32:1.62)+text(x+(small?56:70),64,name,small?31:35,white,670);
  card+=text(x,107,small?short:detail,small?24:20,white,430);
  card+=text(x,151,stack,small?22:20,a,520);
- if(projects[i].repo)card+=at(rect(0,0,38,38,'#0a142c')+at(arrow,11,11),width-55,17);
+ if(projects[i].repo)card+=at(inset(38,38,'#0a142c',b,a)+at(arrow,11,11),width-55,17);
  return [height+16,at(card,m,0)];
 }
 function footer(w,small,play){
