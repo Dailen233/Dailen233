@@ -178,6 +178,7 @@ function landscape(id){
    }
  }
  if(woods||snow)for(let i=0;i<175;i++)pine(int(384),113,7+int(27),woods?0x0b414c:0x252d70);
+ if(fire)require("./ashen.cjs")(ctx,int);
  // The water mirrors the horizon, interrupted by short ripples.
  for(let y=113;y<H;y++){
    let s=(y-113);

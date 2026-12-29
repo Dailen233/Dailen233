@@ -44,11 +44,24 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   shine(303,59,3.5,'#affaff',1.35);
  }
  if(id===3){
-  for(let i=0;i<4;i++){
-   const x=35+i*92,t=2.2+i*.93;
-   add(fill('M-9 0h18v-2h-4v-3H3v-6L0 -17v8h-3v5h-3v2h-3Z','#ff642d')+r(-1,-7,2,7,gold),[[t,x,111,0,.1],[t+.29,x,111,.98,1],[t+.8,x,111,0,.8,.1]]);
-   for(let j=-1;j<=1;j++)add(r(0,0,2,3,gold),[[t+.15,x,104,0],[t+.49,x+6*j,86+j*3],[t+1.1,x+17*j,110,0]]);
+  // Three currents fall at different rates, then the vents ignite in sequence.
+  for(const [x,y,h] of [[22,59,49],[48,66,43],[61,84,25]]){
+   const flow=r(-1,0,1,6,'#ffef81')+r(1,-4,1,5,'#ff6319')+r(0,4,1,2,gold);
+   const keys=[];
+   for(let j=0;j<4;j++){
+    const t=j*2+(x%5)*.09;
+    keys.push([t,x,y,0],[t+.34,x+1,y+h*.2,.94],[t+1.53,x+3,y+h-5,0]);
+   }
+   add(flow,keys);
   }
+  for(const [i,x] of [29,105,157,238,289].entries()){
+   const t=1.2+i*.78;
+   add(fill('M-9 0h18l-5 -3H3L1 -10L0 -5L-3 -7L-4 -3Z','#ff5321')+r(-1,-4,2,4,gold),[[t,x,111,0,.1],[t+.29,x,111,1],[t+.8,x,111,0,.8,.1]]);
+   for(let j=-1;j<=1;j++)add(r(0,0,2,2,gold),[[t+.15,x,108,0],[t+.46,x+5*j,99+3*j,1],[t+.73,x+9*j,101+2*j,.95],[t+1,x+12*j,111,0]]);
+  }
+  add(r(-1,-7,3,9,'#fff8bc')+r(-2,1,5,2,gold),[[4.5,335,94,0],[4.75,335,90,1],[5.42,335,57,1],[5.58,335,54,0]]);
+  shine(335,49,5.18,'#fffec7',2);
+  for(const u of [313,357])shine(u,42,5.54,gold,1.15);
  }
  if(id===4){
   // An ember travels through the stained glass just before the flock emerges.

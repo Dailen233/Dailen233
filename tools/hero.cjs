@@ -200,7 +200,12 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
     front+=anim(field,[[0,0,0,0],[.44,-2,6,.95],[7.46,-35,36+j*10,.95],[8,-37,40+j*10,0]]);
   }
   if(id===3)for(let j=0;j<7;j++){
-   let cinders=rep(19,()=>rect(int(397),int(172)+22,1,1+int(3),int(2)?'#ffbd4e':'#ff6144'));
+   const embers=['',''];
+   for(let i=0;i<19;i++){
+    const x=int(397),y=int(172)+22,h=1+int(3);
+    embers[int(2)]+='M'+x+' '+y+'h1v'+h+'h-1Z';
+   }
+   const cinders=fill(embers[0],'#ff6144')+fill(embers[1],'#ffbd4e');
    base+=anim(cinders,[[0,0,0,0],[.9,4,-7,1],[7,18+j*2,-74-j*6,.84],[8,20,-90,0]]);
   }
   if(id===0){
