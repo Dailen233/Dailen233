@@ -133,7 +133,7 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   }
  }
  if(id===12){
-  for(let j=0;j<4;j++)add(r(-9,0,15,1,gold,.66)+r(-16,2,10,1,'#ff9345',.75),[[1+j,60+j*7,117,0],[2+j,63+j*7,117,.96],[3.7+j,54+j*7,119,0]]);
+  for(let j=0;j<4;j++)add(r(-9,0,15,1,gold,.66)+r(-16,2,10,1,'#ff9345',.75),[[1+j,42,106,0],[2+j,46,108,.96],[3.7+j,49,111,0]]);
  }
  if(id===14){
   // Light enters through a crack, then splits into a fan behind the word.

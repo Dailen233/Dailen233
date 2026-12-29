@@ -68,7 +68,7 @@ function expanse(id){
  if(id===12){
   // Lantern Reach. A bell tower above the canal and a moon bridge.
   sky([0x0c1537,0x352557,0xa04c72,0xff9b70],108);
-  stars(170,68,0xffdba6);g(105,44,45,0xff9243,.72);d(105,44,15,0xffdda4);d(110,40,13,0x79405c);
+  stars(170,68,0xffdba6);g(136,22,38,0xff9243,.55);d(136,22,12,0xffdda4);d(141,19,11,0x542c53);
   haze(24,61,93,0xffb58b,.37);ridge(79,12,0x834064);ridge(90,7,0x552856);
   const dark=0x19162f,beam=0x9b3941,amber=0xffb04f;
   function lamp(x,y,z){
@@ -91,18 +91,14 @@ function expanse(id){
    r(x,top-13,1,11,0x27172d);d(x,top-11,1,amber);
   }
   for(let x=-10;x<W;x+=11+I(9))hall(x,91-I(10),12+I(6),1);
-  for(const [x,y,w,h] of [[39,87,26,3],[83,91,18,1],[340,85,30,5],[290,92,24,2],[373,90,20,2],[1,91,24,2]])hall(x,y,w,h);
-  for(let x=0;x<W;x++){
-   const u=(x-188)/61,top=round(108-28*sqrt(max(0,1-u*u))),bottom=round(108-21*sqrt(max(0,1-(u*1.25)**2)));
-   if(abs(u)<.77)r(x,bottom,1,104-bottom,0x653459);if(abs(u)<1){r(x,top,1,bottom-top,dark);p(x,top,0xf78652);p(x,top-4,dark);if(x%7===0)r(x,top-5,1,6,dark)}
-  }
-  r(0,103,W,3,0x2a1733);r(0,102,W,1,0xff9552);
-  for(const sign of [1,-1])for(let i=0;i<117;i++){
+  require("./canal.cjs")(ctx,I);
+  for(const sign of [1,-1])for(let i=0;i<105;i++){
    const x=sign===1?i:383-i,y=round(9+21*sin(i/131*PI));
-   p(x,y,dark);if(i%18===7){r(x,y,1,7,dark);lamp(x,y+8,3)}
+   if(sign<0&&i<73)continue; p(x,y,dark);if(sign<0&&i===73)r(x,y,1,39-y,dark);if(i%18===7){r(x,y,1,7,dark);lamp(x,y+8,3)}
   }
-  lagoon(106,0x401d48,.34,0xfa8440);
-  for(const x of [38,84,286,344])for(let i=0;i<25;i++)r(x+I(23)-13,106+I(34),I(8)+2,1,0xff9f3a,.58);
+  lagoon(106,0x401d48,.44,0xfa8440);
+  for(let y=107;y<146;y+=2)for(let x=0;x<W;x+=4)r(x,y,4,1,get(x,y));
+  for(const x of [38,84,286,344])for(let i=0;i<14;i++)r(x+I(23)-13,106+I(34),I(8)+2,1,0xff9f3a,.58);
   ledge(x=>150-12*(abs(x-192)/192)**3,0x77374e);
   for(let i=-1;i<=1;i++){
    r(173-i*3,132+i*5+5,39+i*6,5,night);r(173-i*3,132+i*5+5,39+i*6,1,0xaa614e);

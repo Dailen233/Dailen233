@@ -90,10 +90,21 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
   for(let j=0;j<3;j++){
    const drift=rep(7,()=>at(lantern,13+int(359),int(68),.28+.11*j));
    back+=anim(drift,[[0,0,52,0],[1,1,45,.9],[4,10,19],[7,5,-19],[8,7,-33,0]]);
-   back+=cycle(rep(16,()=>rect(24+int(349),107+int(17),2+int(9),1,'#ffa247',.55)),'wink',2+j,-j,'opacity=".7"');
+   const streaks=rep(16,()=>{const x=24+int(349),y=107+int(17),w=2+int(9);return 'M'+x+' '+y+'h'+w+'v1h-'+w+'Z'});
+   back+=cycle(fill(streaks,'#ffa247','opacity=".55"'),'wink',2+j,-j,'opacity=".7"');
   }
-  const boat=fill('M-17 -4H17L12 1H-10Z',ink)+rect(-9,-8,16,5,ink)+rect(-7,-7,11,3,'#ffae49')+rect(-1,-8,1,5,ink)+rect(-12,-9,21,2,ink);
-  back+=anim(boat,[[0,70,115],[4,98,114],[8,124,115]]);
+  const paddle=mark('millPaddle',rect(-1,-21,2,21,ink)+rect(-4,-20,8,3,'#8d4343')+rect(-4,-20,8,1,'#ffc06b'));
+  const wheel=rep(12,j=>group(paddle,'transform="rotate('+30*j+')"'))+
+   '<circle r="16" fill="none" stroke="#25152e" stroke-width="4"/><circle r="16" fill="none" stroke="#de7952"/>'+
+   rect(-4,-4,8,8,ink)+rect(-2,-2,4,4,'#ffbe55');
+  back+=anim(wheel,[[0,36,87,1,1,1,0],[8,36,87,1,1,1,150]]);
+  const boat=fill('M-21 -6L-14 -4H14L21 -7L16 -1L10 1H-12Z',ink)+
+   rect(-14,-4,29,1,'#bd542f')+rect(-11,-10,21,6,ink)+
+   rep(4,j=>rect(-10+j*5,-9,4,4,j%2?'#ffb048':'#ffdd86'))+
+   fill('M-15 -12L-9 -11L-5 -14H4L9 -11L15 -12L11 -9H-12Z','#341630')+
+   rect(-6,-13,12,1,'#cb6749')+rect(15,-12,1,8,ink)+rect(14,-11,3,4,'#ff5225')+rect(15,-10,1,2,'#fff4a1')+
+   rect(-13,2,22,1,ink,.7)+rect(12,3,6,1,'#ffa446')+rect(-23,1,10,1,'#ffc17d');
+  back+=anim(boat,[[0,74,118],[2,90,117],[4,108,119],[6,126,117],[8,142,118]]);
  }
  if(id===13){
   const leaf=mark('leaf',fill('M-5 1l4 -3h4l3 1l-4 2h-4Z','#b52a21')+rect(-1,-1,3,1,'#ff8955'));

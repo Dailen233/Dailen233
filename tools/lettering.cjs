@@ -109,7 +109,7 @@ function letter(id,i,w){
    face('ffacce','M0 0Q-4 -3 -1 0Q-4 3 0 1Q1 4 1 1Q5 1 2 0Q2 -4 0 0'):face('fffcec','M-3 1Q-4 -1 -2 -1Q0 -4 2 -1Q4 -1 3 1Z');
   s+='<g transform="translate('+x+' '+y+')">'+bud+'</g>';
  }
- if(id===12)s+=face('d24a22','M'+(x-1.5)+' 15h3v2h-1v2h-1v-2h-1Z');
+ if(id===12)s+=face('d24a22','M'+((i===5?2:x)-1.5)+' 15h3v2h-1v2h-1v-2h-1Z');
  if(id===13)s+=face('102633','M2 13L0 18L4 14ZM3 13L1 18L5 13Z');
  const skew=[6,16,18].includes(id)?' transform="translate(1 0) skewX(-8)"':'';
  return '<g fill="none" stroke-linejoin="'+join+'" stroke-linecap="'+cap+'" stroke-miterlimit="2"'+skew+'>'+s+'</g>';
