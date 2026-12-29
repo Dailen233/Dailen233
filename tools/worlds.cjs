@@ -99,23 +99,7 @@ function map(id){
   // Floating islands, windmills and waterfalls.
   g(249,55,86,0xffeeaf,.65);d(249,55,21,0xfff0c5);
   for(let y of [55,90,117,137])for(let x=-20;x<421;x+=49+I(42))cloud(x,y+I(16),25+I(34),0xfff5e8,0xa9cfee);
-  function island(x,y,s,fall){
-   for(let i=-s;i<=s;i++){
-    let h=round((s-abs(i))*.77+sin(.38*i)*3+I(4));
-    r(x+i,y,1,h, i%5?0x534874:0x3c3c66);r(x+i,y,1,h*.48,0x925d62);
-    r(x+i,y-2,1,3+I(4),0x217463);r(x+i,y-3,1,2,0xc9df58);
-   }
-   for(let j=-s+5;j<s;j+=6+I(6)){
-    r(x+j,y-9,2,6,0x72495d);d(x+j,y-11,5,0x157164);d(x+j+2,y-13,4,0x72cb75);
-   }
-   if(fall){r(x+10,y,6,160-y,0x54ceed,.8);r(x+10,y,2,160-y,0xeaffff,.76);r(x+18,y+3,1,160-y,0xc5fdff)}
-  }
-  island(119,102,19,false);island(280,96,20,false);island(46,80,42,true);island(330,62,35,true);
-  for(let [x,y] of [[39,80],[327,62]]){
-   for(let i=0;i<26;i++)r(x-5-i*.09,y-29+i,9+i*.2,1,0xffe3b3);
-   for(let i=0;i<10;i++)r(x-i,y-38+i,2*i+1,1,0xa63e48);
-   r(x-2,y-13,4,9,0x463865);r(x-2,y-22,3,4,0x463865);
-  }
+  require("./isles.cjs")(ctx,I);
   ledge(night,0x7bcc80,(x,u)=>132+17*sin(u*.04)-13*(u/192)**2);
  }
  if(id===7)require("./neon.cjs").city(ctx,I);

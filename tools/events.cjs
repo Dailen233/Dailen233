@@ -61,13 +61,23 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
  }
  if(id===6){
   for(const [x,y] of [[39,52],[327,34]]){
-    let blades=rep(4,j=>group(rect(-1,-24,2,24,'#693742')+rect(1,-23,5,16,'#fff4cb')+rect(2,-21,3,1,'#df815a')+rect(2,-18,3,1,'#df815a'),'transform="rotate('+90*j+')"'));
-    behind+=pivot(blades+rect(-2,-2,4,4,'#773e40'),x,y,.88,360);
+    const sail=rect(-1,-24,2,24,'#613244')+rect(1,-23,5,16,'#fff5ce')+
+     rect(5,-23,1,16,'#d88a4b')+rect(1,-22,4,2,'#e55b3a')+
+     rep(4,k=>rect(1,-19+4*k,5,1,'#b37858',.74))+rect(0,-23,1,19,'#ba744a');
+    const blades=rep(4,j=>group(sail,'transform="rotate('+(90*j+17)+')"'));
+    behind+=pivot(blades+rect(-3,-3,6,6,'#612c3d')+rect(-2,-2,4,4,'#ee8c37')+rect(-1,-1,2,2,'#fff6ac'),x,y,.88,360);
   }
-  const hull=fill('M-27 0H-22V-6H-16V-9H14V-7H21V-4H24V3H19V7H11V9H-16V6H-23V4H-27Z','#ae4041')+
-    fill('M-21 -4H-15V-7H13V-5H19V-2H-21ZM-14 1H17V4H-14Z','#ffbc52')+
-    rect(-8,9,1,6,ink)+rect(7,9,1,6,ink)+rect(-11,14,21,4,'#68384a')+rect(-6,15,9,1,'#ffca89');
-  over+=anim(hull+focusOn(0,0,2.7,1.85),[[0,-34,38],[1.8,129,27,1,.91,.91,-4],[4.4,223,18,1,.72,.72,3],[8,423,29,1,.56]]);
+  const hull=fill('M-27 -6L-18 -3V4L-27 7L-25 0Z','#78364c')+
+   fill('M-23 -3H-20V-6H-15V-9H-9V-10H10V-9H16V-7H20V-5H23V-2H25V3H22V6H17V8H11V10H-13V8H-18V6H-21V3H-23Z','#692f44')+
+   fill('M-21 -3H-18V-5H-14V-7H-8V-9H9V-8H15V-6H19V-4H22V3H19V5H15V7H9V8H-12V6H-17V4H-20Z','#e65434')+
+   fill('M-19 -3H-13V-5H-8V-7H9V-6H15V-4H19V-2H-19ZM-19 1H21V3H-19Z','#ffbf49')+
+   rect(-10,-6,14,1,'#fff7b9')+
+   rep(5,j=>rect(-14+j*7,-7,1,14,'#922e34',.68))+
+   fill('M-14 7L-8 14H7L14 7M0 9V14','none','stroke="#502d46" stroke-width="1"')+
+   rect(-11,13,21,5,'#4c2b45')+rect(-9,18,16,1,'#a64638')+
+   rep(5,j=>rect(-8+j*3,14,2,2,'#ffdf83'))+rect(-14,15,4,1,ink)+
+   pivot(rect(-1,-4,2,8,'#fff4c9'),-14,15,1,1440);
+  over+=anim(hull+focusOn(0,14,2.5,1.16),[[0,-34,38],[1.8,129,27,1,.91,.91,-4],[4.4,223,18,1,.72,.72,3],[8,423,29,1,.56]]);
   for(let x of [56,340])behind+=anim(rep(8,()=>rect(int(6),int(56),1,3,'#fff',.72)),[[0,x,83,0],[1,x,90,.8],[8,x,140,0]]);
   for(let j=0;j<3;j++)over+=anim(rep(4,()=>rect(int(100),int(20),14+int(33),1,'#fff',.64)),[[.1+j*.3,-160,49+j*13],[1.5+j*.3,395,44+j*12]]);
  }

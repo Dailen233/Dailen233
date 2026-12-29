@@ -65,7 +65,10 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(fish,[[.7,396,90,0],[2.5,305,101,.94],[4.8,182,98],[7.9,-65,103,0]]);
  }
  if(id===6){
-  for(let x of [56,340])for(let j=0;j<3;j++)add(r(0,0,1,15,white,.65),[[0,x+j*2,83,0],[1+j,x+j*2,85,.8],[6+j*.5,x+j*2,134,0]]);
+  for(const [x,y] of [[56,80],[340,62]])for(let j=0;j<3;j++){
+   const t=j*.49,drop=r(0,0,1,9,white,.83)+r(1,-3,1,2,white);
+   add(drop,Array.from({length:4},(_,k)=>[[t+k*1.5,x+j*2,y,0],[t+k*1.5+.32,x+j*2,y+9,.93],[t+k*1.5+1,x+j*2,y+35,0]]).flat());
+  }
   add(flock('#494463'),[[1,392,31,0],[2,344,20],[6,117,31],[8,-24,11,0]]);
  }
  if(id===7||id===13||id===18){

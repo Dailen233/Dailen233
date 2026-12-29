@@ -5,6 +5,18 @@ assert.ok(svg===render(),'Run node tools/hero.cjs');
 const {gallery,maps}=require('./gallery.cjs');
 const generated=gallery();
 assert.equal(maps.length,20);
+// Flat-cut n stems must both reach the baseline after accounting for the cap.
+const {letter,pens}=require('./lettering.cjs');
+for(const [id,[,weight,join]] of pens.entries()){
+ if(join!=='bevel')continue;
+ const n=letter(id,5,13);
+ assert(n.includes('stroke-linecap="square"'),'Missing n feet in scene '+id);
+ const path=n.match(/<path d="([^"]+)"/)[1];
+ const ends=[...path.matchAll(/(?:V|M2 )([\d.]+)/g)].map(m=>Number(m[1])).filter(y=>y>=15);
+ assert.equal(ends.length,2,'Check both n stems in scene '+id);
+ assert.equal(ends[0],ends[1]);
+ assert(Math.abs(ends[0]+weight/2-(id===14?17:16.55))<.35,'Check n baseline in scene '+id);
+}
 assert.equal(new Set(maps.map(m=>m.id)).size,maps.length);
 assert.equal(route.length,maps.length*3);
 for(let i=0;i<route.length;i+=maps.length)assert.deepEqual(new Set(route.slice(i,i+maps.length)),new Set(maps.map(m=>m.id)));
@@ -38,7 +50,6 @@ function checkReferences(art,file){
 }
 checkReferences(svg,'dailen-worlds.svg');
 const keys=[...svg.matchAll(/@keyframes show(\d+)\{(.*?)\}\}/g)].map(m=>[...m[2].matchAll(/([0-9.]+)%\{opacity:([0-9.]+)/g)].map(a=>[+a[1],+a[2]]));
-const {pens}=require('./lettering.cjs');
 assert.equal(new Set(pens.map(p=>p[6])).size,maps.length);
 assert.equal(new Set(pens.map(p=>p[0].join('|'))).size,maps.length);
 for(const {id} of maps){

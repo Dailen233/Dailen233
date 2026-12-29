@@ -76,7 +76,15 @@ function texture(id){
 function letter(id,i,w){
  const [letters,weight,join,shade,rim,,name,inlay]=pens[id];
  const size=+(Math.min(weight,i===4?2.16:i===1?2.35:3.65)).toFixed(2);
- const d=letters[i],cap=join==='round'?'round':join==='miter'||i===2?'square':'butt';
+ // Flat terminals need the same half-stroke below the baseline as the bowls.
+ // Keep the shoulder fixed and compensate the upper end of each square cap.
+ const feet=i===5 && join==="bevel";
+ const stems={
+  3:"M2 15V13L3 10L2 8.8M3 9L7 6L11 8L10.6 12V15",
+  13:"M1 8.2L3 9V15.15M3 11Q7 3 11 9V15.15",
+  14:"M1.8 7.2L3 6V15.5M3 9L8 5L11 7V13L12 14V15.5"};
+ const d=feet?(stems[id]||("M2 15V"+(7+size/2)+"M2 10L5 7H9L11 9V15")):letters[i];
+ const cap=join==="round"?"round":join==="miter"||i===2||feet?"square":"butt";
  const stroke=(c,width,y=0)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'"'+(y?' transform="translate(0 '+y+')"':'')+'/>';
  let s=stroke('#080d21',+(size+1.92).toFixed(2),.72)+stroke('#'+shade,+(size+1.15).toFixed(2),1)+stroke('#'+rim,+(size+.67).toFixed(2))+stroke('url(#pen'+id+')',size);
  if(inlay)s+=stroke('#'+inlay,.82);
@@ -91,7 +99,7 @@ function letter(id,i,w){
    'M2 5.9L3.5 4.4H5V4H7V4.4H8.6L10 5.8V6.6H9V6.1H6V6.8H5V6H3V6.6H2Z',
    'M.3 7V6H2V5.3H4L5 4.8H7V4.25H9V4.8H10L11.6 6.4H10V7.1H9V6H6V6.6H4V7Z'
   ];
-  const ice=['M2 16l.8 3.3 1-3.3ZM8 16l.6 2 1-2Z','M3 16l1 3 1-3ZM9 15l.7 2 1-2Z','M2 16l.9 2.7 1-2.7Z','M3 16l1 2.6 1-2.6Z','M4 16l.7 2.5 1-2.5Z','M1 14.6l1 3.4 1-3.4ZM10 14.6l.8 2.5 1-2.5Z'];
+  const ice=['M2 16l.8 3.3 1-3.3ZM8 16l.6 2 1-2Z','M3 16l1 3 1-3ZM9 15l.7 2 1-2Z','M2 16l.9 2.7 1-2.7Z','M3 16l1 2.6 1-2.6Z','M4 16l.7 2.5 1-2.5Z','M1 16l1 3.4 1-3.4ZM10 16l.8 2.5 1-2.5Z'];
   s+=face('bfffff',ice[i])+face('ffffff',caps[i]);
  }
  if(id===4)s+=face('e81438','M2 14L2.6 19L3.4 15Z');
