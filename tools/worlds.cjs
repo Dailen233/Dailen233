@@ -107,23 +107,12 @@ function map(id){
   // The eclipse aligned above a sandstone gate.
   g(192,42,80,0xffca77,.9);d(192,42,32,0xfff2a3);d(192,42,30,0x301530);ring(192,42,37,0xffae62);
   mist(93,0xfeb57a,47,38,.65);
-  for(let [x,y,s] of [[61,51,66],[111,72,54],[286,44,91],[353,70,52]]){
-   for(let i=0;i<s;i++){
-    r(x-i,y+i,i,1,0x8e424e);r(x,y+i,i+1,1,0xd96b43);
-    if(i%7===0)r(x-i,y+i,i*2,1,0x6a3249,.42);
-   }
-  }
+  const eclipse=require("./eclipse.cjs");
+  eclipse.skyline(ctx,I);
   for(let j=0;j<4;j++)hills(89+j*12,[0xfda952,0xc66442,0x89304a,0x451d3d][j],8,.025);
-  for(let [x,y] of [[35,21],[77,69],[312,60],[352,29]]){
-   for(let j=0;j<108;j++){
-    let w=round(j<12?j*.61:7+j*.035);r(x-w,y+j,2*w,1,0x391533);r(x-w,y+j,3,1,0x93353f);
-   }
-   for(let j=y+16;j<110;j+=10){
-    r(x-2,j,5,1,0xffb13b);r(x-1+I(3),j-1,1,6,0xf78431);p(x-2,j+3,0xffdb68);
-   }
-   r(x-12,119,24,6,0x411737);
-  }
-  mist(47,0xffaa65,97,31);ledge(night,0xbe6338,(x,u)=>131+sin(x*.047)*6-u*.03);
+  mist(47,0xffaa65,97,31);
+  eclipse.ruins(ctx,I);
+  ledge(night,0xbe6338,(x,u)=>131+sin(x*.047)*6-u*.03);
  }
  if(id===9){
   // Shrine, lake and cherry trees.

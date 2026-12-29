@@ -95,7 +95,7 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
  }
  if(id===8){
   for(let i=0;i<3;i++)behind+=pivot('<circle r="'+(40+i*4)+'" stroke="#fff3b2" stroke-width=".8" stroke-dasharray="1 5 7 6" fill="none"/>',192,42,1,i%2?120:-120);
-  const dust=rep(65,()=>rect(int(97),int(33),int(5)+1,1,'#ffe497'));
+  const dust=fill(rep(65,()=>'M'+int(97)+' '+int(33)+'h'+(int(5)+1)+'v1h-1Z'),'#ffe497');
   for(let i=0;i<3;i++)over+=anim(dust,[[.09+i*.2,-94,95,0],[.7+i*.22,92,73,.87],[1.5+i*.27,226,47,.78],[2.27+i*.3,391,26,0]]);
   behind+=anim(star(0,-7,'#fffde7'),[[.22,192,10,0,.5],[1,192,10,1,2],[2,192,10,.26,.5],[5,192,10,1,1.2],[7.6,192,10,0]]);
  }

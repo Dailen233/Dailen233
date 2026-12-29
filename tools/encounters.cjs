@@ -75,8 +75,21 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   for(let j=0;j<9;j++)ring((id===7?[42,312,87,296,16,339,68,362,51]:[42,312,87,247,139,339,68,278,117])[j],id===7?128+j%3*3:106+j*7%13,.5+j*.7,id===7?(j%2?'#fd7bce':'#65faff'):white);
  }
  if(id===8){
-  const caravan=rep(3,j=>at(fill('M0 0V-7H2V-4H5V-6H8V-4H10V0H9V3H8V0H3V3H2V0Z','#401f36')+r(4,-8,2,4,ink)+r(4,-9,3,1,gold),j*16,0,1));
-  add(caravan,[[0,339,116,0],[1.5,315,115],[6,261,113],[8,240,117,0]]);
+  // Keep the hooves on the ridge at y=114 and alternate the two leg pairs.
+  const plum='#2d152e';
+  const bodies=rep(3,j=>at(
+   fill('M-3 -10H0V-12H2V-9L4 -6H6L8 -10H11L14 -6H16L17 -2H16L15 -4L12 -3H5L2 -5L0 -9H-3Z',plum)+
+   r(6,-7,7,2,j===0?'#e15d2f':'#b43c37')+r(7,-5,5,1,gold)+r(9,-6,1,2,'#51d8cc')+
+   (j===0?r(7,-13,3,5,plum)+r(7,-15,3,2,gold)+r(6,-14,1,2,'#f17d33'):
+    r(6,-10,7,2,'#78303a')+r(7,-10,1,2,gold)+r(11,-10,1,2,gold)),j*23,0,1));
+  const legs=[-1,1].map(dir=>anim(rep(3,j=>at(fill('M4 -5H6L5 0H4ZM13 -5H15L16 0H14Z',plum),23*j,0,1)),
+   Array.from({length:17},(_,i)=>[i/2,(i%2?1:-1)*dir,0]))).join('');
+  const tethers=fill('M15 -5Q18 -4 23 -9M38 -5Q41 -4 46 -9','none','stroke="#502039" stroke-width=".6"');
+  add(legs+bodies+tethers,[[0,275,114,0],[1.5,262,114,1],[6.4,220,114,1],[8,207,114,0]]);
+  for(const [x,y,t] of [[28,43,1.45],[355,49,2.1]]){
+   shine(x,y,t,'#afffff',1.6);
+   add(r(-1,0,3,1,gold)+r(0,-1,1,3,white),[[t,x,y,0],[t+.36,x,y,1],[t+1.8,x,102,.93],[t+2,x,105,0]]);
+  }
  }
  if(id===13){
   const pole=anim(r(-.45,-6,.9,19,'#50382a')+r(-.45,8,.9,4,'#a87b46'),

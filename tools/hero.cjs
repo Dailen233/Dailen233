@@ -180,7 +180,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
   let base='<image xlink:href="data:image/png;base64,'+backgrounds[id]+'" width="384" height="156" style="image-rendering:pixelated"/>',front='';
   const glow=colors[id][2];
   base+=rect(0,0,384,30,'url(#rim)');
-  for(let i=0;i<([13,16,17,18,19].includes(id)?0:id<4?5:2);i++){
+  for(let i=0;i<([8,13,16,17,18,19].includes(id)?0:id<4?5:2);i++){
    const glints=rep(6,()=>spark(9+int(364),12+int(60),glow));
    base+=cycle(glints,'wink',2+.5*i,-i*.53,'opacity=".6"');
   }
