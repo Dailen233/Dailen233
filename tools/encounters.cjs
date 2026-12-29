@@ -44,8 +44,16 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(at(wing,0,0)+at(wing,15,-6,.62)+at(wing,22,3,.8),[[2.4,345,85,0],[3.6,307,38],[5.3,199,23],[7,94,36],[7.9,60,16,0]]);
  }
  if(id===5){
-  const fish=fill('M0 0l4-3h5l3 2 4-2v6l-4-2-3 2H4Z','#ffba67')+r(3,-1,1,1,ink)+r(6,-2,2,5,white);
-  add(rep(6,j=>at(fish,j*10,(j%3)*6,1-j*.085)),[[.7,396,90,0],[2.5,305,102,.94],[4.8,182,90],[7.9,-60,105,0]]);
+  // Independent tail flicks and vertical offsets keep the school from sliding as one sprite.
+  const fish=rep(6,j=>{
+   const body=fill('M0 0L3 -3H9L13 0L9 3H4Z','#ff8849')+
+    fill('M1 0L5 1H10L8 3H4Z','#ffd379')+r(5,-3,1.6,6,white)+r(9,-2,1,4,white)+
+    r(2,-1,1.5,1.5,ink)+r(4,-4,4,1,'#ffca61');
+   const fin=anim(fill('M0 0L5 -3V3Z','#ff9951'),Array.from({length:17},(_,i)=>[i/2,0,0,1,(i+j)%2?.48:1,1]));
+   const y=[2,10,-3,5,14,0][j];
+   return at(anim(body+at(fin,12,0),Array.from({length:9},(_,i)=>[i,0,2*Math.sin(j+i*Math.PI/2)])),[0,12,22,30,34,46][j],y,[.96,.72,.63,.84,.54,.51][j]);
+  });
+  add(fish,[[.7,396,90,0],[2.5,305,101,.94],[4.8,182,98],[7.9,-65,103,0]]);
  }
  if(id===6){
   for(let x of [56,340])for(let j=0;j<3;j++)add(r(0,0,1,15,white,.65),[[0,x+j*2,83,0],[1+j,x+j*2,85,.8],[6+j*.5,x+j*2,134,0]]);

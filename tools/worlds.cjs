@@ -94,31 +94,7 @@ function map(id){
    let y=98+I(19);r(x,y,2,143-y,night);r(x-3,y+5,8,2,night);p(x,y,0xff4040);
   }
  }
- if(id===5){
-  // Submerged colonnade.
-  loop(384,x=>{
-    const v=sin(x*.09)+sin(x*.24)*.5;
-    r(x,0,1,round(5+v*2),0x48d8d7);p(x,6+v*2,0xabfff6);
-    for(let y=0;y<114;y++){
-     let k=x+y*.48;
-     if(k%69<13||k%69>64||k%115<5)p(x,y,0xc5ffe4,(1-y/114)*.23);
-    }
-  });
-  mist(115,0xd7ffff,0,12,.75);hills(108,0x105579);
-  for(let x of [3,35,73,256,289,321,353])arch(x,78+I(11),33,48,0x134466);
-  hills(118,0x102a54);
-  for(let [x,y] of [[6,21],[42,59],[80,79],[294,60],[336,36],[366,24]]){
-   r(x,y,13,138-y,0x103356);r(x-3,y,19,5,0x1f6282);r(x-4,y-2,21,2,0x75cdc6);
-   for(let j=0;j<3;j++)r(x+j*4+1,y+6,1,128-y,0x2f7090);
-   loop(11,()=>r(x-4+I(20),y-2,1,1+I(11),0x106369));
-  }
-  ledge(night,0x129db2,(x,u)=>138-30*(u/192)**3+sin(x*.055)*6);
-  for(let j=0;j<85;j++){
-    let x=I(2)?I(85):310+I(75),y=136,h=I(39)+3,c=pick([0x194577,0x137c94,0x088b98,0xfc6594]);
-    for(let i=0;i<h;i++){let a=x+3*sin(i*.25+j);r(a,y-i,2,1,c);if(i%6===0)l(a,y-i,a+I(10)-4,y-i-5,c)}
-  }
-  loop(26,()=>{const x=I(384),y=58+I(47);r(x,y,4,1,0x0b375c);p(x+4,y-1,0x0b375c);p(x+4,y+1,0x0b375c)});
- }
+ if(id===5)require("./reef.cjs").reef(ctx,I);
  if(id===6){
   // Floating islands, windmills and waterfalls.
   g(249,55,86,0xffeeaf,.65);d(249,55,21,0xfff0c5);

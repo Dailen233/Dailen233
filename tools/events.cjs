@@ -26,12 +26,36 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
   }
  }
  if(id===5){
-  const ray=fill('M-34 1L-20 -3L-15 -8L-12 -4L-9 -22L1 -13L14 -8L24 -4L29 0L23 4L13 6L-5 18L-8 6L-17 3L-39 2L-54 5Z','#092848')+
-   fill('M-27 1L-7 1L3 3L20 2L26 0L22 3L8 5L-5 16L-2 6L-12 3Z','#258698')+rect(17,-3,2,2,'#8effed');
-  behind+=anim(ray+focusOn(18,-2,2.55),[[0,-54,53],[1.4,84,39,1,1.2,.8],[3.4,185,24,1,1,1.15],[5.7,282,35,1,.83,.38],[8,440,15,1,.9,1]]);
-  for(let j=0;j<5;j++){
-   const bubbles=rep(9,()=>'<circle cx="'+int(383)+'" cy="'+int(68)+'" r="'+(1+int(3))+'" fill="none" stroke="#97faff" stroke-width=".6"/>');
-   over+=anim(bubbles,[[0,0,118-j*29,0],[.8,-3,104-j*29,.62],[4,7,62-j*24,.6],[7.8,-7,-j*22,0]]);
+  const flap=(body,offset,angle)=>anim(body,Array.from({length:9},(_,j)=>{
+   const v=Math.sin(j*Math.PI/2+offset);
+   return [j,0,0,1,1,.78+.26*v,angle*v];
+  }));
+  const tail=at(flap(fill('M0 0Q-19 -1 -31 7Q-17 2 0 3Z','#08273d'),1.6,5),-22,0);
+  const far=flap(fill('M-22 0Q-13 -4 -12 -20L-8 -17Q-3 -9 18 -5L22 0Z','#124269')+
+   fill('M-12 -20Q-8 -12 11 -7L-4 -9Z','#3485a0'),0,-12);
+  const near=flap(fill('M-21 0Q-8 5 -12 20Q-4 13 14 5L18 1Z','#0c3255')+
+   fill('M-11 19Q-4 12 16 3L4 5Z','#59c4cb')+
+   fill('M-9 12L-10 5L-2 6Z','#1b5974'),.6,10);
+  const body=fill('M-29 1L-17 -3Q1 -11 20 -5L27 -6L24 -3L29 -1L24 0Q9 7 -10 4Z','#092942')+
+   fill('M-19 0Q-1 -9 17 -5L7 -1L-5 -2Z','#206282')+
+   fill('M-7 3Q13 4 23 -1L28 -1Q19 5 2 5Z','#96e5d6')+
+   rep(9,i=>rect(-12+i*3,-3-Math.sin(i*.35)*2+i%2,1.2,1,'#75c9d6'))+
+   rect(17,-4,3,2,'#63c8cf')+rect(18,-4,1,1,'white');
+  behind+=anim(tail+far+body+near+focusOn(18,-3,2.55),[[0,-54,53],[1.4,84,39,1,1.16,.82,-8],[3.4,185,24,1,1,.94,2],[5.7,282,30,1,.89,.78,7],[8,440,15,1,.8,.86,-7]]);
+  // Group bubbles into rising plumes emanating from the reef.
+  for(const [x,y] of [[39,107],[102,125],[321,116],[364,104]]){
+   for(let j=0;j<3;j++){
+    const bubble=rep(3,i=>{
+     const a=4-int(9),b=i*7,R=1+int(3)*.6;
+     return '<circle cx="'+a+'" cy="'+b+'" r="'+R+'" fill="#75faff" fill-opacity=".09" stroke="#91f9ee" stroke-width=".5"/>'+rect(a-R*.65,b-R*.7,.9,.8,'#ecffff');
+    });
+    const t=j*1.72;
+    behind+=anim(bubble,[[t,x,y-12,0,.25],[t+.8,x+4,y-23,.74,.72],[t+2,x-4,y-51,.9,1],[t+4,x+6,y-102,0,1.22]]);
+   }
+  }
+  for(let j=0;j<4;j++){
+   const x=46+j*97;
+   behind+=anim(fill('M0 0H5L-33 104H-57Z','#afffeb'),[[0,x,0,0],[2,x+6,0,.09],[5,x-2,0,.035],[7,x+4,0,.1],[8,x,0,0]]);
   }
   behind+=anim('<ellipse rx="100" ry="18" fill="none" stroke="#caffff" stroke-width="1.3"/>',[[.45,192,112,0,.04],[1.32,192,96,1,.7],[2.3,192,79,0,1.7]]);
  }
