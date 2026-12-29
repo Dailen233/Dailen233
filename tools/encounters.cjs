@@ -48,9 +48,13 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   }
  }
  if(id===4){
+  // An ember travels through the stained glass just before the flock emerges.
+  const rose=fill(rep(12,j=>'M'+(Math.round(9*Math.cos(j*Math.PI/6))-1)+' '+(Math.round(9*Math.sin(j*Math.PI/6))-1)+'h2v2h-2Z'),'#ffce94');
+  add(rose,[[1.76,325,79,0],[2.14,325,79,.93],[2.84,325,79,.18],[3.36,325,79,0]]);
+  shine(325,79,2.05,'#fff1bb',1.45);
   const bat=fill('M-8 -3h4l3 2h2l3-2h4L5 1H2L0 4L-2 1H-5Z','#1a0a25');
   const wing=anim(bat,Array.from({length:17},(_,i)=>[i/2,0,0,1,1,i%2?-.65:1]));
-  add(at(wing,0,0)+at(wing,15,-6,.62)+at(wing,22,3,.8),[[2.4,345,85,0],[3.6,307,38],[5.3,199,23],[7,94,36],[7.9,60,16,0]]);
+  add(at(wing,0,0)+at(wing,15,-6,.62)+at(wing,22,3,.8),[[2.4,325,79,0],[3.6,307,38],[5.3,199,23],[7,94,36],[7.9,60,16,0]]);
  }
  if(id===5){
   // Independent tail flicks and vertical offsets keep the school from sliding as one sprite.

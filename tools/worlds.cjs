@@ -71,23 +71,7 @@ function map(id){
   loop(33,()=>{const a=rand()*PI*2,u=I(29);d(101+u*cos(a),48+u*sin(a),1+I(6),0xb80d39,.2)});
   ring(101,48,34,0xff9673);mist(94,0x450d38,19,76,.68);
   hills(96,0x641638,11);hills(107,0x3d1234);
-  const black=0x100c23;
-  for(let i=-1;i<15;i++)if(i!==7&&i!==8)arch(i*29,100,30,46,0x22102d);
-  const spire=(x,y,w,c)=>{
-   r(x-w,y,w*2+1,114-y,c);r(x-w-1,y,w*2+3,3,c);
-   for(let i=-w-2;i<=w+2;i++){
-    const h=round((w+2-abs(i))*2.9);
-    r(x+i,y-h,1,h,i<0?mix(c,0xb31c47,.23):c);
-   }
-   r(x,y-w*3-14,1,13,c);r(x-2,y-w*3-11,5,1,c);
-   for(let j=y+5;j<98;j+=9)for(let i=x-w+2;i<x+w-1;i+=4)if(I(3))r(i,j,1,4,pick([0xff354b,0xff8d63,0xac264a]));
-   r(x-w,y+3,1,110-y,0x9c1b46,.7);
-  };
-  loop(12,()=>spire(266+I(107),60+I(32),3+I(6),0x411033));
-  spire(316,44,8,black);spire(339,54,7,black);spire(291,63,5,black);spire(359,73,6,black);
-  spire(41,67,7,black);spire(57,83,5,black);spire(21,77,4,black);
-  d(320,83,12,black);ring(320,83,9,0xfc3453);ring(320,83,6,0xcf204e);
-  loop(8,i=>l(320,83,320+9*sin(i*PI/4),83+9*cos(i*PI/4),0xff624d));
+  require("./bloodmoon.cjs")(ctx,I);
   mist(76,0xd33563,103,30,.33);hills(134,0x240f30);
   ledge(night,0x9b2143,(x,u)=>133+13*sin(u*.037)-32*(u/192)**4);
   for(let x of [3,14,27,75,349,367,380]){
