@@ -158,13 +158,28 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
   for(let i=0;i<3;i++)front+=anim(rep(6,()=>rect(int(180),int(18),int(20)+2,1,'#ffb453',.49)),[[0,-189,95+9*i],[8,470,90+5*i]]);
  }
  if(id===17){
-  const leaf=mark('page',fill('M-7 -9H7V8L-7 10Z','#ffe7a1')+rect(-4,-6,9,1,'#b26a48')+rect(-4,-2,7,1,'#b26a48')+rect(-4,2,8,1,'#b26a48'));
+  // Gold-trimmed cover, ribbons and several exposed signatures.
+  const gilt='#ffc361',cream='#fff0b0',sepia='#b96931';
+  const leaf=mark('page',fill('M-7 -10H4L8 -6V8L-7 10Z',cream)+fill('M4 -10V-6H8Z',gilt)+
+   rect(-5,-7,3,4,'#ba4430')+rect(-1,-6,4,1,sepia)+rep(4,i=>rect(-5,-1+i*2,10-i%2*3,.8,sepia)));
   for(let j=0;j<8;j++){
-   const side=j%2?-1:1,t=.2+j*.125;
-   back+=anim(leaf,[[t,192,97,0,.3],[t+.4,192+side*31,71,1,.55,.85,side*40],[t+1.25,192+side*(75+j*6),26+j*2,.8,.91,1,side*162],[t+3.17,192+side*(143+j*7),73+j,0,.3,.6,side*264]]);
+   const side=j%2?-1:1,t=.23+j*.125;
+   back+=anim(leaf,[[t,192,96,0,.3],[t+.4,192+side*31,71,1,.55,.85,side*40],[t+1.25,192+side*(75+j*6),26+j*2,.8,.91,1,side*162],[t+3.17,192+side*(143+j*7),73+j,0,.3,.6,side*264]]);
   }
-  const book=fill('M-32 -9L-3 -6H3L32 -9V-1H-32Z','#903535')+fill('M-29 -14Q-9 -15 0 -8Q8 -15 29 -14V-5Q10 -7 0 -2Q-20 -7 -29 -5Z','#ffde88')+rect(-2,-9,3,7,'#c37236');
-  back+=anim(book,[[0,192,103,1,.05,.83],[.61,192,102,1,1,.83],[3.2,192,101,1,1,.83],[7.3,192,103,1,1,.83],[7.98,192,103,1,.05,.83]]);
+  const half=fill('M0 -7L32 -11V-2L0 2Z','#441427','stroke="#261130" stroke-width="1"')+
+   fill('M0 -6Q11 -11 31 -10V-3Q14 -5 0 0Z','#ac4833')+
+   fill('M0 -8Q11 -14 29 -12V-5Q12 -6 0 -1Z','#ffbd5f')+
+   rep(2,i=>'<path d="M1 '+(-3-i*2)+'Q12 '+(-7-i*2)+' 28 '+(-6-i*2)+'" fill="none" stroke="#bc6b30" stroke-width=".65"/>')+
+   fill('M0 -8Q10 -16 29 -15L28 -9Q12 -11 0 -4Z',cream)+
+   rep(3,i=>'<path d="M6 '+(-8-i)+'Q13 '+(-11-i)+' '+(24-i*3)+' '+(-10-i)+'" fill="none" stroke="#c88545" stroke-width=".5"/>')+
+   rect(29,-5,3,2,gilt);
+  let book=half+group(half,'transform="scale(-1 1)"')+
+   fill('M13 -6h3v11l-2 -2 -2 2Z','#e53c48')+rect(-2,-5,4,7,sepia)+rect(-1,-5,2,5,gilt);
+  const turn=fill('M0 0Q10 -9 28 -7L27 -3Q10 -5 0 2Z','#fff8d1','stroke="#d69246" stroke-width=".6"')+rect(15,-5,8,.7,sepia);
+  for(const t of [1.92,3.9,5.8]){
+   book+=anim(turn,[[t,0,-7,0,1,1],[t+.17,0,-7,1,.88,1,-9],[t+.49,0,-7,1,.07,1,-64],[t+.51,0,-7,1,-.07,1,64],[t+.87,0,-7,1,-.87,1,8],[t+1,0,-7,0,-1,1]]);
+  }
+  back+=anim(book,[[0,192,103,1,.05,.83],[.61,192,102,1,1,.89],[3.2,192,101,1,1,.89],[5.4,192,104,1,1,.89],[7.3,192,102,1,1,.89],[7.98,192,103,1,.05,.83]]);
   for(let i=0;i<3;i++)front+=anim(rep(13,()=>rect(int(196)-98,-int(57),1.1,1.1,'#fff897')),[[0,192,132,0],[2,183,102,1],[6,203,54,.48],[8,192,43,0]]);
  }
  if(id===18){

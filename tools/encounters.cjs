@@ -95,10 +95,19 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   for(let x of [42,342])s+=at(r(-1,-20,2,20,ink)+r(-4,-27,8,13,ink)+r(-2,-25,4,4,'#63dfbb')+anim(r(-2,-25,4,4,ink)+r(-2,-19,4,4,'#ff5b47'),[[0,0,0,0],[x===42?1.4:2.8,0,0,0],[x===42?1.5:2.9,0,0,1],[7.5,0,0,1],[8,0,0,0]]),x,106);
  }
  if(id===17){
-  for(let x of [50,328]){
-   s+=r(x,92,4,14,'#ffe1a2')+r(x-2,105,8,2,'#aa764a');
-   add(fill('M-2 0v-4l3-5v4l2 2v3Z',gold)+r(0,-4,1,4,white),Array.from({length:17},(_,j)=>[j/2,x+2,92,1,1,.7+j%3*.14,j%2?-10:8]));
+  for(const x of [103,281])for(let j=-1;j<=1;j++){
+   const u=x+j*8,y=j?91:84;
+   add(fill('M-1 0H1V-2H2L0 -7L-2 -2H-1Z',gold)+r(0,-3,1,3,white),Array.from({length:25},(_,i)=>[i/3,u,y,1,1,.86+.14*Math.sin(i*2+u),11*Math.sin(i*Math.PI/2+u)]));
   }
+  // A glint moves from one jewel to the next on the rose window.
+  for(let i=0;i<8;i++){
+   const a=(i+8.5)*Math.PI/8;
+   shine(192+46*Math.cos(a),60+46*Math.sin(a),1.5+i*.68,white,1.4);
+  }
+  for(const [x,y] of [[83,37],[111,23],[271,27],[299,43]]){
+   add(r(-3,-3,7,6,'#fff2a4'),Array.from({length:17},(_,j)=>[j/2,x,y,.2+.15*Math.sin(x+j*Math.PI/4)]));
+  }
+  shine(55,81,4.2,gold);shine(331,108,5.35,gold);
  }
  if(id===18){
   add(flock(ink),[[1,380,57,0],[3,303,36],[6,146,21],[8,83,31,0]]);

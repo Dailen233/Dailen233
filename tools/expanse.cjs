@@ -249,59 +249,7 @@ function expanse(id){
   }
   cactus(20,60,4);cactus(365,76,3);cactus(45,94,2);
  }
- if(id===17){
-  // The Stacks. An apsidal reading room with a stained-glass astrolabe.
-  sky([0x0b112c,0x163146,0x087479,0x194857],128);
-  const brass=0xe9a255,wood=0x351c30,mahogany=0x702f34;
-  g(192,57,76,0x44e7dd,.56);
-  for(let y=0;y<117;y++)for(let x=96;x<289;x++){
-   const u=x-192,v=y-61,s=sqrt(u*u+v*v),a=Math.atan2(v,u),b=abs(sin(8*a));
-   if(s<53){
-    if(s>51||abs(s-39)<1||abs(s-22)<1||s*b<4)p(x,y,0x33263c);
-    else if(abs(s-49)<.7||abs(s-36)<.6||abs(s-25)<.8)p(x,y,brass);
-    else if((s>40&&s<48&&b>.86)||s<20)p(x,y,0xfeb957,.84);
-    else p(x,y,b<.6?0x1aa7aa:0x9bfff1,.54);
-   }else if((x-96)%17<3)r(x,y,1,1,0x19182b);
-  }
-  for(let k=0;k<2;k++){
-   const left=k?282:0;
-   r(left,0,102,131,wood);r(left,0,102,7,mahogany);
-   for(let i=0;i<6;i++){
-    const y=25+19*i;
-    for(let x=left+2;x<left+100;){
-     const w=2+I(5),h=8+I(10);
-     const col=pick([0x175052,0x263855,0x903340,0xc55f36,0x265675,0x68405d,0xba793e]);
-     r(x,y-h,w-1,h,col);r(x,y-h,1,h,0x1a1124,.35);
-     for(let o of [2,h-3])r(x,y-h+o,w-1,1,brass,.68);
-     x+=w;
-    }
-    r(left,y,102,4,wood);r(left,y,102,1,brass);r(left,y+1,102,2,mahogany);
-   }
-   for(let x of [left+4,left+52,left+95]){
-    r(x-4,0,8,133,wood);r(x-3,0,1,133,0xbb633d);r(x,0,2,133,mahogany);
-    for(let y of [9,95,101]){r(x-6,y,12,5,mahogany);r(x-6,y,12,1,brass)}
-   }
-   const x=left+23;
-   for(let i=0;i<2;i++)for(let a of [0,1,2])l(x+14*i+a,41,x+14*i-18+a,134,a?0x5a3233:brass);
-   for(let i=0;i<12;i++)r(x+1-1.6*i,44+8*i,14,2,0xa25534);
-  }
-  for(let j=0;j<12;j++){
-   const a=j<6?j:11-j,x=83+19*j;
-   const y=round(32-35*sin(j/11*PI));
-   r(x,0,1,y+6,0x302139);
-   if(a<4){r(x-4,y+5,9,9,wood);r(x-2,y+6,5,7,0xffc36b);r(x-1,y+7,2,5,0xfff8be);g(x,y+9,15,0xff7a18,.85)}
-  }
-  r(0,117,W,39,0x140f24);r(0,118,W,3,0x6e332e);r(0,118,W,1,brass);
-  for(let i=0;i<8;i++)r(0,121+i*2,W,1,mahogany,.38);
-  for(let x of [25,82,305,346]){
-   for(let j=0;j<4;j++){
-    const t=x+I(9)-5,y=113-j*7;
-    r(t,y,29,7,pick([0x7b2031,0x133643,0x6b4e42]));r(t+2,y+1,25,4,0xda9952);r(t+1,y+1,26,1,0xffdd90);
-   }
-   r(x+11,82,5,10,0xffd69c);d(x+13,79,2,0xff9519,1,1.6);p(x+13,80,0xffffdd);g(x+13,80,17,0xff9519,.84);
-  }
-  ledge(x=>135-8*sin(x*.029),0x9a4434);
- }
+ if(id===17)require('./stacks.cjs').stacks(ctx,I);
  if(id===18){
   // Tempest Point. A striped lighthouse on a basalt breakwater.
   sky([0x151634,0x26365e,0x406983,0xffa791,0x764969],125);
