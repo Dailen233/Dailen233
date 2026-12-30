@@ -136,8 +136,19 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(streams,Array.from({length:5},(_,i)=>[[i*1.57,311,57,0],[i*1.57+.5,311,70,.75],[i*1.57+1.4,311,92,0]]).flat());
  }
  if(id===9){
+  const fur='#ffefce',red='#c52949';
+  const tail=fill('M0 0Q11 0 12 -9L10 -15Q18 -10 16 -4Q14 2 0 2Z',fur)+fill('M11 -5L16 -7Q18 -1 8 1Z','#ffad69');
+  const body=fill('M-7 0L-6 -8L-2 -12L3 -9L6 -4L6 0Z',fur)+r(-4,-5,1,5,'#efae8d')+r(1,-5,1,5,'#efae8d');
+  const head=fill('M-7 -1L-7 -9L-3 -6H2L7 -10L6 -2L3 2L0 4L-4 2Z',fur)+
+   fill('M-6 -7L-4 -5H-6ZM4 -5L6 -8V-5ZM-6 -2L-2 0H-5ZM3 0L6 -2L5 0Z',red)+
+   r(-4,-2,2,1,ink)+r(2,-2,2,1,ink)+r(-1,1,2,1,ink);
+  const fox=anim(tail,[[0,1,-2,1,1,1,0],[2,1,-2,1,1,1,-19],[4,1,-2],[6,1,-2,1,1,1,-9],[8,1,-2]])+
+   body+anim(head,[[0,0,-10],[1.45,0,-10,1,1,1,8],[2.7,-1,-11,1,1,1,-17],[4,0,-10],[8,0,-10]])+
+   r(-5,-8,10,2,red)+r(-1,-7,2,2,gold);
+  s+=at(fox,48,105);
+  shine(48,99,2.35,gold,.75);
   const hull=fill('M-16 -3H16L11 0H-9Z',ink)+r(-4,-10,1,8,ink)+r(-5,-7,3,4,gold)+r(3,-8,3,5,ink)+fill('M0 -8l4-4 5 4Z',id===9?'#b4384c':ink);
-  add(hull+r(-8,2,11,1,gold,.5),[[0,140,112,0],[2,124,114],[5,87,112],[8,58,115,0]]);
+  add(hull+r(-8,2,11,1,gold,.5),[[0,161,119,0],[2,147,118],[5,123,120],[8,106,118,0]]);
  }
  if(id===10){
   const probe=rep(2,i=>at(r(0,0,12,6,'#9588dc')+rep(3,j=>r(1+j*4,1,3,4,'#343263')),i*19,0))+r(12,0,7,7,gold)+r(14,-4,2,5,white);

@@ -102,27 +102,10 @@ function map(id){
   // Shrine, lake and cherry trees.
   d(244,45,31,0xffecd8);mist(68,0xffd3eb,38,43);
   hills(82,0xb7729f,16);hills(98,0x784b8c,11);hills(109,0x432b60,7);
-  for(let k=0;k<4;k++){
-   let x=310,y=46+k*16,b=16+k*3;
-   r(x-b+6,y,2*b-12,18,0x3e224a);
-   for(let j=-b;j<b;j++)r(x+j,y-8+sin(abs(j/b)*2.5)*6,1,5,0x231b43);
-   for(let i=-b+8;i<=b-8;i+=5)r(x+i,y+5,2,5,0xffb880);
-  }
-  r(310,24,1,18,0x191834);d(310,30,2,0x29213f);
-  for(let x of [68,72,260]){r(x,72,3,42,0x441b3f);r(x-1,71,5,8,0xff7138);g(x,75,12,0xffb238,.8)}
-  for(let x of [34,81]){r(x,59,7,54,0x701d3e);r(x+4,59,3,54,0xd44242);r(x-1,99,9,15,0x321536)}
-  r(23,60,76,5,0xac293b);r(27,72,67,4,0xaf243a);
-  for(let j=-43;j<44;j++)r(60+j,55-Math.pow(abs(j/43),5)*6,1,6,0x261232);
+  const cherry=require('./cherry.cjs');
+  cherry.shore(ctx,I);
   reflection(113,0x20194c,0xffb7bb);
-  for(let q of [-1,1]){
-   let x=q>0?383:0;
-   for(let y=0;y<8;y++)l(x,65+y,x-q*84,9+y,0x23162f);
-   for(let j=0;j<120;j++){
-    let u=I(128),y=I(51)-u*.32;
-    d(x-q*u,y,I(9)+3,pick([0x621f54,0x942554,0xc5436b,0xee6090,0xff9bb0]));
-    for(let k=0;k<6;k++)r(x-q*u+I(18),y+I(13),2,1,0xffb6af);
-   }
-  }
+  cherry.blossom(ctx,I);
   ledge(night,0xd44a79,(x,u)=>138+cos(.06*x)*5-u*.038);
  }
  if(id===10){
