@@ -173,7 +173,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    const a=2.4+i*.8;
    s+=anim(spark(0,0,'#fff')+rect(-.5,-.5,1,1,'white'),[[a,x-192,y-90,0,.1],[a+.24,x-192,y-90,1,1.7],[a+.58,x-192,y-90,0,.1]]);
   });
-  return fade(at(s,192,id===17?83:90),[[0,1],[7.53,1],[7.99,0]]);
+  return fade(at(id===15?group(s,'transform="scale(1 .87)"'):s,192,id===17?83:id===15?101:90),[[0,1],[7.53,1],[7.99,0]]);
  }
  function scene(id){
   seed=219+1837*id;

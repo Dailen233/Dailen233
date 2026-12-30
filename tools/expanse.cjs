@@ -172,13 +172,13 @@ function expanse(id){
  }
  if(id===15){
   // A sky harbour at the top of a sunlit sea of clouds.
-  sky([0x274390,0x7474ca,0xe689aa,0xffc990,0xfff7b4],118);
-  stars(103,58,0xfffdee);g(294,68,85,0xffdb6e,.78);d(294,68,26,0xfff4bd);
-  haze(31,50,44,0xffd9ab,.56);
+  sky([0x080f35,0x182964,0x4858a2,0xc45d9a,0xffb676],116);
+  stars(248,82,0xa0eaff);g(98,40,69,0x68cdff,.68);d(98,40,26,0xffefbf);d(106,33,23,0x34589b);
+  haze(24,53,43,0xb8dcff,.4);
   for(let j=0;j<3;j++){
    for(let x=-32;x<453;x+=31+I(24)){
-    const y=round(98+18*j-36*(abs(x-190)/190)**2)+I(15);
-    cloud(x,y,32+I(27),0xfff5bc,0xffb698,[0xdf82a3,0xa7629b,0x494282][j]);
+    const y=round(104+18*j-30*(abs(x-190)/190)**2)+I(15);
+    cloud(x,y,32+I(27),0xffddba,0xfa94a9,[0x9959a6,0x614293,0x302c6b][j]);
    }
   }
   require("./skyport.cjs")(ctx);

@@ -134,19 +134,22 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
   // The tail stock and the two lobes rotate separately around the tail joint.
   const tail=fill('M1 -2Q-8 0 -18 -8L-25 -8Q-24 -1 -15 3Q-19 7 -28 7Q-22 15 -13 11L1 2Z','#244379')+
    fill('M-24 -7L-18 -6L-10 0L-19 -4ZM-25 8Q-17 8 -11 4L-16 9Z','#659acc');
-  const stock=fill('M1 -4Q-14 1 -27 -4L-28 0Q-17 6 2 6Z','#244379');
+  const stock=fill('M1 -4Q-14 1 -27 -4L-28 0Q-17 6 2 6Z','#122456');
   const flap=(shape,q)=>anim(shape,[[0,0,0,1,1,1,-q],[1.8,0,0,1,1,1,q],[4,0,0,1,1,1,-q],[5.8,0,0,1,1,1,q],[8,0,0,1,1,1,-q]]);
-  const whale=at(flap(stock+at(flap(tail,17),-26,-2),15),-29,0)+
-   fill('M-33 -4Q-20 -7 -11 -12L-8 -18L-3 -14Q26 -23 43 -14Q52 -9 50 2Q44 17 12 15Q-5 14 -22 7L-33 6Z','#244379')+
-   fill('M-31 4Q-4 3 16 -3Q39 -9 50 -3Q47 15 14 15Q-10 12 -31 4Z','#afd6e5')+
-   fill('M-23 -7Q17 -25 43 -14L24 -14L4 -10Z','#6495cc')+
-   fill('M-21 -6Q11 -17 38 -15L45 -12Q33 -18 9 -12Z','#8bd9ef')+
-   fill('M11 4Q35 7 49 -2Q40 8 11 4ZM12 8Q33 11 46 4Q34 12 12 8ZM10 11Q30 14 40 9Q30 15 10 11Z','#688db6')+
-   fill('M-24 3Q5 0 19 -5L14 -2Q40 -10 49 -4Q33 -7 9 0Z','#e3f9f5')+
-   cycle(fill('M-16 -4h2v1h-2ZM-11 -6h1v1h-1ZM-6 -7h2v2h-2ZM-1 -5h1v1h-1ZM4 -9h2v2H4ZM9 -7h1v1H9ZM14 -10h2v1h-2ZM19 -9h2v2h-2ZM24 -12h1v1h-1ZM30 -10h2v1h-2ZM35 -12h1v1h-1ZM39 -9h2v1h-2Z','#91ffff'),'wink',1.9,-.3,'opacity=".9"')+
-   rect(25,-2,5,4,'#163362')+rect(26,-1,3,3,'#121b43')+rect(27,-1,1,1,'#fff')+
-   at(flap(fill('M-6 1Q-9 11 -26 17Q-11 22 6 4Z','#284985')+fill('M-5 3Q-10 12 -23 17Q-7 15 3 5Z','#5785c5')+rect(-9,10,2,1,'#abf9ff'),19),8,4);
-  back+=anim(whale+focusOn(27,0,3.48,1.26),[[0,-44,48,1,.64,.64,-12],[1.3,48,22,1,.69,.69,-5],[1.8,83,21,1,.79,.79,0],[4,186,22,1,.89,.89,0],[6,305,19,1,.72,.72,-4],[7,378,17,1,.63,.63,1],[8,448,31,1,.6,.6,8]]);
+  const city=require('./whalecity.cjs')({at,fill,rect,rep,cycle,anim,star});
+  const wake=fill('M-55 0Q-85 -4 -125 7Q-91 -1 -55 3ZM-45 4Q-73 14 -112 12Q-76 17 -45 5Z','#72eaff','opacity=".58"');
+  const whale=wake+at(flap(stock+at(flap(tail,13),-26,-2),9),-29,0)+city+
+   fill('M-33 -4Q-20 -7 -11 -12Q18 -21 40 -15Q53 -11 50 1Q44 17 12 15Q-5 14 -22 7L-33 6','#122456','stroke="#86faff" stroke-width=".65"')+
+   fill('M-31 4Q-4 3 16 -3Q39 -9 50 -3Q47 15 14 15Q-10 12 -31 4Z','#b1eafa')+
+   fill('M-29 -4Q12 -23 43 -13Q22 -15 10 -10L-12 -5Z','#26579b')+
+   fill('M-30 -4Q0 -19 29 -17Q-5 -14 -30 -4ZM-31 4Q-2 2 17 -4Q36 -10 50 -3Q36 -7 14 -1L-19 5Z','#79fff7')+
+   fill('M11 4Q35 7 49 -2Q40 8 11 4ZM12 8Q33 11 46 4Q34 12 12 8ZM10 11Q30 14 40 9Q30 15 10 11Z','#5880b4')+
+   fill('M-19 -3L-5 -7L3 -4L12 -10L20 -8L30 -13L39 -10','none','stroke="#69a6ec" stroke-width=".5"')+
+   cycle(fill('M-20 -4h2v2h-2ZM-6 -8h2v2h-2ZM2 -5h2v2H2ZM11 -11h2v2h-2ZM19 -9h2v2h-2ZM29 -14h2v2h-2ZM38 -11h2v2h-2Z','#acffff'),'wink',1.9,-.3,'opacity=".9"')+
+   at(star(0,-7,'#fff5ad'),12,-10,.58)+at(star(0,-7,'#fff5ad'),-5,-7,.37)+
+   rect(25,-2,5,4,'#112248')+rect(26,-1,2,2,'#ffe278')+rect(27,-1,1,1,'#fff')+
+   at(flap(fill('M-6 1Q-9 11 -23 15Q-11 18 6 4Z','#284985','stroke="#66eeff" stroke-width=".7"')+fill('M-5 3Q-10 10 -20 15Q-7 15 3 5Z','#518bd7'),8),8,0);
+  back+=anim(whale+focusOn(27,0,4.98,1),[[0,-55,23,1,.7,.57],[1.4,47,20,1,.86,.54],[2.45,127,31,1,1.21,.83],[3.6,180,36,1,1.53,.96],[4.6,213,36,1,1.58,.96],[5.45,258,32,1,1.3,.86],[6.5,339,18,1,.91,.48],[8,479,19,1,.87,.53]]);
   for(let i=0;i<3;i++)back+=anim(rep(5,()=>rect(int(96),int(28),11+int(29),1,'#fff0e0',.45)),[[0,339,18+i*25],[8,-111,15+i*25]]);
  }
  if(id===16){
