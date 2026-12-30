@@ -145,7 +145,7 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
  }
  if(id===11){
   for(const x of [48,336]){
-   add(r(0,0,1,24,gold)+r(-3,22,7,6,'#c17836')+r(-2,22,4,2,gold),Array.from({length:9},(_,i)=>[i,x,79,1,1,1,(i%2?1:-1)*20]));
+   add(r(0,0,1,19,gold)+r(-3,17,7,6,'#c17836')+r(-2,17,4,2,gold),Array.from({length:9},(_,i)=>[i,x,85,1,1,1,(i%2?1:-1)*15]));
    shine(x,60,x===48?3:5,gold,1.6);
   }
  }

@@ -249,7 +249,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    const [back,fwd]=arrivals.action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,use,focusOn});
    base+=back;front+=fwd;
   }else if(id>=4){
-   let [back,fwd]=events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn});
+   let [back,fwd]=events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn,define,use});
    base+=back;front+=fwd;
   }
   base+=encounters(id,{anim,at,fill,rect,rep,spark,ink});
@@ -301,6 +301,11 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
  html+=wanderer();
  if(cover)return '<defs>'+defs+'</defs>'+html;
  const single=solo!==null||fixed;
+ // Omit default use coordinates and redundant CSS zeroes in the combined banner.
+ if(!single){
+  html=html.replace(/(<use [^>]*?) x="0" y="0"/g,"$1");
+  css=css.replace(/([(:, ])0[.]/g,"$1.").replaceAll(";}","}");
+ }
  const height=single?414:430;
  const accent='#ebc88b';
  const line=single?rect(21,393,918,2,'#415774')+rect(428,392,104,4,ink)+rect(438,393,24,2,'#ae8a58')+rect(498,393,24,2,'#ae8a58')+gem(480,394,1.25):

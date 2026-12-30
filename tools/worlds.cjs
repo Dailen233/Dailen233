@@ -152,23 +152,15 @@ function map(id){
  }
  if(id===11){
   // Hanging bridges and a pair of clockwork towers.
+  for(let i=0;i<145;i++)p(I(384),I(65),0xffedbc,.26+rand()*.68);
+  g(192,23,59,0x5088eb,.55);
   mist(90,0xe9b666,36,58,.43);
   for(let j=0;j<2;j++)for(let x=-5;x<384;x+=9+I(14)){
    let y=70+I(35)+j*16;
    r(x,y,14,140-y,j?0x17253c:0x2b4752);r(x+4,y-I(22),4,24,0x354450);
    for(let q=0;q<4;q++)r(x+I(12),y+I(27),2,2,0xffc475);
   }
-  for(let x of [48,336]){
-   r(x-22,37,45,99,0x172237);
-   for(let i=0;i<22;i++)r(x-i,13+i,2*i+1,2,0x182438);
-   r(x,5,1,11,0xe3a760);r(x-25,34,51,4,0xb56c43);
-   for(let j=-1;j<=1;j++)r(x+j*13-2,86,5,31,0xae6042);
-   d(x,60,21,0x482439);d(x,60,20,0xffa845);d(x,60,18,0xffdf92);
-   ring(x,60,15,0x764436);
-   loop(12,j=>l(x+13*cos(j*PI/6),60+13*sin(j*PI/6),x+17*cos(j*PI/6),60+17*sin(j*PI/6),0x532539));
-  }
-  for(let x=0;x<384;x++)p(x,66+41*sin(x/384*PI),night);
-  r(0,113,384,5,night);for(let i=0;i<12;i++)arch(i*32,116,33,39,night);
+  require("./clocktower.cjs")(ctx,I);
   ledge(night,0xc78a57,(x,u)=>132+11*sin(u*.024));
  }
  loop(10,j=>r(0,146+j,384,1,night,j/9));

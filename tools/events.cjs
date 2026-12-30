@@ -1,5 +1,5 @@
 // Scene-specific motion. The lettering lives between the two returned layers.
-module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn}){
+module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,focusOn,define,use}){
  let behind='',over='';
  const pivot=(s,x,y,k,angle)=>at(anim(s,[[0,0,0,1,k,k,0],[8,0,0,1,k,k,angle]]),x,y);
  if(id===4){
@@ -118,12 +118,28 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
   for(let i=0;i<4;i++)behind+=anim(rect(0,0,39,1,'#ded4ff'),[[2+i,19+int(304),-10,0,1,1,-35],[2.38+i,12+int(160),57,1,1,1,-35],[3+i,-32,110,0,1,1,-35]]);
  }
  if(id===11){
+  // A shared twelve-tooth wheel and an eight-tooth pinion.
+  const circle=(rad,c,sw)=>'<circle r="'+rad+'" fill="none" stroke="'+c+'" stroke-width="'+sw+'"/>';
+  const wheel=(n,rad)=>rep(n,i=>group(rect(-1.6,-rad-1,3.2,3,'#df9047')+(i%2?'':rect(-.8,-rad,1.6,rad,'#b16a37')),'transform="rotate('+360*i/n+')"'))+
+   circle(rad-2,'#82402e',3)+circle(rad-1,'#ffca6c',1.5)+circle(3,'#ffb955',2)+rect(-1,-1,2,2,'#fff4c6');
+  define('<g id="brassWheel">'+wheel(12,16)+'</g><g id="pinion">'+wheel(8,11)+'</g>');
   for(const x of [48,336]){
-   let a=x===48?1:-1;
-   behind+=pivot(rect(-.85,-13,1.7,16,ink),x,60,1,720*a)+pivot(rect(-1,-10,2,12,'#803233'),x,60,1,-120*a)+rect(x-2,58,4,4,ink);
-   let cog=rep(12,i=>group(rect(-3,-22,6,8,'#c88441')+rect(-1,-14,2,14,'#c88441'),'transform="rotate('+30*i+')"'))+'<circle r="16" fill="none" stroke="#edac56" stroke-width="4"/>'+rect(-4,-4,8,8,'#ffdc86');
-   behind+=pivot(cog,x-a*26,109,1.1,140*a)+pivot(cog,x+a*4,122,.65,-215*a);
+   const a=x===48?1:-1,c=a===1?ink:'#fffad2';
+   behind+=pivot(rect(-.8,-14,1.6,17,c),x,60,1,720*a)+pivot(rect(-1,-10,2,12,a===1?'#85302c':'#ffbd58'),x,60,1,60*a)+rect(x-2,58,4,4,ink)+rect(x-1,59,2,2,c);
+   behind+=pivot(use('brassWheel'),x-a*25,103,1,240*a)+pivot(use('pinion'),x-a*5,120,1,-360*a);
   }
+  // A tilted pair of orbits. The bodies pass behind and in front of the sun.
+  const orbit=(rx,ry,a)=>'<ellipse rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#f3bd77" stroke-width=".65" transform="rotate('+a+')"/>';
+  behind+=at(orbit(52,10,-8)+orbit(32,13,13)+circle(12,'#d78a4a',.8),192,22);
+  const sun=at(star(0,-7,'#ffb243'),0,0,1.45)+circle(6,'#ff9f36',4)+rect(-5,-5,10,10,'#ffdf74')+rect(-3,-3,6,6,'#fffad3');
+  for(const a of [1,-1]){
+   const keys=Array.from({length:13},(_,i)=>{
+    const t=i*Math.PI/6*a,u=(a>0?52:32)*Math.cos(t),v=(a>0?10:13)*Math.sin(t);
+    return [8*i/12,192+u,22+v+u*(a>0?-.14:.23),1,1+v*.017];
+   });
+   behind+=anim(rect(-3,-3,6,6,a>0?'#50dce9':'#fb7756')+rect(-2,-4,4,8,a>0?'#50dce9':'#fb7756')+rect(-2,-2,2,2,'#fffdd0'),keys);
+  }
+  behind+=at(sun,192,22);
  }
  return [behind,over];
 };
