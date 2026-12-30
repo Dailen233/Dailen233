@@ -153,22 +153,33 @@ function action(id,{anim,at,fill,rect,rep,int,spark,star,cycle,group,ink,define,
   for(let i=0;i<3;i++)back+=anim(rep(5,()=>rect(int(96),int(28),11+int(29),1,'#fff0e0',.45)),[[0,339,18+i*25],[8,-111,15+i*25]]);
  }
  if(id===16){
-  const iron='#25152c',brass='#ffb153';
-  const wheel=mark('wheel','<circle r="3.5" fill="#291734" stroke="#b77854" stroke-width="1"/>'+rect(-3,-.5,6,1,brass)+rect(-.5,-3,1,6,brass));
-  const rolling=anim(wheel,[[0,0,0,1,1,1,0],[8,0,0,1,1,1,20480]]);
-  const carriage=mark('car',rect(0,-18,48,13,iron)+rect(1,-15,46,8,'#7b2630')+
-   rep(7,i=>rect(3+i*6,-14,4,5,i%3?'#ffc766':'#ff8736'))+rect(0,-7,50,2,iron)+at(rolling,9,-3)+at(rolling,41,-3));
-  const train=rep(3,j=>at(carriage,-212+j*49,0))+rect(-65,-17,24,13,iron)+rect(-66,-20,26,3,iron)+
-   rect(-61,-16,12,7,brass)+rect(-56,-16,2,7,iron)+rect(-48,-14,42,10,iron)+rect(-33,-18,8,6,iron)+
-   rect(-18,-23,6,12,iron)+rect(-20,-24,10,4,iron)+rect(-8,-13,3,7,brass)+rect(-49,-8,40,1,brass)+
-   fill('M-6 -7L0 0H-10Z',iron)+rep(5,j=>at(rolling,-58+j*11,-3))+rect(-52,-3,33,1,'#df7141');
-  const smoke=rep(9,j=>'<circle cx="'+(-15-j*8)+'" cy="'+(-25-4*j)+'" r="'+(2+j)+'" fill="#ffe7bb" opacity="'+(.9-j*.08).toFixed(2)+'"/>');
-  back+=anim(smoke+train,[[0,-34,106],[3.1,633,106]]);
-  for(let j=0;j<4;j++){
-   const plume=rep(4,i=>'<circle cx="'+(i*4)+'" cy="'+(-5*i)+'" r="'+(i+3)+'" fill="#ffe3aa" opacity=".6"/>');
-   const t=.49+j*.33,x=49+j*71;
-   back+=anim(plume,[[t,x,83,.5,.6],[t+.51,x-10,68,.63,1],[t+1.48,x-43,29,0,1.8]]);
+  const iron='#21132b',brass='#ffc061',rust='#a83132',cream='#fff3a2';
+  const wheel=mark('wheel','<circle r="3.5" fill="#291734" stroke="#e59b55" stroke-width="1"/>'+rect(-3,-.5,6,1,brass)+rect(-.5,-3,1,6,brass));
+  const rolling=anim(wheel,[[0,0,0,1,1,1,0],[7,0,0,1,1,1,10027]]);
+  const coach=mark('car',rect(0,-21,49,16,iron)+rect(1,-18,47,11,rust)+rect(-1,-22,51,2,iron)+
+   rect(2,-23,45,1,'#944445')+rect(1,-8,47,1,brass)+
+   rep(7,i=>rect(3+i*6,-17,5,8,iron)+rect(4+i*6,-16,3,6,i%3?cream:'#ff9847'))+
+   rect(2,-14,44,1,'#7b2630')+rect(-2,-6,54,2,iron)+rep(4,i=>at(rolling,[5,13,36,44][i],-3,.8)));
+  const boiler=rect(-51,-17,43,12,iron)+rect(-48,-16,38,4,'#873345')+
+   rect(-48,-16,37,1,'#e2733e')+rep(4,j=>rect(-45+10*j,-17,2,11,brass))+
+   rect(-39,-21,7,5,iron)+rect(-38,-22,5,2,brass)+
+   rect(-22,-26,6,10,iron)+rect(-24,-28,10,4,iron)+rect(-24,-26,10,1,brass)+
+   rect(-10,-20,5,6,iron)+rect(-8,-19,3,4,cream)+
+   fill('M-6 -18L40 -25V-8Z','#fff6a9','opacity=".28"')+
+   rect(-68,-9,63,3,iron)+rect(-67,-9,60,1,brass)+fill('M-7 -7L1 0H-10Z',rust);
+  const cab=rect(-69,-24,20,18,iron)+rect(-71,-25,24,3,rust)+rect(-71,-25,24,1,brass)+
+   rect(-66,-20,14,9,'#ffae42')+rect(-60,-20,2,9,iron)+rect(-66,-20,14,1,cream);
+  const rod=rect(-55,-5,26,1.5,'#ffe29c')+rect(-56,-6,3,3,brass)+rect(-31,-6,3,3,brass);
+  const train=rep(3,j=>at(coach,-225+j*52,0))+cab+boiler+
+   rep(3,j=>at(rolling,-55+j*12,-5,1.4))+at(rolling,-16,-3,.85)+
+   cycle(rod,'piston',.224,0,'');
+  const puff=mark('steam',fill('M-9 0V-4H-5V-7H2V-5H7V-2H10V3H5V5H-5V3H-9Z','#ffe6b4','opacity=".72"'));
+  // Stack at -19, rail y=107. Each puff detaches at the moving chimney.
+  for(let j=0;j<11;j++){
+   const t=.54+j*.34,x=100*t-39;
+   back+=anim(puff,[[t,x,79,0,.25],[t+.22,x-2,73,.85,.64],[t+.7,x-11,61,.54,1.23],[t+1.58,x-33,44,0,1.85]]);
   }
+  back+=anim(train,[[0,-20,107],[7,680,107]]);
   const birds=rep(4,i=>at(fill('M-6 -2L0 0L6 -2L1 2H-1Z',iron),i*11,i%2*6,1-i*.14));
   back+=anim(birds,[[0,304,26],[4,160,20],[8,13,37]]);
   for(let i=0;i<3;i++)front+=anim(rep(6,()=>rect(int(180),int(18),int(20)+2,1,'#ffb453',.49)),[[0,-189,95+9*i],[8,470,90+5*i]]);

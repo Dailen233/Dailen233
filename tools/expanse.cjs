@@ -207,13 +207,7 @@ function expanse(id){
   mesa(155,72,23,0xc95141,0xfe9142);mesa(30,51,27,0x913749,0xe95a38);
   mesa(335,36,10,0x7e2740,0xde5332);mesa(365,25,18,0x6b2a49,0xbd4633);
   ridge(106,10,0x7e2b42);ridge(132,10,0x411c3c);
-  const rail=0x221630;
-  for(let x=-1;x<391;x+=22){
-   for(const u of [0,2,19,21])l(x+u,109,x+u+(u<3?-5:5),149,rail);
-   l(x,111,x+20,137,rail);l(x+20,111,x,137,rail);
-  }
-  r(0,108,W,5,rail);r(0,108,W,1,0xff9a36);r(0,118,W,2,rail);
-  for(let x=0;x<W;x+=5)r(x,107,3,1,rail);
+  require("./depot.cjs")(ctx,I);
   ledge(x=>143-40*(abs(x-192)/192)**4+sin(x*.07)*6,0xe45d28,0x1d1129);
   function cactus(x,y,s){
    r(x-s,y,s*2,124-y,0x1d1129);r(x-s+1,y-1,s*2-2,2,0x27142c);r(x-s,y+2,1,31,0xbc4b32);
@@ -221,7 +215,7 @@ function expanse(id){
     let a=x+s*side*3,b=y+13+I(16);r(a-s+1,b,2*s-2,14,0x1d1129);r(min(x,a),b+12,3*s,4,0x1d1129);
    }
   }
-  cactus(20,60,4);cactus(365,76,3);cactus(45,94,2);
+  cactus(6,87,3);cactus(377,91,3);
  }
  if(id===17)require('./stacks.cjs').stacks(ctx,I);
  if(id===18){

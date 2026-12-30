@@ -7,7 +7,7 @@ const {cap,rails,ink,draw,rect,at,gem,gold,inset}=require('./frame.cjs');
 const maps=[
  [19,'Midnight Shell',3.9],[13,'Bamboo Rain',3.6],
  [12,'Lantern Reach',3.2],[14,'Prism Hollow',3.5],
- [15,'Cloudwhale',4.3],[16,'Ember Express',1.44],
+ [15,'Cloudwhale',4.3],[16,'Ember Express',3.25],
  [17,'The Stacks',1.7],[18,'Tempest Point',1.06],
  [0,'Twin Kingdoms',.93],[4,'Blood Moon',1.05],
  [1,'Firefly Grove',3.1],[2,'Winterfall',.65],

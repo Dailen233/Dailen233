@@ -103,6 +103,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
   const shadow='<ellipse cx="192" cy="132" rx="8" ry="1.3" fill="'+ink+'"/>';
   return pool+edge+shadow;
  }
+ if(!fixed&&(selected===null||selected===16))css+="@keyframes piston{0%,100%{transform:translate(2px,0)}25%{transform:translate(0,2px)}50%{transform:translate(-2px,0)}75%{transform:translate(0,-2px)}}";
  css+='@keyframes wink{0%,100%{opacity:.14}50%{opacity:1}}@keyframes drift{0%{transform:translate(0,0)}100%{transform:translate(-24px,40px)}}';
  defs+='<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#070e20" stop-opacity=".55"/><stop offset="1" stop-color="#070e20" stop-opacity="0"/></linearGradient>';
  for(let i=0;i<colors.length;i++){
@@ -173,7 +174,7 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    const a=2.4+i*.8;
    s+=anim(spark(0,0,'#fff')+rect(-.5,-.5,1,1,'white'),[[a,x-192,y-90,0,.1],[a+.24,x-192,y-90,1,1.7],[a+.58,x-192,y-90,0,.1]]);
   });
-  return fade(at(id===15?group(s,'transform="scale(1 .87)"'):s,192,id===17?83:id===15?101:90),[[0,1],[7.53,1],[7.99,0]]);
+  return fade(at(id===15?group(s,'transform="scale(1 .87)"'):s,192,id===16?72:id===17?83:id===15?101:90),[[0,1],[7.53,1],[7.99,0]]);
  }
  function scene(id){
   seed=219+1837*id;
@@ -304,7 +305,8 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
  // Omit default use coordinates and redundant CSS zeroes in the combined banner.
  if(!single){
   html=html.replace(/(<use [^>]*?) x="0" y="0"/g,"$1");
-  css=css.replace(/([(:, ])0[.]/g,"$1.").replaceAll(";}","}");
+  html=html.replace(/<rect [^>]*>/g,tag=>tag.replace(/ [xy]="0"/g,''));
+  css=css.replace(/([,(])0px/g,'$10').replace(/scale\(([.\d-]+),\1\)/g,'scale($1)').replace(/([(:, ])0[.]/g,"$1.").replaceAll(";}","}");
  }
  const height=single?414:430;
  const accent='#ebc88b';
