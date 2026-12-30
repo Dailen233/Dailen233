@@ -114,12 +114,12 @@ module.exports=function events(id,{anim,at,fill,rect,rep,int,spark,star,cycle,gr
  }
  if(id===10){
   let links='';
-  const pts=[[15,57],[68,71],[119,30],[164,36],[205,17],[238,35],[303,34],[365,68]];
+  const pts=[[58,48],[101,36],[164,36],[206,18],[251,33],[302,34],[337,70]];
   for(let j=0;j<pts.length;j++){
    const [x,y]=pts[j];links+=spark(x,y,'#ebf6ff');
    if(j>0)links+='<path d="M'+pts[j-1]+'L'+x+' '+y+'" stroke="#b6caff" stroke-width=".6"/>';
   }
-  behind+=anim(links,[[0,0,3,0],[1,0,1,.91],[2.4,0,0,.33],[7,0,0,.8]]);
+  behind+=anim(links,[[0,0,0,0],[1,0,0,.18],[2.4,0,0,.46],[6,0,0,.65],[7.5,0,0,.09]]);
   const rocket=fill('M-15 0L-4 -3V-6L4 -3H10L16 0L10 3H4L-4 6V3Z','#f7efff')+rect(4,-1,6,2,'#6545aa')+rect(-22,-1,14,2,'#72ffff')+rect(-52,0,31,1,'#35b7ff');
   over+=anim(rocket,[[.15,-31,109,1,1,1,-11],[1.28,195,49,1,1,1,-19],[2.4,450,2,1,.6,.6,-6]]);
   for(let i=0;i<4;i++)behind+=anim(rect(0,0,39,1,'#ded4ff'),[[2+i,19+int(304),-10,0,1,1,-35],[2.38+i,12+int(160),57,1,1,1,-35],[3+i,-32,110,0,1,1,-35]]);

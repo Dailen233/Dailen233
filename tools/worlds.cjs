@@ -119,6 +119,8 @@ function map(id){
    const c=gradient([0xc7eeff,0x9698fc,0x7446ae,0x612694,0xbe549f],k);
    p(298+x,54+y,mix(c,0x130e42,(x-y+21)/61+(sin(k*65)>.8?.14:0)));
   }
+  for(let j=0;j<14;j++){d(311,43,9-j*.6,j%2?0xbd78c9:0x8352ac,.42,.42)}
+  for(let j=0;j<48;j++){const a=3.14+j*.032;p(298+44*cos(a),54+44*sin(a),0xc6faff);}
   for(let i=0;i<680;i++){
    let t=i/680*PI;
    for(let j=0;j<8;j++){let a=66+j*2,u=a*cos(t),v=a*.225*sin(t);
@@ -126,11 +128,7 @@ function map(id){
   }
   d(73,40,13,0x81a7ff);d(78,42,12,0x38246c);
   hills(111,0x432173,13);hills(121,0x241845,8);
-  for(let x of [38,340]){
-   r(x-3,91,6,41,night);
-   for(let i=-21;i<21;i++)l(x+i,91-i*.35,x+i,103-i*i*.026-i*.35,night);
-   l(x-18,98,x-9,74,night);l(x-9,74,x+16,86,night);d(x-9,74,2,0xff4766);
-  }
+  require("./orbital.cjs")(ctx,I);
   ledge(night,0x9274eb,(x,u)=>138+sin(x*.087)*4-u*.045);
  }
  if(id===11){
