@@ -27,11 +27,12 @@ module.exports=function encounters(id,{anim,at,fill,rect:r,rep,spark,ink}){
   add(flock(ink),[[2,60,29,0],[3,87,22,1],[6,175,33,.88],[7.7,235,19,0]]);
  }
  if(id===1){
-  for(const [x,y] of [[28,113],[332,114],[350,121]]){
+  for(const [x,y] of [[22,111],[301,116],[366,111]]){
    s+=at(r(-1,-5,3,6,'#d2e9c3')+fill('M-6 -4v-3h2v-2h2v-1h5v1h2v2h1v3Z','#ee6a65')+r(-3,-8,2,2,white)+r(2,-7,1,1,white),x,y);
   }
   const wing=fill('M0 0L-6 -5V-1L-3 3H-1V1H1V3H4L6 -4Z','#a1ffed')+r(0,-2,1,5,'#104355');
-  add(anim(wing,Array.from({length:21},(_,i)=>[i*.4,0,0,1,i%2?.22:1,1])),[[1,20,107,0],[2,37,82],[3.5,60,92],[5,72,69],[6,65,64],[7.8,94,33,0]]);
+  add(anim(wing,Array.from({length:21},(_,i)=>[i*.4,0,0,1,i%2?.22:1,1])),[[0,68,77,0],[1,83,55],[2,115,29],[3,166,20],[4,217,33],[5,268,20],[5.9,303,27],[6.35,313,36],[7.3,313,36],[8,314,29,0]]);
+  for(const s of [-1,1])for(const [u,v,t] of [[4,39,6],[15,35,6.35],[23,38,6.68]])shine(319+s*(2+u),v,t,gold,1);
  }
  if(id===2){
   const smoke=fill('M-5 0v-2h3v-2h5v2h3v3H2v2h-5V1Z','#ffe9d4');

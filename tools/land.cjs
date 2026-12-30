@@ -193,33 +193,7 @@ function landscape(id){
    }
  }
  if(castle)require("./kingdoms.cjs")(ctx,int);
- if(woods){
-  for(let q=0;q<2;q++)for(let k=0;k<5;k++){
-   let x=q?381-k*18:3+k*18;
-   const c=[0x07142a,0x092539,0x0a3443,0x0b4150,0x11605e][k];
-   const b=k<2?17:5;
-   for(let j=0;j<118;j++){
-    let xx=x+Math.sin(j*.05+k)*4;
-    r(xx,j,b+Math.max(0,17-j)*.7+Math.max(0,j-95)*.4,1,c);
-    if(int(4))p(xx+(q?0:b),j,0x23b283,.4);
-   }
-   for(let m=0;m<8;m++){
-    let y=int(68),s=int(2)?-1:1;
-    for(let i=0;i<4;i++)l(x+b/2,y+i,x+s*28,y-18+i,c);
-    for(let i=0;i<8;i++)d(x+s*28+int(29)-14,y-22+int(12),3+int(10),c,1,.6);
-   }
-   for(let j=0;j<9;j++){
-    let u=x+int(39)-18,a=int(80);
-    r(u,0,1,a,c);
-    for(let y=4;y<a;y+=3+int(6))r(u+(int(2)?1:-1),y,1,2,c);
-   }
-  }
-  for(let x=0;x<W;x+=6){
-   if(x>140&&x<247)continue;
-   let y=10+int(15)-12*Math.sin(x*.05);
-   d(x,y,6+int(8),pick([0x092331,0x07333a,0x0b4545]));
-  }
- }
+ if(woods)require("./grove.cjs")(ctx,int);
  if(snow){
   require("./winter.cjs")(ctx,int);
  }

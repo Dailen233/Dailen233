@@ -185,8 +185,9 @@ function render(still=null,time=4,previous=null,{solo=null,cover=false}={}){
    base+=cycle(glints,'wink',2+.5*i,-i*.53,'opacity=".6"');
   }
   // Fireflies, falling snow or windblown cinders.
+  if(id===1)define('<g id="glowBug">'+mote+'</g>');
   if(id===1)for(let j=0;j<9;j++){
-   const swarm=rep(6,()=>at(mote,int(384),int(102)+23,.4+random()*.6));
+   const swarm=rep(6,()=>at('<use xlink:href="#glowBug"/>',int(384),int(102)+23,.4+random()*.6));
    front+=anim(swarm,[[0,0,0,.38],[2,8,-4-j,.88],[4,2,j,.38],[6,-7,-6,.9],[8,0,0,.38]]);
   }
   if(id===2)for(let j=0;j<3;j++){
