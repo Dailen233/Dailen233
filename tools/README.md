@@ -38,6 +38,12 @@
 
 [motion.cjs](motion.cjs) 将动画写进各自的 SVG。关键帧依次填写百分比、横纵位移、透明度、横纵缩放和旋转角度。仅在系统允许动态效果时播放，静态显示时保留装备和底图，隐藏临时光迹。
 
+## After Hours
+
+雨夜房间里，橘猫跟着屏幕里的舞步抬爪。屏幕内的舞蹈动画来自哔哩哔哩 UP 主 sterry233 的[《大肥鱼记得吃饭哦》](https://b23.tv/ziDOebk)。
+
+桌面版使用 [after-hours-tide.webp](../assets/after-hours-tide.webp)，窄屏版使用 [after-hours-tide-small.webp](../assets/after-hours-tide-small.webp)。两段静音动画均为 15.5 秒循环，单独导出。生成主页时保留这两个文件。系统开启减少动态效果时，主页会显示由 [after-hours.cjs](after-hours.cjs) 绘制的 SVG 房间。
+
 ## 生成与检查
 
 在仓库根目录使用 Node.js 24 运行下列命令，无需安装依赖。
@@ -86,6 +92,6 @@ node tools/verify.cjs
 
 ### 设计参考
 
-- [Omarchy 的屏保标识](https://omarchy.org/manual/branding/) 和 [TerminalTextEffects](https://chrisbuilds.github.io/terminaltexteffects/showroom/) 启发了逐字出场和光束扫字。所有地图、角色和字形均由本仓库代码绘制。
+- [Omarchy 的屏保标识](https://omarchy.org/manual/branding/) 和 [TerminalTextEffects](https://chrisbuilds.github.io/terminaltexteffects/showroom/) 启发了逐字出场和光束扫字。顶部横幅的地图、角色和字形均由本仓库代码绘制。
 - [Game Design Decal 的环境设计课](https://www.gamedesigndecal.com/pages/labs/lab9/lab9/) 讨论景深分层。这里把远景、中间的字形与近景动作分开绘制，给旅人保留固定的落脚点。
 - [GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) 中的相对链接承担选景导航，缩略图和链接都附有可读的替代文字。

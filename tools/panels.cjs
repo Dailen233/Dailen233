@@ -290,6 +290,14 @@ function renderPanels(config=data){
    out['assets/'+name+(small?'-small':'')+'.svg']='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+width+'" height="'+h+'" viewBox="0 0 '+width+' '+h+'">\n'+play.css()+rect(0,0,width,h,ink)+(tile===null?border:'')+'\n'+content+(tile===null?'':border)+'\n</svg>\n';
   }
   const layout=tile===null?'align="left" width="100%"':'align="top" width="'+100/parts+'%"';
+  if(name==='after-hours'){
+   // Retain the original SVG room for visitors who prefer reduced motion.
+   return '<picture>'+
+    '<source media="(prefers-reduced-motion: reduce) and (max-width: 959px)" srcset="./assets/after-hours-small.svg" />'+
+    '<source media="(prefers-reduced-motion: reduce)" srcset="./assets/after-hours.svg" />'+
+    '<source media="(max-width: 959px)" srcset="./assets/after-hours-tide-small.webp" />'+
+    '<img '+layout+' src="./assets/after-hours-tide.webp" alt="'+escape(alt)+'" /></picture>';
+  }
   const pic='<picture><source media="(max-width: 959px)" srcset="./assets/'+name+'-small.svg" /><img '+layout+' src="./assets/'+name+'.svg" alt="'+escape(alt)+'" /></picture>';
   return url?'<a href="'+escape(url)+'">'+pic+'</a>':pic;
  }
@@ -323,7 +331,7 @@ function renderPanels(config=data){
   rows.forEach((row,i)=>tags.push(image(kind+'-'+(i+1),[row.title,row.meta].filter(Boolean).join(' — '),
    (w,s)=>entry(kind,row,i,rows.length,w,s),row.url)));
  }
- tags.push(image('after-hours','After Hours · A sleeping tabby, coffee and vinyl beside my desk on a rainy night.',(w,s)=>room(w,s,title)));
+ tags.push(image('after-hours','After Hours · On a rainy night, my tabby wakes up and copies the dance on my screen.',(w,s)=>room(w,s,title)));
  tags.push(image('elsewhere','Elsewhere',w=>[70,title('ELSEWHERE',w,47)]));
  // Keep the four pictures adjacent so the landscape spans one line.
  tags.push(destinations.map(([key,label],i)=>{

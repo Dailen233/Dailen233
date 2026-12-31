@@ -104,8 +104,17 @@ function checkOutput(files,cfg){
   }
  }
  assert(used.delete('assets/dailen-worlds.svg'));
+ for(const suffix of ['-small','']){
+  const name='assets/after-hours-tide'+suffix+'.webp';
+  assert(used.delete(name),name+' missing from README');
+  const file=fs.readFileSync(path.join(__dirname,'..',name));
+  assert.equal(file.toString('ascii',8,16),'WEBPVP8X',name);
+  assert(file[20]&2,name+' must be animated');
+ }
+ assert(md.includes('media="(prefers-reduced-motion: reduce) and (max-width: 959px)" srcset="./assets/after-hours-small.svg"'));
+ assert(md.includes('media="(prefers-reduced-motion: reduce)" srcset="./assets/after-hours.svg"'));
  assert.deepEqual([...used].sort(),Object.keys(files).filter(name=>name.endsWith('.svg')).sort());
- assert.equal((md.match(/max-width: 959px/g)||[]).length,(used.size/2-(cfg.dialogue?.length||0)));
+ assert.equal((md.match(/media="\(max-width: 959px\)"/g)||[]).length,(used.size/2-(cfg.dialogue?.length||0)));
  assert.equal((md.match(/width="25%"/g)||[]).length,4);
  assert.equal((md.match(/<picture>/g)||[]).length*2,used.size-2*(cfg.dialogue?.length||0));
  for(const name of used){
