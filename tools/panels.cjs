@@ -295,8 +295,8 @@ function renderPanels(config=data){
    return '<picture>'+
     '<source media="(prefers-reduced-motion: reduce) and (max-width: 959px)" srcset="./assets/after-hours-small.svg" />'+
     '<source media="(prefers-reduced-motion: reduce)" srcset="./assets/after-hours.svg" />'+
-    '<source media="(max-width: 959px)" srcset="./assets/after-hours-tabby-small.webp" />'+
-    '<img '+layout+' src="./assets/after-hours-tabby.webp" alt="'+escape(alt)+'" /></picture>';
+    '<source media="(max-width: 959px)" srcset="./assets/after-hours-footfall-small.webp" />'+
+    '<img '+layout+' src="./assets/after-hours-footfall.webp" alt="'+escape(alt)+'" /></picture>';
   }
   const pic='<picture><source media="(max-width: 959px)" srcset="./assets/'+name+'-small.svg" /><img '+layout+' src="./assets/'+name+'.svg" alt="'+escape(alt)+'" /></picture>';
   return url?'<a href="'+escape(url)+'">'+pic+'</a>':pic;
