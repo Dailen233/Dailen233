@@ -40,9 +40,9 @@
 
 ## After Hours
 
-雨夜里，我敲着代码，忍不住点开了一段舞蹈视频，戴着耳机跟着节奏点头。橘猫醒来，走过来拍了一下我的耳机。我吓了一跳，赶紧按下 Esc。等我重新敲起键盘，橘猫才回到桌角睡下。屏幕内的舞蹈动画来自哔哩哔哩 UP 主 sterry233 的[《大肥鱼记得吃饭哦》](https://b23.tv/ziDOebk)。
+雨夜里，我敲着代码，忍不住点开了一段舞蹈视频，戴着耳机跟着节奏点头。橘猫抖抖耳朵，睁眼看了看屏幕，踩着桌面走过来，抬爪拍了一下我的耳机。我吓了一跳，赶紧按下 Esc。等我重新敲起键盘，橘猫才回到桌角睡下。屏幕内的舞蹈动画来自哔哩哔哩 UP 主 sterry233 的[《大肥鱼记得吃饭哦》](https://b23.tv/ziDOebk)。
 
-桌面版使用 [after-hours-esc.webp](../assets/after-hours-esc.webp)，窄屏版使用 [after-hours-esc-small.webp](../assets/after-hours-esc-small.webp)。两段静音动画均为 23 秒循环，每秒 24 帧。前 3 秒是代码编辑器，随后播放 15.5 秒的舞蹈。第 18.5 秒切到桌前特写，第 20.375 秒回到编辑器。生成主页时保留这两个文件。系统开启减少动态效果时，主页会显示由 [after-hours.cjs](after-hours.cjs) 绘制的 SVG 房间。
+桌面版使用 [after-hours-tabby.webp](../assets/after-hours-tabby.webp)，窄屏版使用 [after-hours-tabby-small.webp](../assets/after-hours-tabby-small.webp)。两段静音动画均为 23 秒循环，每秒 24 帧。前 3 秒是代码编辑器，随后播放 15.5 秒的舞蹈。第 18.5 秒切到桌前特写，第 20.375 秒回到编辑器。生成主页时保留这两个文件。系统开启减少动态效果时，主页会显示由 [after-hours.cjs](after-hours.cjs) 绘制的 SVG 房间。
 
 ## 生成与检查
 
