@@ -105,7 +105,7 @@ function checkOutput(files,cfg){
  }
  assert(used.delete('assets/dailen-worlds.svg'));
  for(const suffix of ['-small','']){
-  const name='assets/after-hours-tide'+suffix+'.webp';
+  const name='assets/after-hours-esc'+suffix+'.webp';
   assert(used.delete(name),name+' missing from README');
   const file=fs.readFileSync(path.join(__dirname,'..',name));
   assert.equal(file.toString('ascii',8,16),'WEBPVP8X',name);
